@@ -23,7 +23,7 @@ export const after =
 
 /** Links typed by the owner: a page on this site, a web address, a phone or an email. Blocks javascript: links. */
 export const isSafeLink = (value: string): boolean =>
-  /^(\/(?!\/)|#|https?:\/\/|tel:|mailto:)\S*$/i.test(value)
+  /^(\/(?![\/\\])|#|https?:\/\/|tel:|mailto:)\S*$/i.test(value)
 
 export const link: TextFieldSingleValidation = (value, options) => {
   if (value && !isSafeLink(value))

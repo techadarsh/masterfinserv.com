@@ -75,7 +75,7 @@ it('slugify', () => {
 
 it('links cannot run scripts', () => {
   for (const ok of ['/loans', '#top', 'https://x.in/a', 'tel:+91', 'mailto:a@b.in']) expect(isSafeLink(ok)).toBe(true)
-  for (const bad of ['javascript:alert(1)', '//evil.com', 'data:text/html,x', 'loans']) expect(isSafeLink(bad)).toBe(false)
+  for (const bad of ['javascript:alert(1)', '//evil.com', '/\\evil.com', 'data:text/html,x', 'loans']) expect(isSafeLink(bad)).toBe(false)
 })
 
 describe('cron secret', () => {
