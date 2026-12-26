@@ -8,7 +8,8 @@ port=${SMOKE_PORT:-3120}
 
 fail() { echo "SMOKE FAILED: $*" >&2; exit 1; }
 [[ -z $(docker ps -aq --filter label=com.docker.compose.project=masterfinserv) ]] || fail "a masterfinserv project already exists here"
-if docker volume inspect masterfinserv_db >/dev/null 2>&1 || docker volume inspect masterfinserv_media >/dev/null 2>&1; then
+if docker volume inspect masterfinserv_db >/dev/null 2>&1 || docker volume inspect masterfinserv_media >/dev/null 2>&1 ||
+  docker volume inspect masterfinserv_documents >/dev/null 2>&1; then
   fail "masterfinserv volumes already exist here"
 fi
 
@@ -31,6 +32,8 @@ base=http://127.0.0.1:$port
 
 [[ $(curl -s -o /dev/null -w '%{http_code}' "$base/api/health") == 200 ]] || fail "health is not 200"
 (cd "$dir" && docker compose run --rm seed)
+curl -fsS "$base/api/health" | grep -q '"documents":"ok"' || fail "the document feature is not on"
+(cd "$dir" && docker compose exec -T app sh -c 'touch /app/private-documents/x && rm /app/private-documents/x') || fail "the documents folder is not writable"
 
 page=$work/home.html
 curl -fsS "$base/" -o "$page"

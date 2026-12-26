@@ -3,6 +3,8 @@ import { anyRole, hiddenUnless, isAdmin, isAdminField, nobody, nobodyField } fro
 import { phoneNumber } from '@/fields/validate'
 import { guardLeadSort, tidyLead, trackLead } from '@/hooks/leads'
 import { leadEndpoints } from '@/lib/crm/endpoints'
+import { followLead, forgetLead, guardHandover } from '@/lib/documents/hooks'
+import { documentEndpoints } from '@/lib/documents/staff'
 import { exportLeadsHandler } from '@/lib/leads/export'
 import { UTM_KEYS } from '@/lib/leads/schema'
 import { PRIORITIES, STAGES } from '@/lib/leads/stages'
@@ -43,8 +45,8 @@ export const Leads: CollectionConfig = {
     update: anyRole('admin', 'staff'),
     delete: isAdmin,
   },
-  hooks: { beforeOperation: [guardLeadSort], beforeValidate: [tidyLead], beforeChange: [trackLead] },
-  endpoints: [{ path: '/export-csv', method: 'get', handler: exportLeadsHandler }, ...leadEndpoints],
+  hooks: { beforeOperation: [guardLeadSort], beforeValidate: [tidyLead], beforeChange: [guardHandover, trackLead], afterChange: [followLead], afterDelete: [forgetLead] },
+  endpoints: [{ path: '/export-csv', method: 'get', handler: exportLeadsHandler }, ...leadEndpoints, ...documentEndpoints],
   fields: [
     { name: 'desk', type: 'ui', admin: { disableListColumn: true, components: { Field: '/components/admin/leads/LeadPanel#LeadPanelField' } } },
     {

@@ -16,6 +16,7 @@ const config = [
     ignores: [
       '.next/',
       'media/',
+      'private-documents/',
       'playwright-report/',
       'test-results/',
       'next-env.d.ts',

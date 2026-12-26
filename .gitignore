@@ -12,6 +12,7 @@ next-env.d.ts
 
 # Uploaded files and backups
 /media/
+/private-documents/
 /backups/
 
 /test-results/

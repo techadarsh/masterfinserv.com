@@ -1,4 +1,4 @@
 # Add this line with `crontab -e` as your normal server user. Do not remove lines already there.
-# Back up database and uploads every night (02:30 server time), keeps 14 days.
+# Back up database, uploads and documents every night (02:30 server time), keeps 14 days (documents: 3).
 # (Scheduled publishing needs no line here: the "cron" container does it.)
 30 2 * * * "$HOME/masterfinserv/backup.sh" >> "$HOME/masterfinserv/backups/backup.log" 2>&1

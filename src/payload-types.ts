@@ -82,6 +82,12 @@ export interface Config {
     offers: Offer;
     users: User;
     'enquiry-attempts': EnquiryAttempt;
+    'document-requests': DocumentRequest;
+    'document-files': DocumentFile;
+    'document-links': DocumentLink;
+    'document-sessions': DocumentSession;
+    'document-log': DocumentLog;
+    authenticators: Authenticator;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -105,6 +111,12 @@ export interface Config {
     offers: OffersSelect<false> | OffersSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'enquiry-attempts': EnquiryAttemptsSelect<false> | EnquiryAttemptsSelect<true>;
+    'document-requests': DocumentRequestsSelect<false> | DocumentRequestsSelect<true>;
+    'document-files': DocumentFilesSelect<false> | DocumentFilesSelect<true>;
+    'document-links': DocumentLinksSelect<false> | DocumentLinksSelect<true>;
+    'document-sessions': DocumentSessionsSelect<false> | DocumentSessionsSelect<true>;
+    'document-log': DocumentLogSelect<false> | DocumentLogSelect<true>;
+    authenticators: AuthenticatorsSelect<false> | AuthenticatorsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -124,6 +136,7 @@ export interface Config {
     calculators: Calculator;
     'seo-settings': SeoSetting;
     'crm-settings': CrmSetting;
+    'document-settings': DocumentSetting;
   };
   globalsSelect: {
     'home-page': HomePageSelect<false> | HomePageSelect<true>;
@@ -134,6 +147,7 @@ export interface Config {
     calculators: CalculatorsSelect<false> | CalculatorsSelect<true>;
     'seo-settings': SeoSettingsSelect<false> | SeoSettingsSelect<true>;
     'crm-settings': CrmSettingsSelect<false> | CrmSettingsSelect<true>;
+    'document-settings': DocumentSettingsSelect<false> | DocumentSettingsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -846,6 +860,147 @@ export interface EnquiryAttempt {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "document-requests".
+ */
+export interface DocumentRequest {
+  id: number;
+  leadId: number;
+  ref: string;
+  secretHash: string;
+  secretEnc: string;
+  work: string;
+  papers:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  asked:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  noteEnc?: string | null;
+  state: string;
+  round: number;
+  tries: number;
+  expiresAt: string;
+  draftEnc?: string | null;
+  detailsEnc?: string | null;
+  submittedAt?: string | null;
+  firstDataAt?: string | null;
+  activeAt: string;
+  finishedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "document-files".
+ */
+export interface DocumentFile {
+  id: number;
+  requestId: number;
+  uploadKey: string;
+  name: string;
+  type: string;
+  kind: string;
+  size: number;
+  round: number;
+  sent: boolean;
+  replaces?: number | null;
+  keyEnc: string;
+  nameEnc?: string | null;
+  passwordEnc?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "document-links".
+ */
+export interface DocumentLink {
+  id: number;
+  leadId: number;
+  ref: string;
+  secretHash: string;
+  secretEnc: string;
+  codeEnc: string;
+  lender: string;
+  state: string;
+  tries: number;
+  expiresAt: string;
+  maxDownloads?: number | null;
+  downloads: number;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "document-sessions".
+ */
+export interface DocumentSession {
+  id: number;
+  tokenHash: string;
+  kind: string;
+  targetId: number;
+  loginId?: string | null;
+  personEnc?: string | null;
+  bank?: string | null;
+  startedAt: string;
+  seenAt: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "document-log".
+ */
+export interface DocumentLog {
+  id: number;
+  leadId?: number | null;
+  at: string;
+  event: string;
+  actor: string;
+  userId?: number | null;
+  uid: string;
+  personEnc?: string | null;
+  bank?: string | null;
+  ref?: string | null;
+  fileType?: string | null;
+  detail?: string | null;
+  ip?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "authenticators".
+ */
+export interface Authenticator {
+  id: number;
+  userId: number;
+  secretEnc?: string | null;
+  pendingEnc?: string | null;
+  lastStep: number;
+  recoveryEnc?: string | null;
+  setupEnc?: string | null;
+  setupUntil?: string | null;
+  tries: number;
+  lockedUntil?: string | null;
+  confirmedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -1480,6 +1635,125 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface EnquiryAttemptsSelect<T extends boolean = true> {
   ipHash?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "document-requests_select".
+ */
+export interface DocumentRequestsSelect<T extends boolean = true> {
+  leadId?: T;
+  ref?: T;
+  secretHash?: T;
+  secretEnc?: T;
+  work?: T;
+  papers?: T;
+  asked?: T;
+  noteEnc?: T;
+  state?: T;
+  round?: T;
+  tries?: T;
+  expiresAt?: T;
+  draftEnc?: T;
+  detailsEnc?: T;
+  submittedAt?: T;
+  firstDataAt?: T;
+  activeAt?: T;
+  finishedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "document-files_select".
+ */
+export interface DocumentFilesSelect<T extends boolean = true> {
+  requestId?: T;
+  uploadKey?: T;
+  name?: T;
+  type?: T;
+  kind?: T;
+  size?: T;
+  round?: T;
+  sent?: T;
+  replaces?: T;
+  keyEnc?: T;
+  nameEnc?: T;
+  passwordEnc?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "document-links_select".
+ */
+export interface DocumentLinksSelect<T extends boolean = true> {
+  leadId?: T;
+  ref?: T;
+  secretHash?: T;
+  secretEnc?: T;
+  codeEnc?: T;
+  lender?: T;
+  state?: T;
+  tries?: T;
+  expiresAt?: T;
+  maxDownloads?: T;
+  downloads?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "document-sessions_select".
+ */
+export interface DocumentSessionsSelect<T extends boolean = true> {
+  tokenHash?: T;
+  kind?: T;
+  targetId?: T;
+  loginId?: T;
+  personEnc?: T;
+  bank?: T;
+  startedAt?: T;
+  seenAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "document-log_select".
+ */
+export interface DocumentLogSelect<T extends boolean = true> {
+  leadId?: T;
+  at?: T;
+  event?: T;
+  actor?: T;
+  userId?: T;
+  uid?: T;
+  personEnc?: T;
+  bank?: T;
+  ref?: T;
+  fileType?: T;
+  detail?: T;
+  ip?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "authenticators_select".
+ */
+export interface AuthenticatorsSelect<T extends boolean = true> {
+  userId?: T;
+  secretEnc?: T;
+  pendingEnc?: T;
+  lastStep?: T;
+  recoveryEnc?: T;
+  setupEnc?: T;
+  setupUntil?: T;
+  tries?: T;
+  lockedUntil?: T;
+  confirmedAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2324,6 +2598,69 @@ export interface CrmSetting {
   createdAt?: string | null;
 }
 /**
+ * What customers are asked to send, how long links work and when papers are deleted. Changes apply to new requests.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "document-settings".
+ */
+export interface DocumentSetting {
+  id: number;
+  /**
+   * Never ask for OTP, card or bank login. The Aadhaar number is never typed: customers send a masked copy.
+   */
+  salaried?:
+    | {
+        label: string;
+        /**
+         * Short, for example PAN. Each one must be different.
+         */
+        fileName: string;
+        help?: string | null;
+        helpUrl?: string | null;
+        required?: boolean | null;
+        min: number;
+        max: number;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Income tax returns and registration take the place of salary slips.
+   */
+  business?:
+    | {
+        label: string;
+        /**
+         * Short, for example PAN. Each one must be different.
+         */
+        fileName: string;
+        help?: string | null;
+        helpUrl?: string | null;
+        required?: boolean | null;
+        min: number;
+        max: number;
+        id?: string | null;
+      }[]
+    | null;
+  customerDays: number;
+  lenderDays: number;
+  /**
+   * A ZIP counts as one. Leave empty for no limit.
+   */
+  maxDownloads?: number | null;
+  maxFileMb: number;
+  consentText: string;
+  /**
+   * The privacy policy promises 90 days, so this can be shorter but not longer.
+   */
+  keepAfterFinish: number;
+  /**
+   * The privacy policy promises 180 days, so this can be shorter but not longer.
+   */
+  keepAtMost: number;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home-page_select".
  */
@@ -2995,6 +3332,46 @@ export interface CrmSettingsSelect<T extends boolean = true> {
         message?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "document-settings_select".
+ */
+export interface DocumentSettingsSelect<T extends boolean = true> {
+  salaried?:
+    | T
+    | {
+        label?: T;
+        fileName?: T;
+        help?: T;
+        helpUrl?: T;
+        required?: T;
+        min?: T;
+        max?: T;
+        id?: T;
+      };
+  business?:
+    | T
+    | {
+        label?: T;
+        fileName?: T;
+        help?: T;
+        helpUrl?: T;
+        required?: T;
+        min?: T;
+        max?: T;
+        id?: T;
+      };
+  customerDays?: T;
+  lenderDays?: T;
+  maxDownloads?: T;
+  maxFileMb?: T;
+  consentText?: T;
+  keepAfterFinish?: T;
+  keepAtMost?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

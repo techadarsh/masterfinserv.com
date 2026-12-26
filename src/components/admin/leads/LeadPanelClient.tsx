@@ -11,6 +11,7 @@ import { telUrl, whatsappUrl } from '@/lib/phone'
 import type { Lead } from '@/payload-types'
 import { api, messageOf } from '../api'
 import { Dialog } from '../Dialog'
+import { DocumentsBox } from '../documents/DocumentsBox'
 import { PhoneIcon, WhatsAppIcon } from '../icons'
 import { DueBadge } from './Card'
 import { MoveDialog, type MoveExtra } from './MoveDialog'
@@ -132,6 +133,8 @@ export function LeadPanel({ team, loans, templates, userId, isAdmin }: Props) {
           </select>
         </label>
       </div>
+
+      <DocumentsBox leadId={Number(id)} stage={lead.stage} holder={idOf(lead.assignedTo)} />
 
       <NoteForm busy={busy} onAdd={(text) => note({ text }, 'Note saved')} />
       <Timeline

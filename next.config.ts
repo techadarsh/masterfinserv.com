@@ -36,15 +36,19 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // No query strings: each one would be resized and stored again.
   images: { localPatterns: ['/api/media/file/**', '/_next/static/media/**', '/images/**'].map((pathname) => ({ pathname, search: '' })) },
+  // Our folders in src are named one by one: `src/**` would also drop the src folders of packages.
   outputFileTracingExcludes: {
-    '/*': ['.env*', 'media/**', 'backups/**', 'docs/**', 'tests/**', 'src/**', '*.md', 'Dockerfile', '*.yml'],
+    '/*': ['.env*', 'media/**', 'private-documents/**', 'backups/**', 'docs/**', 'tests/**', 'src/{access,app,blocks,collections,components,fields,globals,hooks,lib,migrations,scripts,seed}/**', '*.md', 'Dockerfile', '*.yml'],
   },
+  // The font of the PDF that banks get. It is read from the disk at run time.
+  outputFileTracingIncludes: { '/*': ['assets/fonts/*.ttf'] },
+  // Reads its own data files, which bundling would lose.
+  serverExternalPackages: ['pdfkit'],
   turbopack: { root: dirname },
   headers: async () => [
     {
       source: '/:path*',
       headers: [
-        { key: 'Content-Security-Policy', value: csp },
         { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
         { key: 'X-Content-Type-Options', value: 'nosniff' },
         { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
@@ -53,6 +57,24 @@ const nextConfig: NextConfig = {
         { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
       ],
     },
+    // The two private pages write their own policy, with a fresh nonce each time (src/proxy.ts, lib/documents/lender-page.ts).
+    { source: `/((?!(?:documents|lender)/[^/]+/?$).*)`, headers: [{ key: 'Content-Security-Policy', value: csp }] },
+    // Customers' papers: see docs/SECURE-DOCUMENTS.md.
+    ...['/documents/:path*', '/lender/:path*'].map((source) => ({
+      source,
+      headers: [
+        { key: 'Referrer-Policy', value: 'no-referrer' },
+        { key: 'X-Frame-Options', value: 'DENY' },
+        { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+        { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+        { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
+      ],
+    })),
+    // Files and answers behind those pages can never run or show anything, whatever is in them.
+    ...['/documents/:ref/:path+', '/lender/:ref/:path+', '/api/leads/:id/documents/:path*'].map((source) => ({
+      source,
+      headers: [{ key: 'Content-Security-Policy', value: "sandbox; default-src 'none'; frame-ancestors 'none'" }],
+    })),
     ...['/admin/:path*', '/api/:path*'].map((source) => ({
       source,
       headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],

@@ -2,6 +2,7 @@ import * as migration_20261226_095635_init from './20261226_095635_init';
 import * as migration_20261226_101705_users_active from './20261226_101705_users_active';
 import * as migration_20261226_113133_redirects from './20261226_113133_redirects';
 import * as migration_20261226_114735_lead_withdrawal from './20261226_114735_lead_withdrawal';
+import * as migration_20261226_150417_secure_documents from './20261226_150417_secure_documents';
 
 export const migrations = [
   {
@@ -22,6 +23,11 @@ export const migrations = [
   {
     up: migration_20261226_114735_lead_withdrawal.up,
     down: migration_20261226_114735_lead_withdrawal.down,
-    name: '20261226_114735_lead_withdrawal'
+    name: '20261226_114735_lead_withdrawal',
+  },
+  {
+    up: migration_20261226_150417_secure_documents.up,
+    down: migration_20261226_150417_secure_documents.down,
+    name: '20261226_150417_secure_documents'
   },
 ];

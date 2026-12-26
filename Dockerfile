@@ -22,11 +22,11 @@ FROM manifests AS seed-deps
 RUN pnpm install --frozen-lockfile --prod \
   && rm -rf node_modules/.pnpm/@next+swc-* node_modules/.pnpm/*linuxmusl* node_modules/.pnpm/typescript@*
 
-# Layers that both images share. The fixed user id 1001 owns the uploads volume.
+# Layers that both images share. The fixed user id 1001 owns the volumes: uploads, and customers' encrypted documents.
 FROM base AS app-base
 ENV NODE_ENV=production
 RUN groupadd --system --gid 1001 app && useradd --system --uid 1001 --gid app app \
-  && mkdir -p /app/media && chown app:app /app/media
+  && mkdir -p /app/media /app/private-documents && chown app:app /app/media /app/private-documents && chmod 700 /app/private-documents
 
 FROM app-base AS seed
 ENV MEDIA_DIR=/app/media NODE_OPTIONS=--no-deprecation HOME=/tmp
@@ -37,7 +37,7 @@ USER app
 ENTRYPOINT ["node_modules/.bin/payload", "run", "src/seed/index.ts", "--"]
 
 FROM app-base AS runner
-ENV PORT=3000 HOSTNAME=0.0.0.0 MEDIA_DIR=/app/media
+ENV PORT=3000 HOSTNAME=0.0.0.0 MEDIA_DIR=/app/media DOCUMENTS_DIR=/app/private-documents
 COPY --from=builder --chown=app:app /app/.next/standalone ./
 USER app
 EXPOSE 3000
