@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Loan eligibility",
+    "slug": "loan-eligibility",
+    "description": "How lenders decide the amount you can borrow.",
+    "order": 1,
+    "meta": {
+      "title": "Loan eligibility guides",
+      "description": "How lenders decide the amount you can borrow."
+    }
+  },
+  {
+    "name": "Managing loans",
+    "slug": "managing-loans",
+    "description": "Prepayment, transfers and keeping loan costs down.",
+    "order": 2,
+    "meta": {
+      "title": "Managing loans guides",
+      "description": "Prepayment, transfers and keeping loan costs down."
+    }
+  },
+  {
+    "name": "Business finance",
+    "slug": "business-finance",
+    "description": "Borrowing for shops, firms and small enterprises.",
+    "order": 3,
+    "meta": {
+      "title": "Business finance guides",
+      "description": "Borrowing for shops, firms and small enterprises."
+    }
+  },
+  {
+    "name": "Safety",
+    "slug": "safety",
+    "description": "Avoiding loan fraud and knowing your rights.",
+    "order": 4,
+    "meta": {
+      "title": "Safety guides",
+      "description": "Avoiding loan fraud and knowing your rights."
+    }
+  }
+]

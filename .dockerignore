@@ -1,0 +1,13 @@
+.git
+.next
+node_modules
+media
+backups
+.env
+.env.*
+!.env.example
+*.pem
+*.log
+test-results
+playwright-report
+docs

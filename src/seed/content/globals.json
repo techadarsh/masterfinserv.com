@@ -1,0 +1,1029 @@
+{
+  "site-settings": {
+    "business": {
+      "name": "Master FinServe",
+      "legalType": "Proprietorship",
+      "owner": "Kamal Rathore",
+      "foundedYear": 2016,
+      "tagline": "Loan help you can understand, from enquiry to disbursal"
+    },
+    "contact": {
+      "phone": "9406868025",
+      "whatsapp": "9406868025",
+      "defaultMessage": "Hello Master FinServe, I want to ask about a loan.",
+      "email": "kamal.rathor1506@gmail.com",
+      "address": null,
+      "mapsUrl": null,
+      "hours": [],
+      "callHoursNote": "We call enquirers between 9 am and 7 pm."
+    },
+    "social": {
+      "facebook": null,
+      "instagram": null,
+      "youtube": null,
+      "linkedin": null,
+      "x": null
+    },
+    "stats": [
+      {
+        "value": "2,000+",
+        "label": "happy customers"
+      },
+      {
+        "value": "5,000+",
+        "label": "loans arranged"
+      },
+      {
+        "value": "₹200 crore+",
+        "label": "arranged"
+      },
+      {
+        "value": "10",
+        "label": "years in loans"
+      }
+    ],
+    "grievance": {
+      "name": "Kamal Rathore",
+      "phone": "9584407970",
+      "email": "kamal.rathor99@gmail.com",
+      "ackHours": 48,
+      "resolveDays": 15
+    },
+    "compliance": {
+      "disclaimer": "Master FinServe is a loan facilitator (DSA), not a bank, NBFC or lender. The lender decides approval, amount, interest rate, fees and tenure. Rates and figures shown are indicative and may change.",
+      "fraudWarning": "We never ask for OTP, PIN, password, card details or advance payment.",
+      "showCommissionDisclosure": false,
+      "commissionDisclosure": "We charge customers no fee. We may receive commission from lenders."
+    },
+    "announcement": {
+      "enabled": false,
+      "text": "",
+      "link": null
+    }
+  },
+  "home-page": {
+    "sections": [
+      {
+        "blockType": "hero",
+        "enabled": true,
+        "heading": "Fill in what you need. See the EMI.",
+        "subheading": "Personal, business and property loans and more, arranged with banks and NBFCs across India. We charge you no fee.",
+        "sentence": "I need a [loan] of [amount] for [years]",
+        "ctaLabel": "Check eligibility",
+        "secondaryCtaLabel": "Ask on WhatsApp",
+        "note": "The EMI shown is an estimate at an assumed rate. The lender decides approval, rate and charges."
+      },
+      {
+        "blockType": "trustStats",
+        "enabled": true,
+        "heading": "Arranging loans since 2016",
+        "body": "50+ lenders. Online process. No fee from customers."
+      },
+      {
+        "blockType": "products",
+        "enabled": true,
+        "heading": "Loans we help you apply for",
+        "body": "Start with personal, business or property loans, or pick another need.",
+        "linkLabel": "See all loans"
+      },
+      {
+        "blockType": "profiles",
+        "enabled": true,
+        "heading": "Start from how you earn",
+        "items": [
+          {
+            "title": "Salaried",
+            "text": "Salary slips and bank statements decide most of it. Look at personal, home and car loans.",
+            "href": "/loans/personal-loan",
+            "linkLabel": "Personal loan details"
+          },
+          {
+            "title": "Business owner",
+            "text": "Returns, banking and GST show what your shop can repay. Look at business loans, working capital and loan against property.",
+            "href": "/loans/business-loan",
+            "linkLabel": "Business loan details"
+          },
+          {
+            "title": "Doctor",
+            "text": "Your degree and registration count along with income. Look at loans for clinics and equipment.",
+            "href": "/loans/doctor-loan",
+            "linkLabel": "Doctor loan details"
+          }
+        ]
+      },
+      {
+        "blockType": "offers",
+        "enabled": true,
+        "heading": "Current offers",
+        "body": "Each offer has conditions. Read them and confirm before you apply."
+      },
+      {
+        "blockType": "process",
+        "enabled": true,
+        "heading": "Four steps from enquiry to disbursal",
+        "body": "We are a DSA, not a lender. We help with the file; the lender decides.",
+        "steps": [
+          {
+            "title": "Contact",
+            "text": "Send the form, call or message us. We call between 9 am and 7 pm to understand what you need."
+          },
+          {
+            "title": "Documents",
+            "text": "We give you a list for your loan type and check it before it goes to a lender."
+          },
+          {
+            "title": "KYC and credit check",
+            "text": "The lender verifies your identity, income and credit history, and the property if the loan is secured."
+          },
+          {
+            "title": "Approval and disbursal",
+            "text": "If the lender approves, read the Key Facts Statement, sign and receive the money from the lender."
+          }
+        ]
+      },
+      {
+        "blockType": "calculators",
+        "enabled": true,
+        "heading": "Work out the numbers first",
+        "body": "No phone number needed to see a result.",
+        "linkLabel": "Open calculators"
+      },
+      {
+        "blockType": "whyUs",
+        "enabled": true,
+        "heading": "Why people come to us",
+        "items": [
+          {
+            "title": "No fee from you",
+            "text": "We do not charge customers. Lender charges are separate and shown in the Key Facts Statement."
+          },
+          {
+            "title": "Help after a rejection or a low score",
+            "text": "We look at what may have gone wrong and what can be fixed. No promise of the outcome."
+          },
+          {
+            "title": "One person to follow up",
+            "text": "We help with papers and follow the file, so you are not repeating yourself at every step."
+          },
+          {
+            "title": "Plain answers",
+            "text": "If a loan or a transfer does not make sense for you, we will say so."
+          }
+        ]
+      },
+      {
+        "blockType": "lenders",
+        "enabled": true,
+        "heading": "Lenders we work with",
+        "body": "The lender for your file depends on your profile, city and loan type.",
+        "linkLabel": "See lenders"
+      },
+      {
+        "blockType": "testimonials",
+        "enabled": true,
+        "heading": "What customers say"
+      },
+      {
+        "blockType": "faqs",
+        "enabled": true,
+        "heading": "Common questions",
+        "linkLabel": null
+      },
+      {
+        "blockType": "blog",
+        "enabled": true,
+        "heading": "Guides before you borrow",
+        "body": "Worked examples on eligibility, costs and safety.",
+        "linkLabel": "Read all guides"
+      },
+      {
+        "blockType": "areas",
+        "enabled": true,
+        "heading": "Where we take enquiries",
+        "body": "Enquiries from across India, handled by phone, WhatsApp and online. Availability differs by lender and city.",
+        "linkLabel": "See cities"
+      },
+      {
+        "blockType": "ctaForm",
+        "enabled": true,
+        "heading": "Tell us what you need",
+        "body": "It takes two short steps. We never ask for OTP, PIN, password, card details or advance payment.",
+        "ctaLabel": "Send enquiry"
+      }
+    ]
+  },
+  "about-page": {
+    "story": "## Who we are\n\nMaster FinServe is a loan facilitation business run as a proprietorship by Kamal Rathore. We have been arranging loans since 2016. We are a Direct Selling Agent (DSA), which means we help you apply. The bank or NBFC gives the loan and takes the decision.\n\n## What we do\n\nPeople usually come to us with a plain problem: stock to buy, a clinic to open, a house to finish, a costly loan to replace, or an application that was turned down. We ask how you earn and what you already repay, tell you which documents are needed, and follow the file with the lender.\n\n## Where things stand\n\nMore than 2,000 happy customers, more than 5,000 loans arranged and over ₹200 crore arranged, with over 50 lenders.\n\n## How we work\n\n- We charge customers no fee.\n- We do not promise approval or a rate, because neither is ours to give.\n- We never ask for OTP, PIN, password, card details or advance payment.\n- We call between 9 am and 7 pm.\n- If something goes wrong, there is a named [grievance officer](/grievance-redressal).",
+    "photos": [],
+    "awards": [],
+    "videos": []
+  },
+  "navigation": {
+    "headerLinks": [
+      {
+        "label": "Loans",
+        "href": "/loans"
+      },
+      {
+        "label": "Calculators",
+        "href": "/calculators"
+      },
+      {
+        "label": "Offers",
+        "href": "/offers"
+      },
+      {
+        "label": "Guides",
+        "href": "/blog"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    ],
+    "footerColumns": [
+      {
+        "heading": "Loans",
+        "links": [
+          {
+            "label": "Personal loan",
+            "href": "/loans/personal-loan"
+          },
+          {
+            "label": "Business loan",
+            "href": "/loans/business-loan"
+          },
+          {
+            "label": "Loan against property",
+            "href": "/loans/loan-against-property"
+          },
+          {
+            "label": "Doctor loan",
+            "href": "/loans/doctor-loan"
+          },
+          {
+            "label": "Home loan",
+            "href": "/loans/home-loan"
+          },
+          {
+            "label": "All loans",
+            "href": "/loans"
+          }
+        ]
+      },
+      {
+        "heading": "Tools",
+        "links": [
+          {
+            "label": "EMI calculator",
+            "href": "/calculators/emi"
+          },
+          {
+            "label": "Eligibility calculator",
+            "href": "/calculators/eligibility"
+          },
+          {
+            "label": "Balance transfer calculator",
+            "href": "/calculators/balance-transfer"
+          },
+          {
+            "label": "Guides",
+            "href": "/blog"
+          }
+        ]
+      },
+      {
+        "heading": "Company",
+        "links": [
+          {
+            "label": "About",
+            "href": "/about"
+          },
+          {
+            "label": "Lenders",
+            "href": "/lenders"
+          },
+          {
+            "label": "Locations",
+            "href": "/locations"
+          },
+          {
+            "label": "Contact",
+            "href": "/contact"
+          },
+          {
+            "label": "Apply",
+            "href": "/apply"
+          }
+        ]
+      },
+      {
+        "heading": "Policies",
+        "links": [
+          {
+            "label": "Privacy policy",
+            "href": "/privacy-policy"
+          },
+          {
+            "label": "Terms of use",
+            "href": "/terms-of-use"
+          },
+          {
+            "label": "Disclaimer",
+            "href": "/disclaimer"
+          },
+          {
+            "label": "Grievance redressal",
+            "href": "/grievance-redressal"
+          }
+        ]
+      }
+    ]
+  },
+  "enquiry-form": {
+    "steps": [
+      {
+        "title": "Your loan",
+        "fields": [
+          {
+            "key": "loanProduct",
+            "label": "Loan type",
+            "type": "select",
+            "required": true,
+            "width": "full",
+            "mapsTo": "loanProduct",
+            "options": [
+              {
+                "value": "personal-loan",
+                "label": "Personal Loan"
+              },
+              {
+                "value": "business-loan",
+                "label": "Business Loan"
+              },
+              {
+                "value": "loan-against-property",
+                "label": "Loan Against Property"
+              },
+              {
+                "value": "doctor-loan",
+                "label": "Doctor Loan"
+              },
+              {
+                "value": "home-loan",
+                "label": "Home Loan"
+              },
+              {
+                "value": "car-loan",
+                "label": "Car Loan"
+              },
+              {
+                "value": "two-wheeler-loan",
+                "label": "Two-Wheeler Loan"
+              },
+              {
+                "value": "education-loan",
+                "label": "Education Loan"
+              },
+              {
+                "value": "gold-loan",
+                "label": "Gold Loan"
+              },
+              {
+                "value": "balance-transfer",
+                "label": "Balance Transfer"
+              },
+              {
+                "value": "working-capital",
+                "label": "Working Capital Finance"
+              },
+              {
+                "value": "machinery-loan",
+                "label": "Machinery Loan"
+              },
+              {
+                "value": "credit-card",
+                "label": "Credit Card"
+              }
+            ]
+          },
+          {
+            "key": "amount",
+            "label": "Amount needed",
+            "type": "amount",
+            "required": true,
+            "width": "half",
+            "mapsTo": "amount",
+            "placeholder": "For example 10,00,000",
+            "help": "For a credit card, enter the limit you hope for."
+          },
+          {
+            "key": "city",
+            "label": "City",
+            "type": "text",
+            "required": true,
+            "width": "half",
+            "mapsTo": "city",
+            "placeholder": "For example Indore"
+          },
+          {
+            "key": "employmentType",
+            "label": "How do you earn?",
+            "type": "radio",
+            "required": true,
+            "width": "full",
+            "mapsTo": "employmentType",
+            "options": [
+              {
+                "value": "salaried",
+                "label": "Salaried"
+              },
+              {
+                "value": "business",
+                "label": "Business owner or self-employed"
+              },
+              {
+                "value": "professional",
+                "label": "Doctor or other professional"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Your contact details",
+        "fields": [
+          {
+            "key": "name",
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "width": "full",
+            "mapsTo": "name"
+          },
+          {
+            "key": "phone",
+            "label": "Mobile number",
+            "type": "phone",
+            "required": true,
+            "width": "full",
+            "mapsTo": "phone",
+            "help": "10 digit mobile number. We call between 9 am and 7 pm."
+          },
+          {
+            "key": "email",
+            "label": "Email (optional)",
+            "type": "email",
+            "required": false,
+            "width": "half",
+            "mapsTo": "email"
+          },
+          {
+            "key": "monthlyIncome",
+            "label": "Monthly income in rupees (optional)",
+            "type": "amount",
+            "required": false,
+            "width": "half",
+            "mapsTo": "monthlyIncome",
+            "help": "Take-home salary or average monthly profit."
+          }
+        ]
+      }
+    ],
+    "consentText": "I am 18 or older. I agree that Master FinServe may collect the details in this form and contact me by phone, SMS, WhatsApp and email about this loan enquiry, and may share them with lenders to check eligibility. I have read the Privacy Policy and Terms of Use. I can withdraw consent at any time by writing to kamal.rathor99@gmail.com or replying STOP.",
+    "marketingConsentText": "I also agree to receive offers about other loan products. I can opt out at any time.",
+    "submitLabel": "Send enquiry",
+    "successTitle": "Your enquiry has reached us",
+    "successMessage": "Thank you. We will call you between 9 am and 7 pm. You can also send us a WhatsApp message now. Do not pay anyone for this enquiry and never share an OTP or PIN.",
+    "autoReply": "Thank you for your enquiry to Master FinServe. We will call you within our calling hours, 9 am to 7 pm. We charge you no fee and never ask for OTP, PIN, password, card details or advance payment.",
+    "notifyEmails": [
+      "kamal.rathor1506@gmail.com"
+    ]
+  },
+  "calculators": {
+    "emi": {
+      "enabled": true,
+      "amount": {
+        "min": 50000,
+        "max": 50000000,
+        "step": 10000,
+        "default": 500000
+      },
+      "rate": {
+        "min": 7,
+        "max": 36,
+        "step": 0.05,
+        "default": 13
+      },
+      "months": {
+        "min": 6,
+        "max": 360,
+        "step": 6,
+        "default": 48
+      },
+      "presets": {
+        "personal-loan": {
+          "amount": {
+            "min": 50000,
+            "max": 5000000,
+            "step": 10000,
+            "default": 500000
+          },
+          "rate": {
+            "min": 9.99,
+            "max": 30,
+            "step": 0.05,
+            "default": 13
+          },
+          "months": {
+            "min": 12,
+            "max": 84,
+            "step": 6,
+            "default": 48
+          }
+        },
+        "business-loan": {
+          "amount": {
+            "min": 100000,
+            "max": 7500000,
+            "step": 50000,
+            "default": 1000000
+          },
+          "rate": {
+            "min": 12,
+            "max": 30,
+            "step": 0.05,
+            "default": 17
+          },
+          "months": {
+            "min": 12,
+            "max": 60,
+            "step": 6,
+            "default": 36
+          }
+        },
+        "loan-against-property": {
+          "amount": {
+            "min": 500000,
+            "max": 50000000,
+            "step": 100000,
+            "default": 3000000
+          },
+          "rate": {
+            "min": 8.5,
+            "max": 18,
+            "step": 0.05,
+            "default": 11
+          },
+          "months": {
+            "min": 12,
+            "max": 180,
+            "step": 12,
+            "default": 120
+          }
+        }
+      },
+      "disclaimer": "An estimate, not an offer. It does not include fees or taxes. The lender decides the final rate, charges and EMI."
+    },
+    "eligibility": {
+      "enabled": true,
+      "income": {
+        "min": 15000,
+        "max": 1000000,
+        "step": 1000,
+        "default": 50000
+      },
+      "existingEmi": {
+        "min": 0,
+        "max": 500000,
+        "step": 500,
+        "default": 0
+      },
+      "rate": {
+        "min": 7,
+        "max": 30,
+        "step": 0.05,
+        "default": 13
+      },
+      "months": {
+        "min": 12,
+        "max": 360,
+        "step": 6,
+        "default": 60
+      },
+      "foirPercent": {
+        "min": 40,
+        "max": 65,
+        "step": 5,
+        "default": 50
+      },
+      "ltvPercent": {
+        "min": 30,
+        "max": 75,
+        "step": 5,
+        "default": 60
+      },
+      "propertyValue": {
+        "min": 1000000,
+        "max": 100000000,
+        "step": 100000,
+        "default": 5000000
+      },
+      "age": {
+        "min": 21,
+        "max": 70,
+        "step": 1,
+        "default": 35
+      },
+      "retirementAgeSalaried": 60,
+      "maxAgeSelfEmployed": 65,
+      "disclaimer": "A rough estimate from the figures you enter and an assumed limit on EMIs as a share of income. Lenders also check credit history, job or business stability, age and property. It is not an approval or an offer. Business loan results are especially rough because lenders may assess turnover and banking."
+    },
+    "balanceTransfer": {
+      "enabled": true,
+      "amount": {
+        "min": 100000,
+        "max": 50000000,
+        "step": 10000,
+        "default": 800000
+      },
+      "currentRate": {
+        "min": 7,
+        "max": 36,
+        "step": 0.05,
+        "default": 16
+      },
+      "months": {
+        "min": 12,
+        "max": 360,
+        "step": 6,
+        "default": 60
+      },
+      "emisPaid": {
+        "min": 1,
+        "max": 300,
+        "step": 1,
+        "default": 12
+      },
+      "newRate": {
+        "min": 7,
+        "max": 30,
+        "step": 0.05,
+        "default": 12
+      },
+      "newMonths": {
+        "min": 6,
+        "max": 360,
+        "step": 6,
+        "default": 48
+      },
+      "processingFeePercent": {
+        "min": 0,
+        "max": 5,
+        "step": 0.05,
+        "default": 1
+      },
+      "foreclosurePercent": {
+        "min": 0,
+        "max": 6,
+        "step": 0.1,
+        "default": 3
+      },
+      "otherCosts": {
+        "min": 0,
+        "max": 500000,
+        "step": 500,
+        "default": 0
+      },
+      "gstPercent": 18,
+      "disclaimer": "An estimate using a reducing balance. Actual closure amounts depend on dates, your agreement and lender charges. No prepayment charge applies to floating-rate loans to individuals for non-business use sanctioned or renewed from 1 January 2026, so set the closure charge to 0 for those. A longer tenure can lower the EMI and raise the total cost."
+    }
+  },
+  "seo-settings": {
+    "titleTemplate": "%s | Master FinServe",
+    "defaultTitle": "Master FinServe: loan help across India",
+    "defaultDescription": "Loan facilitator since 2016. Personal, business and property loans with banks and NBFCs. No fee to customers. The lender decides.",
+    "ogImage": null,
+    "targetKeywords": [
+      {
+        "keyword": "loan consultant in India",
+        "page": "/",
+        "note": "Brand and general DSA intent"
+      },
+      {
+        "keyword": "loan agent near me",
+        "page": "/",
+        "note": "Brand and general DSA intent"
+      },
+      {
+        "keyword": "DSA loan agent",
+        "page": "/",
+        "note": "Brand and general DSA intent"
+      },
+      {
+        "keyword": "loan facilitator India",
+        "page": "/",
+        "note": "Brand and general DSA intent"
+      },
+      {
+        "keyword": "personal loan consultant",
+        "page": "/loans/personal-loan",
+        "note": "Product page; long tail"
+      },
+      {
+        "keyword": "personal loan for salaried 25000 salary",
+        "page": "/loans/personal-loan",
+        "note": "Product page; long tail"
+      },
+      {
+        "keyword": "personal loan for salaried 30000 salary",
+        "page": "/loans/personal-loan",
+        "note": "Product page; long tail"
+      },
+      {
+        "keyword": "personal loan with existing EMI",
+        "page": "/loans/personal-loan",
+        "note": "Product page; long tail"
+      },
+      {
+        "keyword": "low CIBIL personal loan help",
+        "page": "/loans/personal-loan",
+        "note": "Product page; long tail"
+      },
+      {
+        "keyword": "debt consolidation loan",
+        "page": "/loans/personal-loan",
+        "note": "Product page; long tail"
+      },
+      {
+        "keyword": "business loan consultant",
+        "page": "/loans/business-loan",
+        "note": "Product page"
+      },
+      {
+        "keyword": "business loan DSA",
+        "page": "/loans/business-loan",
+        "note": "Product page"
+      },
+      {
+        "keyword": "business loan for proprietorship",
+        "page": "/loans/business-loan",
+        "note": "Product page"
+      },
+      {
+        "keyword": "unsecured business loan without collateral",
+        "page": "/loans/business-loan",
+        "note": "Product page"
+      },
+      {
+        "keyword": "business loan on GST turnover",
+        "page": "/loans/business-loan",
+        "note": "Product page"
+      },
+      {
+        "keyword": "business loan on bank statement",
+        "page": "/loans/business-loan",
+        "note": "Product page"
+      },
+      {
+        "keyword": "loan against property consultant",
+        "page": "/loans/loan-against-property",
+        "note": "Product page"
+      },
+      {
+        "keyword": "mortgage loan agent near me",
+        "page": "/loans/loan-against-property",
+        "note": "Product page"
+      },
+      {
+        "keyword": "loan against property for self employed",
+        "page": "/loans/loan-against-property",
+        "note": "Product page"
+      },
+      {
+        "keyword": "loan against property without ITR",
+        "page": "/loans/loan-against-property",
+        "note": "Product page"
+      },
+      {
+        "keyword": "loan against commercial property",
+        "page": "/loans/loan-against-property",
+        "note": "Product page"
+      },
+      {
+        "keyword": "loan against rented property",
+        "page": "/loans/loan-against-property",
+        "note": "Product page"
+      },
+      {
+        "keyword": "doctor loan",
+        "page": "/loans/doctor-loan",
+        "note": "Product page"
+      },
+      {
+        "keyword": "loan for MBBS doctors",
+        "page": "/loans/doctor-loan",
+        "note": "Product page"
+      },
+      {
+        "keyword": "loan for BDS doctors",
+        "page": "/loans/doctor-loan",
+        "note": "Product page"
+      },
+      {
+        "keyword": "loan for BAMS BHMS doctors",
+        "page": "/loans/doctor-loan",
+        "note": "Product page"
+      },
+      {
+        "keyword": "clinic setup loan",
+        "page": "/loans/doctor-loan",
+        "note": "Product page"
+      },
+      {
+        "keyword": "medical equipment loan",
+        "page": "/loans/doctor-loan",
+        "note": "Product page"
+      },
+      {
+        "keyword": "home loan agent",
+        "page": "/loans/home-loan",
+        "note": "Product page"
+      },
+      {
+        "keyword": "home loan documents for self employed",
+        "page": "/loans/home-loan",
+        "note": "Product page"
+      },
+      {
+        "keyword": "home loan eligibility salaried",
+        "page": "/loans/home-loan",
+        "note": "Product page"
+      },
+      {
+        "keyword": "used car loan agent",
+        "page": "/loans/car-loan",
+        "note": "Product page"
+      },
+      {
+        "keyword": "two wheeler loan documents",
+        "page": "/loans/two-wheeler-loan",
+        "note": "Product page"
+      },
+      {
+        "keyword": "education loan consultant",
+        "page": "/loans/education-loan",
+        "note": "Product page"
+      },
+      {
+        "keyword": "gold loan LTV RBI",
+        "page": "/loans/gold-loan",
+        "note": "Product page"
+      },
+      {
+        "keyword": "home loan balance transfer",
+        "page": "/loans/balance-transfer",
+        "note": "Product page"
+      },
+      {
+        "keyword": "personal loan balance transfer",
+        "page": "/loans/balance-transfer",
+        "note": "Product page"
+      },
+      {
+        "keyword": "cash credit limit for traders",
+        "page": "/loans/working-capital",
+        "note": "Product page"
+      },
+      {
+        "keyword": "working capital loan for MSME",
+        "page": "/loans/working-capital",
+        "note": "Product page"
+      },
+      {
+        "keyword": "machinery loan for small business",
+        "page": "/loans/machinery-loan",
+        "note": "Product page"
+      },
+      {
+        "keyword": "help choosing credit card",
+        "page": "/loans/credit-card",
+        "note": "Product page"
+      },
+      {
+        "keyword": "loan EMI calculator",
+        "page": "/calculators/emi",
+        "note": "Tool"
+      },
+      {
+        "keyword": "loan eligibility calculator FOIR",
+        "page": "/calculators/eligibility",
+        "note": "Tool"
+      },
+      {
+        "keyword": "LAP eligibility calculator",
+        "page": "/calculators/eligibility",
+        "note": "Tool"
+      },
+      {
+        "keyword": "balance transfer savings calculator",
+        "page": "/calculators/balance-transfer",
+        "note": "Tool"
+      },
+      {
+        "keyword": "what is FOIR in loan",
+        "page": "/blog/what-is-foir",
+        "note": "Guide"
+      },
+      {
+        "keyword": "FOIR calculation example",
+        "page": "/blog/what-is-foir",
+        "note": "Guide"
+      },
+      {
+        "keyword": "personal loan balance transfer worth it",
+        "page": "/blog/is-a-loan-balance-transfer-worth-it",
+        "note": "Guide"
+      },
+      {
+        "keyword": "foreclosure charges RBI 2026",
+        "page": "/blog/loan-prepayment-charges-rbi-rules",
+        "note": "Guide"
+      },
+      {
+        "keyword": "prepayment charges on business loan",
+        "page": "/blog/loan-prepayment-charges-rbi-rules",
+        "note": "Guide"
+      },
+      {
+        "keyword": "business loan vs loan against property",
+        "page": "/blog/business-loan-vs-loan-against-property-vs-overdraft",
+        "note": "Guide"
+      },
+      {
+        "keyword": "overdraft vs term loan",
+        "page": "/blog/business-loan-vs-loan-against-property-vs-overdraft",
+        "note": "Guide"
+      },
+      {
+        "keyword": "business loan documents for proprietorship",
+        "page": "/blog/business-loan-documents-for-proprietorship",
+        "note": "Guide"
+      },
+      {
+        "keyword": "how to check loan DSA is genuine",
+        "page": "/blog/how-to-check-a-loan-agent-is-genuine",
+        "note": "Guide"
+      },
+      {
+        "keyword": "loan processing fee fraud",
+        "page": "/blog/how-to-check-a-loan-agent-is-genuine",
+        "note": "Guide"
+      }
+    ],
+    "ga4Id": "",
+    "metaPixelId": "",
+    "googleVerification": "",
+    "bingVerification": ""
+  },
+  "crm-settings": {
+    "leadSources": [
+      "website",
+      "WhatsApp ads",
+      "referral",
+      "Google",
+      "walk-in",
+      "other"
+    ],
+    "whatsappTemplates": [
+      {
+        "name": "First reply",
+        "message": "Hello {name}, this is Master FinServe. We got your enquiry about a {loan}. When is a good time to call you between 9 am and 7 pm?"
+      },
+      {
+        "name": "Missed call",
+        "message": "Hello {name}, we tried calling about your {loan} enquiry and could not reach you. Please tell us a time that suits you."
+      },
+      {
+        "name": "Document list",
+        "message": "Hello {name}, for your {loan} we need some documents. We will send the list here. Please do not send any OTP, PIN or password."
+      },
+      {
+        "name": "Documents pending",
+        "message": "Hello {name}, a few documents for your {loan} file are still pending. Please share them when you can, or tell us if you need help with any."
+      },
+      {
+        "name": "Submitted to lender",
+        "message": "Hello {name}, your {loan} file has been sent to the lender. The lender will verify it and may call you. The decision is theirs. We will update you."
+      },
+      {
+        "name": "Follow up",
+        "message": "Hello {name}, checking in about your {loan} enquiry. Do you still want to go ahead? Reply STOP if you do not want further messages."
+      }
+    ]
+  }
+}

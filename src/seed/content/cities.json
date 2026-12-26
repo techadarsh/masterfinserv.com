@@ -1,0 +1,532 @@
+[
+  {
+    "name": "Delhi",
+    "slug": "delhi",
+    "state": "Delhi",
+    "tier": 1,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 1
+  },
+  {
+    "name": "Mumbai",
+    "slug": "mumbai",
+    "state": "Maharashtra",
+    "tier": 1,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 2
+  },
+  {
+    "name": "Bengaluru",
+    "slug": "bengaluru",
+    "state": "Karnataka",
+    "tier": 1,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 3
+  },
+  {
+    "name": "Hyderabad",
+    "slug": "hyderabad",
+    "state": "Telangana",
+    "tier": 1,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 4
+  },
+  {
+    "name": "Chennai",
+    "slug": "chennai",
+    "state": "Tamil Nadu",
+    "tier": 1,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 5
+  },
+  {
+    "name": "Kolkata",
+    "slug": "kolkata",
+    "state": "West Bengal",
+    "tier": 1,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 6
+  },
+  {
+    "name": "Pune",
+    "slug": "pune",
+    "state": "Maharashtra",
+    "tier": 1,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 7
+  },
+  {
+    "name": "Ahmedabad",
+    "slug": "ahmedabad",
+    "state": "Gujarat",
+    "tier": 1,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 8
+  },
+  {
+    "name": "Indore",
+    "slug": "indore",
+    "state": "Madhya Pradesh",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 9
+  },
+  {
+    "name": "Bhopal",
+    "slug": "bhopal",
+    "state": "Madhya Pradesh",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 10
+  },
+  {
+    "name": "Jaipur",
+    "slug": "jaipur",
+    "state": "Rajasthan",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 11
+  },
+  {
+    "name": "Lucknow",
+    "slug": "lucknow",
+    "state": "Uttar Pradesh",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 12
+  },
+  {
+    "name": "Surat",
+    "slug": "surat",
+    "state": "Gujarat",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 13
+  },
+  {
+    "name": "Nagpur",
+    "slug": "nagpur",
+    "state": "Maharashtra",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 14
+  },
+  {
+    "name": "Vadodara",
+    "slug": "vadodara",
+    "state": "Gujarat",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 15
+  },
+  {
+    "name": "Chandigarh",
+    "slug": "chandigarh",
+    "state": "Chandigarh",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 16
+  },
+  {
+    "name": "Kochi",
+    "slug": "kochi",
+    "state": "Kerala",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 17
+  },
+  {
+    "name": "Coimbatore",
+    "slug": "coimbatore",
+    "state": "Tamil Nadu",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 18
+  },
+  {
+    "name": "Visakhapatnam",
+    "slug": "visakhapatnam",
+    "state": "Andhra Pradesh",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 19
+  },
+  {
+    "name": "Patna",
+    "slug": "patna",
+    "state": "Bihar",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 20
+  },
+  {
+    "name": "Nashik",
+    "slug": "nashik",
+    "state": "Maharashtra",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 21
+  },
+  {
+    "name": "Rajkot",
+    "slug": "rajkot",
+    "state": "Gujarat",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 22
+  },
+  {
+    "name": "Kanpur",
+    "slug": "kanpur",
+    "state": "Uttar Pradesh",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 23
+  },
+  {
+    "name": "Ludhiana",
+    "slug": "ludhiana",
+    "state": "Punjab",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 24
+  },
+  {
+    "name": "Agra",
+    "slug": "agra",
+    "state": "Uttar Pradesh",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 25
+  },
+  {
+    "name": "Varanasi",
+    "slug": "varanasi",
+    "state": "Uttar Pradesh",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 26
+  },
+  {
+    "name": "Gurugram",
+    "slug": "gurugram",
+    "state": "Haryana",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 27
+  },
+  {
+    "name": "Noida",
+    "slug": "noida",
+    "state": "Uttar Pradesh",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 28
+  },
+  {
+    "name": "Ghaziabad",
+    "slug": "ghaziabad",
+    "state": "Uttar Pradesh",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 29
+  },
+  {
+    "name": "Faridabad",
+    "slug": "faridabad",
+    "state": "Haryana",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 30
+  },
+  {
+    "name": "Thane",
+    "slug": "thane",
+    "state": "Maharashtra",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 31
+  },
+  {
+    "name": "Raipur",
+    "slug": "raipur",
+    "state": "Chhattisgarh",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 32
+  },
+  {
+    "name": "Bhubaneswar",
+    "slug": "bhubaneswar",
+    "state": "Odisha",
+    "tier": 2,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 33
+  },
+  {
+    "name": "Ujjain",
+    "slug": "ujjain",
+    "state": "Madhya Pradesh",
+    "tier": 3,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 34
+  },
+  {
+    "name": "Gwalior",
+    "slug": "gwalior",
+    "state": "Madhya Pradesh",
+    "tier": 3,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 35
+  },
+  {
+    "name": "Jabalpur",
+    "slug": "jabalpur",
+    "state": "Madhya Pradesh",
+    "tier": 3,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 36
+  },
+  {
+    "name": "Sagar",
+    "slug": "sagar",
+    "state": "Madhya Pradesh",
+    "tier": 3,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 37
+  },
+  {
+    "name": "Ratlam",
+    "slug": "ratlam",
+    "state": "Madhya Pradesh",
+    "tier": 3,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 38
+  },
+  {
+    "name": "Dewas",
+    "slug": "dewas",
+    "state": "Madhya Pradesh",
+    "tier": 3,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 39
+  },
+  {
+    "name": "Satna",
+    "slug": "satna",
+    "state": "Madhya Pradesh",
+    "tier": 3,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 40
+  },
+  {
+    "name": "Udaipur",
+    "slug": "udaipur",
+    "state": "Rajasthan",
+    "tier": 3,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 41
+  },
+  {
+    "name": "Kota",
+    "slug": "kota",
+    "state": "Rajasthan",
+    "tier": 3,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 42
+  },
+  {
+    "name": "Ajmer",
+    "slug": "ajmer",
+    "state": "Rajasthan",
+    "tier": 3,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 43
+  },
+  {
+    "name": "Bikaner",
+    "slug": "bikaner",
+    "state": "Rajasthan",
+    "tier": 3,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 44
+  },
+  {
+    "name": "Bilaspur",
+    "slug": "bilaspur",
+    "state": "Chhattisgarh",
+    "tier": 3,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 45
+  },
+  {
+    "name": "Jhansi",
+    "slug": "jhansi",
+    "state": "Uttar Pradesh",
+    "tier": 3,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 46
+  },
+  {
+    "name": "Gorakhpur",
+    "slug": "gorakhpur",
+    "state": "Uttar Pradesh",
+    "tier": 3,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 47
+  },
+  {
+    "name": "Bhavnagar",
+    "slug": "bhavnagar",
+    "state": "Gujarat",
+    "tier": 3,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 48
+  },
+  {
+    "name": "Jamnagar",
+    "slug": "jamnagar",
+    "state": "Gujarat",
+    "tier": 3,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 49
+  },
+  {
+    "name": "Kolhapur",
+    "slug": "kolhapur",
+    "state": "Maharashtra",
+    "tier": 3,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 50
+  },
+  {
+    "name": "Akola",
+    "slug": "akola",
+    "state": "Maharashtra",
+    "tier": 3,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 51
+  },
+  {
+    "name": "Hisar",
+    "slug": "hisar",
+    "state": "Haryana",
+    "tier": 3,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 52
+  },
+  {
+    "name": "Rohtak",
+    "slug": "rohtak",
+    "state": "Haryana",
+    "tier": 3,
+    "hasPage": false,
+    "localContent": "",
+    "faqs": [],
+    "order": 53
+  }
+]

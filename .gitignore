@@ -1,0 +1,23 @@
+node_modules/
+.next/
+/coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets: only the example file is committed
+.env
+.env.*
+!.env.example
+*.pem
+
+# Uploaded files and backups
+/media/
+/backups/
+
+/test-results/
+/playwright-report/
+/blob-report/
+
+.DS_Store
+.vercel
+*.log
