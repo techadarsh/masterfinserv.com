@@ -2,8 +2,10 @@ import 'server-only'
 import type { Where } from 'payload'
 import { CITY_PAGE_MIN_CHARS, cityHasPage } from '@/lib/cities'
 import { offerState } from '@/lib/offers'
+import type { RedirectRule } from '@/lib/redirects'
 import type { Category, City, Faq, Lender, LoanProduct, Media, Offer, Page, Post, Team, Testimonial } from '@/payload-types'
 import { asSite, cached, payloadClient, related, relatedList } from './core'
+import { previewUser } from './preview'
 
 export { CITY_PAGE_MIN_CHARS }
 
@@ -61,23 +63,38 @@ export const getFeaturedProducts = async (): Promise<ProductSummary[]> => {
   return featured.length ? featured : all.slice(0, 6)
 }
 
-export const getProduct = cached(
+const toDetail = (doc: LoanProduct): ProductDetail => ({
+  ...slugged(doc),
+  lenders: relatedList<Lender>(doc.lenders).filter((l) => l.showOnSite && l._status !== 'draft').map(toLender),
+  relatedProducts: relatedList<LoanProduct>(doc.relatedProducts).filter((p) => p._status !== 'draft').map(toSummary),
+})
+
+/** The latest saved version, for a signed-in admin or editor in preview. Never cached. */
+const findDraft = async <C extends 'posts' | 'loan-products'>(collection: C, slug: string) => {
+  const user = await previewUser()
+  if (!user) return undefined
+  const { docs } = await (
+    await payloadClient()
+  ).find({ collection, draft: true, user, overrideAccess: false, depth: 2, limit: 1, where: { slug: { equals: slug } } })
+  return docs[0]
+}
+
+const readProduct = cached(
   'product',
   ['loan-products', 'lenders', 'media'],
   async (slug: string): Promise<ProductDetail | null> => {
     const { docs } = await (
       await payloadClient()
     ).find({ collection: 'loan-products', ...asSite(), depth: 2, limit: 1, where: { slug: { equals: slug } } })
-    const doc = docs[0]
-    return doc
-      ? {
-          ...slugged(doc),
-          lenders: relatedList<Lender>(doc.lenders).filter((l) => l.showOnSite).map(toLender),
-          relatedProducts: relatedList<LoanProduct>(doc.relatedProducts).map(toSummary),
-        }
-      : null
+    return docs[0] ? toDetail(docs[0]) : null
   },
 )
+
+/** In preview this is the latest draft, so loan pages need nothing of their own for it. */
+export const getProduct = async (slug: string): Promise<ProductDetail | null> => {
+  const draft = (await findDraft('loan-products', slug)) as LoanProduct | undefined
+  return draft ? toDetail(draft) : readProduct(slug)
+}
 
 /* Lenders ---------------------------------------------------------------------------------- */
 
@@ -213,26 +230,37 @@ export const getPosts = ({
     Math.min(Math.max(1, Math.floor(limit) || POSTS_PER_PAGE), 50),
   )
 
-export const getPost = cached(
+/** A draft relation only shows to the person previewing; the page must look as it will to visitors. */
+const published = <T extends { _status?: string | null }>(value: T | number | null | undefined): T | null =>
+  value && typeof value === 'object' && value._status !== 'draft' ? value : null
+
+const toPostDetail = (doc: Post): PostDetail => {
+  const product = published<LoanProduct>(doc.relatedProduct)
+  return {
+    ...slugged(doc),
+    cover: related<Media>(doc.cover),
+    category: toCategory(doc.category),
+    author: toAuthor(published<Team>(doc.author)),
+    reviewer: toAuthor(published<Team>(doc.reviewer)),
+    relatedProduct: product && toSummary(product),
+  }
+}
+
+const readPost = cached(
   'post',
   [...POST_TAGS, 'loan-products', 'pages', 'cities'],
   async (slug: string): Promise<PostDetail | null> => {
     const { docs } = await (
       await payloadClient()
     ).find({ collection: 'posts', ...asSite(), depth: 2, limit: 1, where: { slug: { equals: slug } } })
-    const doc = docs[0]
-    if (!doc) return null
-    const product = related<LoanProduct>(doc.relatedProduct)
-    return {
-      ...slugged(doc),
-      cover: related<Media>(doc.cover),
-      category: toCategory(doc.category),
-      author: toAuthor(doc.author),
-      reviewer: toAuthor(doc.reviewer),
-      relatedProduct: product && toSummary(product),
-    }
+    return docs[0] ? toPostDetail(docs[0]) : null
   },
 )
+
+export const getPost = async (slug: string): Promise<PostDetail | null> => {
+  const draft = (await findDraft('posts', slug)) as Post | undefined
+  return draft ? toPostDetail(draft) : readPost(slug)
+}
 
 /** All article links, for the sitemap. */
 export const getPostSlugs = cached(
@@ -366,3 +394,12 @@ export const getCity = cached(
     return docs[0] && cityHasPage(docs[0]) ? slugged(docs[0]) : null
   },
 )
+
+/* Redirects -------------------------------------------------------------------------------- */
+
+export const getRedirects = cached('redirects', ['redirects'], async (): Promise<RedirectRule[]> => {
+  const { docs } = await (
+    await payloadClient()
+  ).find({ collection: 'redirects', ...asSite(), depth: 0, pagination: false })
+  return docs.map((r) => ({ from: r.from, to: r.to, permanent: r.permanent !== false }))
+})

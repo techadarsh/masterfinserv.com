@@ -59,6 +59,7 @@ Collections (all publishable ones use drafts, `schedulePublish`, slug, `order`, 
 - `faqs`: question, answer, group (general, process, fees, eligibility), showOnHome, order.
 - `pages`: title, slug, content (lexical), lastUpdated. Legal pages live here.
 - `cities`: name, slug, state, tier (1, 2, 3), localContent, faqs, hasPage. A city gets its own indexable page only when `hasPage` is on and local content is at least 1200 characters. Otherwise it is only named on `/locations`. No product x city matrix: Google treats it as doorway abuse.
+- `redirects`: from, to (page on this site or https), permanent. Made automatically when a published article or loan type is renamed; applied only where nothing is published, via `redirectOrNotFound`.
 - `leads`: see CRM.
 
 Globals:

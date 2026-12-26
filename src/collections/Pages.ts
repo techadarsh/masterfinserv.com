@@ -7,7 +7,7 @@ import { contentAdmin, publishable } from './content'
 /** Addresses that belong to fixed routes, so a page may not take them. */
 export const RESERVED_SLUGS = [
   'loans', 'offers', 'lenders', 'calculators', 'blog', 'locations', 'about', 'contact', 'apply',
-  'admin', 'api', 'sitemap', 'robots', 'sitemap-xml', 'robots-txt', 'media',
+  'admin', 'api', '_next', 'sitemap', 'robots', 'sitemap-xml', 'robots-txt', 'media',
 ]
 
 export const Pages: CollectionConfig = {

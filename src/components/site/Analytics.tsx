@@ -2,6 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from 'react'
 import { Button } from '@/components/ui/Button'
+import { SiteLink } from '@/components/ui/SiteLink'
 import { rememberCampaign } from '@/lib/leads/campaign'
 
 const KEY = 'mfs-cookies'
@@ -95,9 +96,9 @@ export function Analytics({ ga4Id, metaPixelId }: { ga4Id?: string | null; metaP
         <p className="max-w-[62ch] text-small">
           May we use {tools} to see which pages and adverts help people? They set cookies. The site works the same if you
           say no.{' '}
-          <a href="/privacy-policy" className="link">
+          <SiteLink href="/privacy-policy" className="link">
             Privacy policy
-          </a>
+          </SiteLink>
         </p>
         <div className="flex gap-3 max-sm:w-full max-sm:*:flex-1">
           <Button variant="secondary" className="min-h-12!" onClick={() => save('no')}>

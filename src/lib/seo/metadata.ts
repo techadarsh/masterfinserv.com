@@ -1,7 +1,7 @@
 import 'server-only'
 import type { Metadata } from 'next'
 import { getSeo } from '@/lib/data'
-import { siteUrl } from '@/lib/site-url'
+import { siteIndexable, siteUrl } from '@/lib/site-url'
 import type { Media } from '@/payload-types'
 
 export const DEFAULT_OG_IMAGE = '/images/og-default.png'
@@ -55,7 +55,11 @@ export async function buildMetadata({
     title: fullTitle ? { absolute: pageTitle } : pageTitle,
     description: about,
     alternates: { canonical: absoluteUrl(path) },
-    robots: noIndex || meta?.noIndex ? { index: false, follow: true } : undefined,
+    robots: !siteIndexable()
+      ? { index: false, follow: false }
+      : noIndex || meta?.noIndex
+        ? { index: false, follow: true }
+        : undefined,
     openGraph: {
       type: article ? 'article' : 'website',
       title: pageTitle,

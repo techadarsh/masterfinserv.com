@@ -4,6 +4,7 @@ import { editor } from '@/fields/editor'
 import { seoField } from '@/fields/seo'
 import { orderField, slugField } from '@/fields/slug'
 import { revalidateCollection } from '@/hooks/revalidate'
+import { withSlugRedirects } from '@/hooks/slugRedirects'
 import { contentAdmin, publishable } from './content'
 
 export const Categories: CollectionConfig = {
@@ -33,18 +34,22 @@ export const Posts: CollectionConfig = {
     group: 'Content',
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'author', 'publishedAt', '_status'],
+    preview: (doc) => (doc?.id ? `/api/preview?collection=posts&id=${String(doc.id)}` : null),
     description: 'Guides for the blog. Name a real author and reviewer: Google and readers trust them more.',
   },
   defaultSort: '-publishedAt',
-  hooks: {
-    ...publishable.hooks,
-    beforeChange: [
-      ({ data }) => {
-        if (data._status === 'published' && !data.publishedAt) data.publishedAt = new Date().toISOString()
-        return data
-      },
-    ],
-  },
+  hooks: withSlugRedirects(
+    {
+      ...publishable.hooks,
+      beforeChange: [
+        ({ data }) => {
+          if (data._status === 'published' && !data.publishedAt) data.publishedAt = new Date().toISOString()
+          return data
+        },
+      ],
+    },
+    '/blog',
+  ),
   fields: [
     {
       type: 'tabs',
