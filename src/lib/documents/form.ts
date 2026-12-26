@@ -88,7 +88,7 @@ export const DETAIL_GROUPS: DetailGroup[] = [
     key: 'loan',
     title: 'The loan you need',
     fields: [
-      { key: 'amount', label: 'How much money do you need?', kind: 'amount', help: 'You can write 5 lakh, 1.2 crore or 500000.' },
+      { key: 'amount', label: 'How much money do you need?', kind: 'amount', help: 'At least ₹1 lakh. You can write 5 lakh, 1.2 crore or 500000.' },
       { key: 'tenureYears', label: 'In how many years do you want to repay it?', kind: 'number', min: 1, max: 30 },
     ],
   },
@@ -139,7 +139,7 @@ export const checkDetail = (f: DetailField, raw: string, now = new Date()): { va
     }
     case 'amount': {
       const amount = parseAmount(value)
-      return amount && amount >= 1000 && amount <= 1e10 ? { value: String(amount) } : bad('Write the amount, for example 5 lakh or 500000.')
+      return amount && amount >= 1e5 && amount <= 1e10 ? { value: String(amount) } : bad(amount && amount < 1e5 ? 'Loans start at ₹1 lakh.' : 'Write the amount, for example 5 lakh or 500000.')
     }
     default: {
       const max = f.kind === 'address' ? 400 : 120

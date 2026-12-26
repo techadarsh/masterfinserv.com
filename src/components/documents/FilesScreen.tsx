@@ -1,7 +1,7 @@
 'use client'
 import { useId, useRef, useState } from 'react'
 import { Button } from '@/components/ui/Button'
-import { Field, Input } from '@/components/ui/Field'
+import { Field, Input, StarNote } from '@/components/ui/Field'
 import { fileSize } from '@/lib/documents/size'
 import type { CustomerFile, CustomerStep } from '@/lib/documents/steps'
 import { call } from './api'
@@ -62,14 +62,14 @@ export function FilesScreen({ step: s, number, of, maxBytes, uploads, names, loc
 
   return (
     <div>
-      <Title step={number} of={of}>{s.title}</Title>
+      <Title step={number} of={of} required={s.required}>{s.title}</Title>
       {s.help && <p>{s.help}</p>}
       {s.helpUrl && (
         <p className="mt-1">
           <a href={s.helpUrl} target="_blank" rel="noopener noreferrer" className="link tap">Open {new URL(s.helpUrl).hostname.replace(/^www\./, '')}</a>
         </p>
       )}
-      {!s.required && <p className="mt-3 text-muted">You can leave this out if you do not have it.</p>}
+      {s.required ? <StarNote className="mt-3">means we need this paper.</StarNote> : <p className="mt-3 text-muted">You can leave this out if you do not have it.</p>}
 
       {(files.length > 0 || uploads.length > 0) && (
         <ul className="mt-6 border-t-2 border-deep" aria-label="Your files">

@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useId, useRef, useState, useTransition, type FormEvent } from 'react'
 import { Button, LinkButton } from '@/components/ui/Button'
-import { controlProps, Field, FieldError, FieldHelp, Input, Textarea } from '@/components/ui/Field'
+import { controlProps, Field, FieldError, FieldHelp, Input, Star, StarNote, Textarea } from '@/components/ui/Field'
 import { ChatIcon } from '@/components/ui/icons'
 import { Select } from '@/components/ui/Select'
 import type { PublicEnquiryForm } from '@/lib/data'
@@ -158,7 +158,7 @@ export function EnquiryForm({
           {...controlProps(idOf(name), { error: errors[name], required })}
           className="mt-0.5 size-6 shrink-0 accent-ink"
         />
-        <span>{text}</span>
+        <span>{text}{required && <Star />}</span>
       </label>
       <FieldError id={idOf(name)}>{errors[name]}</FieldError>
     </div>
@@ -212,6 +212,7 @@ export function EnquiryForm({
             </span>
           </legend>
           {s.description && <p className="-mt-2 mb-5 text-muted">{s.description}</p>}
+          <StarNote className="mb-4" />
           <div className="grid gap-5 sm:grid-cols-2">
             {s.fields.map((f) => (
               <Question
@@ -292,7 +293,7 @@ function Question({
     const { 'aria-describedby': describedBy } = controlProps(id, { help: f.help, error })
     return (
       <fieldset className={className} aria-describedby={describedBy}>
-        <legend className="mb-1.5 font-semibold text-deep">{f.label}</legend>
+        <legend className="mb-1.5 font-semibold text-deep">{f.label}{f.required && <Star />}</legend>
         <div className={cn('grid gap-2', short && 'sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]')}>
           {f.options.map((o) => (
             <label

@@ -30,6 +30,15 @@ export function FieldHelp({ id, children }: { id: string; children?: ReactNode }
   ) : null
 }
 
+/** The star on a required question. Screen readers hear it from the control itself. */
+export const Star = () => <span aria-hidden="true" className="text-error"> *</span>
+
+export const StarNote = ({ className, children }: { className?: string; children?: ReactNode }) => (
+  <p className={cn('text-small text-muted', className)}>
+    <span className="font-semibold text-error">*</span> {children ?? 'means you must fill it in.'}
+  </p>
+)
+
 type FieldProps = {
   id: string
   label: ReactNode
@@ -46,6 +55,7 @@ export function Field({ id, label, help, error, required, className, children }:
     <div className={className}>
       <label htmlFor={id} className="mb-1.5 block font-semibold text-deep">
         {label}
+        {required && <Star />}
       </label>
       {children(controlProps(id, { help, error, required }))}
       <FieldError id={id}>{error}</FieldError>
