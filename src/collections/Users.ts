@@ -57,7 +57,12 @@ export const Users: CollectionConfig = {
       async ({ data, operation, originalDoc, req }) => {
         if (operation === 'create') {
           const { totalDocs } = await req.payload.count({ collection: 'users', req })
-          if (totalDocs === 0) data.role = 'admin'
+          if (totalDocs === 0) {
+            // On a live server anyone could reach the sign-up page before the owner does.
+            if (process.env.NODE_ENV === 'production' && req.payloadAPI !== 'local')
+              throw new APIError('The first login is made on the server: set ADMIN_EMAIL and ADMIN_PASSWORD, then run the seed.', 403, null, true)
+            data.role = 'admin'
+          }
         } else if (has(originalDoc, 'admin') && !has({ ...originalDoc, ...data }, 'admin')) {
           if (await noOtherAdmin(req, originalDoc.id)) throw new APIError(LAST_ADMIN, 400, null, true)
         }

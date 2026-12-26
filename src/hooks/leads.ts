@@ -50,8 +50,9 @@ export function mergeNotes(
  */
 export const guardLeadSort: CollectionBeforeOperationHook = ({ args, req }) => {
   const { sort } = args as { sort?: string | string[] }
-  const paths = [sort ?? []].flat().flatMap((s) => String(s).split(','))
-  if (req.user && !has(req.user, 'admin') && paths.some((p) => /^\s*-?assignedTo\./.test(p)))
+  // Payload also reads "__" as a dot.
+  const paths = [sort ?? []].flat().flatMap((s) => String(s).replace(/__/g, '.').split(','))
+  if (req.user && !has(req.user, 'admin') && paths.some((p) => /^[\s-]*assignedTo\./.test(p)))
     throw new APIError('You cannot sort by this.', 400, null, true)
 }
 
@@ -74,6 +75,9 @@ export const trackLead: CollectionBeforeChangeHook<Lead> = async ({ data, origin
     // An old reason must not stay on a lead that is open again.
     if (data.stage && data.stage !== 'closed' && originalDoc?.closedReason) data.closedReason = null
     if (data.priority && data.priority !== originalDoc?.priority) events.push(`Priority: ${data.priority}`)
+    const withdrawn = data.consent?.withdrawnAt
+    if (withdrawn !== undefined && (withdrawn ?? null) !== (originalDoc?.consent?.withdrawnAt ?? null))
+      events.push(withdrawn ? `Permission withdrawn on ${formatDate(withdrawn)}` : 'Permission withdrawn: entry removed')
     if (data.followUpAt !== undefined && (data.followUpAt ?? null) !== (originalDoc?.followUpAt ?? null))
       events.push(data.followUpAt ? `Follow-up set for ${formatDate(data.followUpAt)}` : 'Follow-up cleared')
   }

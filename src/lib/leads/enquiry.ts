@@ -1,4 +1,5 @@
-import type { Payload } from 'payload'
+import { sql, type PostgresAdapter } from '@payloadcms/db-postgres'
+import { commitTransaction, createLocalReq, initTransaction, killTransaction, type Payload, type PayloadRequest } from 'payload'
 import { MAX_ACTIVITY } from '@/hooks/leads'
 import { formatINR } from '@/lib/format'
 import type { Lead } from '@/payload-types'
@@ -126,6 +127,31 @@ export async function saveEnquiry(
   loanName: string | null,
   now = new Date(),
 ): Promise<{ lead: Lead; repeat: boolean }> {
+  const req = await createLocalReq({}, payload)
+  await initTransaction(req)
+  try {
+    // One at a time for each number, or two taps on Send would both find no lead and make one each.
+    const { sessions } = payload.db as unknown as PostgresAdapter
+    const session = sessions[String(await req.transactionID)]
+    if (!session) throw new Error('The database did not start a transaction')
+    await session.db.execute(sql`select pg_advisory_xact_lock(hashtext(${`enquiry:${data.phone}`}))`)
+    const saved = await saveOnce(req, data, ctx, loanName, now)
+    await commitTransaction(req)
+    return saved
+  } catch (error) {
+    await killTransaction(req)
+    throw error
+  }
+}
+
+async function saveOnce(
+  req: PayloadRequest,
+  data: LeadData,
+  ctx: EnquiryContext,
+  loanName: string | null,
+  now: Date,
+): Promise<{ lead: Lead; repeat: boolean }> {
+  const { payload } = req
   const at = now.toISOString()
   const { docs } = await payload.find({
     collection: 'leads',
@@ -133,6 +159,8 @@ export async function saveEnquiry(
       and: [
         { phone: { equals: data.phone } },
         { stage: { in: OPEN_STAGES } },
+        // A new yes after a withdrawal is a new permission, so it gets its own lead.
+        { 'consent.withdrawnAt': { exists: false } },
         {
           or: [
             { createdAt: { greater_than: new Date(now.getTime() - REPEAT_WINDOW).toISOString() } },
@@ -145,6 +173,7 @@ export async function saveEnquiry(
     limit: 1,
     depth: 0,
     overrideAccess: true,
+    req,
   })
   const existing = docs[0]
 
@@ -166,6 +195,7 @@ export async function saveEnquiry(
       },
       depth: 0,
       overrideAccess: true,
+      req,
     })
     return { lead, repeat: true }
   }
@@ -192,6 +222,7 @@ export async function saveEnquiry(
     },
     depth: 0,
     overrideAccess: true,
+    req,
   })
   return { lead, repeat: false }
 }

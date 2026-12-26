@@ -2,6 +2,7 @@ import type { DefaultNodeTypes, SerializedBlockNode } from '@payloadcms/richtext
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
 import { RichText, type JSXConvertersFunction } from '@payloadcms/richtext-lexical/react'
 import type { ReactNode } from 'react'
+import { isSafeLink } from '@/fields/validate'
 import { cn } from '@/lib/cn'
 import { slugify } from '@/lib/slug'
 import type { CalloutBlock, CtaInlineBlock, FaqInlineBlock, Media } from '@/payload-types'
@@ -33,9 +34,9 @@ type LinkFields = {
   doc?: { relationTo: string; value: unknown } | null
 }
 
-/** Null when the linked page is a draft or gone; the words then stay as plain text. */
+/** Null when the linked page is a draft or gone, or the address could run a script; the words then stay as plain text. */
 const hrefOf = ({ linkType, url, doc }: LinkFields): string | null => {
-  if (linkType !== 'internal') return url || null
+  if (linkType !== 'internal') return url && isSafeLink(url) ? url : null
   const target = doc?.value
   const slug = target && typeof target === 'object' && 'slug' in target ? target.slug : null
   return doc && slug ? `${PATHS[doc.relationTo] ?? '/'}${String(slug)}` : null

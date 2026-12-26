@@ -35,7 +35,7 @@ The server applies committed migrations by itself when it starts in production.
 | `SITE_URL` | yes | Public address without a final slash. **The admin panel rejects actions if it differs from the address in the browser** |
 | `SITE_INDEXABLE` | at launch | Every page says "noindex" until this is `true`. Set it on the live domain only, then restart |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` | first seed | The first admin. The password (10+ characters) is only used to create it |
-| `CRON_SECRET` | for scheduling | 16+ random characters. Without it nothing is published on schedule |
+| `CRON_SECRET` | yes | 16+ random characters. Without it nothing is published on schedule and old leads are never deleted |
 | `TRUSTED_PROXY_HOPS` | yes behind a proxy | Proxies in front of the app: Caddy or nginx 1, Vercel 1, none 0. Too high lets visitors fake their address; at 0 the consent record has no address and the enquiry limit is shared by everyone |
 | `MEDIA_DIR` | no | Upload folder, default `./media` |
 | `S3_BUCKET`, `S3_REGION`, `S3_ENDPOINT`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | on Vercel | S3-compatible storage, used when `S3_BUCKET` is set |
@@ -47,7 +47,7 @@ The server applies committed migrations by itself when it starts in production.
 
 `pnpm seed` reads `src/seed/content/*.json`. It can be run again at any time: it adds what is missing, updates entries nobody has touched, and leaves alone everything edited or deleted in the panel. `pnpm seed --force` overwrites edits too. It ends with a list of anything it could not use.
 
-**Seed right after the first deploy.** Until a login exists, the first person to open `/admin` becomes the admin.
+The seed makes the admin login only while there is no admin. On a live server it is the only way to make the first one: the sign-up page is refused there. After that, take `ADMIN_PASSWORD` out of `.env`. Locked out for good? Set a new `ADMIN_EMAIL` and `ADMIN_PASSWORD` and run the seed with `--force`, which also overwrites edited content.
 
 ## Deploy on the Contabo server (pm2 + nginx)
 
@@ -247,6 +247,13 @@ docker compose exec -T db pg_restore -U masterfinserv -d masterfinserv --clean -
 "Preview" on an article or loan type opens it on the website as it will look, drafts included. It works only for a signed-in admin or editor; "Exit preview" at the top goes back to the public view.
 
 Content > Redirects sends old addresses to new ones. Renaming a published article or loan type adds one by itself. A page with a changeable address must call `redirectOrNotFound` (`src/lib/redirect-or-404.ts`) instead of `notFound()`.
+
+## Customers' personal data
+
+- **Keeping time.** The privacy policy promises 24 months. `/api/cron` deletes a lead once nobody has changed it and the person has not written for 24 months. A follow-up date in the future keeps a lead longer, for a dispute or a lender agreement. Export what your accounts need before that.
+- **Withdrawal.** An admin opens the lead, sets "Permission withdrawn on" under "Source and consent", and closes the lead. The export then says "no" for offers.
+- **Erasure.** An admin deletes the lead. Backups still hold it until they are deleted too.
+- Database and mail errors are logged without the values that caused them.
 
 ## Who can do what
 

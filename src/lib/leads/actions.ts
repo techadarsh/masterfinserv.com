@@ -6,6 +6,7 @@ import { after } from 'next/server'
 import { getPayload } from 'payload'
 import { getEnquiryForm, getSettings } from '@/lib/data'
 import { whatsappUrl } from '@/lib/phone'
+import { safeError } from '@/lib/safe-error'
 import {
   cleanPagePath,
   filledTooFast,
@@ -16,7 +17,7 @@ import {
 } from './enquiry'
 import { clientIp, hashIp } from './ip'
 import { enquiryMessage } from './message'
-import { checkAnswers, FORM_FIELDS, UTM_KEYS, type Utm } from './schema'
+import { checkAnswers, FORM_FIELDS, UTM_KEYS, withoutControls, type Utm } from './schema'
 import type { EnquiryState } from './state'
 
 /** For `useActionState`. Never throws: every outcome is a state the form can show. */
@@ -85,7 +86,7 @@ export async function submitEnquiry(_previous: EnquiryState, formData: FormData)
 
     const utm: Utm = {}
     for (const key of UTM_KEYS) {
-      const value = read(`utm_${key}`).trim().slice(0, 150)
+      const value = withoutControls(read(`utm_${key}`)).trim().slice(0, 150)
       if (value) utm[key] = value
     }
     const loanName = loan?.name ?? null
@@ -107,7 +108,7 @@ export async function submitEnquiry(_previous: EnquiryState, formData: FormData)
 
     return done(enquiryMessage({ name: data.name, loan: loanName ?? undefined, amount: data.amount, city: data.city }))
   } catch (error) {
-    console.error('Enquiry could not be saved', error)
+    console.error('Enquiry could not be saved', safeError(error))
     return fail('We could not save your enquiry just now. Please try again, or call or message us.')
   }
 }
