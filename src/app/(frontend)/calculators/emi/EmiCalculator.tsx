@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { RangeField } from '@/components/ui/RangeField'
 import { amortisation, amortisationByYear, loanSummary } from '@/lib/calculators'
 import { applyHref, clamp, type EmiRanges, type EmiValues, type LoanPreset } from '@/lib/calculators/inputs'
-import { formatINR, formatLakhCrore, formatMonths, formatPercent } from '@/lib/format'
+import { formatINR, formatLakhCrore, formatMonths, formatPercent, startingRateNote } from '@/lib/format'
 import { CalculatorFrame, Footnote, Headline, Lines, LoanSelect, useShareUrl } from '../_components/parts'
 import { Schedule } from './Schedule'
 
@@ -32,6 +32,8 @@ export function EmiCalculator({
   useShareUrl(v, changed)
 
   const loan = loans.find((l) => l.slug === v.loan)
+  // With no loan type chosen the figures are those of a personal loan, so say whose starting rate it is.
+  const starting = startingRateNote(v.rate, loan ?? loans.find((l) => l.slug === 'personal-loan'))
   const sum = loanSummary(v.amount, v.rate, v.months)
   const rows = amortisation(v.amount, v.rate, v.months)
   const share = sum.totalPayment ? (v.amount / sum.totalPayment) * 100 : 100
@@ -75,6 +77,7 @@ export function EmiCalculator({
             <p className="figures mt-2.5 text-small">
               {formatLakhCrore(v.amount)} over {formatMonths(v.months)}, assuming {formatPercent(v.rate)} a year
             </p>
+            {starting && <p className="mt-1 text-small">{starting}</p>}
             <Lines
               rows={[
                 ['Total interest', rupees(sum.totalInterest)],

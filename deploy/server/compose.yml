@@ -1,4 +1,4 @@
-# Master FinServe on the live server. Lives in ~/masterfinserv next to .env; update.sh keeps it current.
+# Master FinServ on the live server. Lives in ~/masterfinserv next to .env; update.sh keeps it current.
 # Images come from the release archive (`docker load`). Nothing is ever built here.
 name: masterfinserv
 

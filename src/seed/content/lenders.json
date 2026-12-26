@@ -214,5 +214,203 @@
     "logo": null,
     "showOnSite": true,
     "order": 24
+  },
+  {
+    "name": "Bank of India",
+    "slug": "bank-of-india",
+    "type": "bank",
+    "website": "https://bankofindia.bank.in",
+    "logo": null,
+    "showOnSite": true,
+    "order": 25
+  },
+  {
+    "name": "Canara Bank",
+    "slug": "canara-bank",
+    "type": "bank",
+    "website": "https://canarabank.bank.in",
+    "logo": null,
+    "showOnSite": true,
+    "order": 26
+  },
+  {
+    "name": "Indian Bank",
+    "slug": "indian-bank",
+    "type": "bank",
+    "website": "https://indianbank.bank.in",
+    "logo": null,
+    "showOnSite": true,
+    "order": 27
+  },
+  {
+    "name": "Central Bank of India",
+    "slug": "central-bank-of-india",
+    "type": "bank",
+    "website": "https://centralbank.bank.in",
+    "logo": null,
+    "showOnSite": true,
+    "order": 28
+  },
+  {
+    "name": "Bank of Maharashtra",
+    "slug": "bank-of-maharashtra",
+    "type": "bank",
+    "website": "https://bankofmaharashtra.bank.in",
+    "logo": null,
+    "showOnSite": true,
+    "order": 29
+  },
+  {
+    "name": "Indian Overseas Bank",
+    "slug": "indian-overseas-bank",
+    "type": "bank",
+    "website": "https://iob.bank.in",
+    "logo": null,
+    "showOnSite": true,
+    "order": 30
+  },
+  {
+    "name": "IDBI Bank",
+    "slug": "idbi-bank",
+    "type": "bank",
+    "website": "https://idbi.bank.in",
+    "logo": null,
+    "showOnSite": true,
+    "order": 31
+  },
+  {
+    "name": "Federal Bank",
+    "slug": "federal-bank",
+    "type": "bank",
+    "website": "https://federal.bank.in",
+    "logo": null,
+    "showOnSite": true,
+    "order": 32
+  },
+  {
+    "name": "RBL Bank",
+    "slug": "rbl-bank",
+    "type": "bank",
+    "website": "https://rbl.bank.in",
+    "logo": null,
+    "showOnSite": true,
+    "order": 33
+  },
+  {
+    "name": "Bandhan Bank",
+    "slug": "bandhan-bank",
+    "type": "bank",
+    "website": "https://bandhan.bank.in",
+    "logo": null,
+    "showOnSite": true,
+    "order": 34
+  },
+  {
+    "name": "Equitas Small Finance Bank",
+    "slug": "equitas-small-finance-bank",
+    "type": "sfb",
+    "website": "https://equitas.bank.in",
+    "logo": null,
+    "showOnSite": true,
+    "order": 35
+  },
+  {
+    "name": "Ujjivan Small Finance Bank",
+    "slug": "ujjivan-small-finance-bank",
+    "type": "sfb",
+    "website": "https://ujjivansfb.bank.in",
+    "logo": null,
+    "showOnSite": true,
+    "order": 36
+  },
+  {
+    "name": "Jana Small Finance Bank",
+    "slug": "jana-small-finance-bank",
+    "type": "sfb",
+    "website": "https://jana.bank.in",
+    "logo": null,
+    "showOnSite": true,
+    "order": 37
+  },
+  {
+    "name": "HDB Financial Services",
+    "slug": "hdb-financial-services",
+    "type": "nbfc",
+    "website": "https://www.hdbfs.com",
+    "logo": null,
+    "showOnSite": true,
+    "order": 38
+  },
+  {
+    "name": "Shriram Finance",
+    "slug": "shriram-finance",
+    "type": "nbfc",
+    "website": "https://www.shriramfinance.in",
+    "logo": null,
+    "showOnSite": true,
+    "order": 39
+  },
+  {
+    "name": "Mahindra Finance",
+    "slug": "mahindra-finance",
+    "type": "nbfc",
+    "website": "https://www.mahindrafinance.com",
+    "logo": null,
+    "showOnSite": true,
+    "order": 40
+  },
+  {
+    "name": "Muthoot Finance",
+    "slug": "muthoot-finance",
+    "type": "nbfc",
+    "website": "https://www.muthootfinance.com",
+    "logo": null,
+    "showOnSite": true,
+    "order": 41
+  },
+  {
+    "name": "Godrej Capital",
+    "slug": "godrej-capital",
+    "type": "nbfc",
+    "website": "https://www.godrejcapital.com",
+    "logo": null,
+    "showOnSite": true,
+    "order": 42
+  },
+  {
+    "name": "InCred Finance",
+    "slug": "incred-finance",
+    "type": "nbfc",
+    "website": "https://www.incred.com",
+    "logo": null,
+    "showOnSite": true,
+    "order": 43
+  },
+  {
+    "name": "ICICI Home Finance",
+    "slug": "icici-home-finance",
+    "type": "hfc",
+    "website": "https://www.icicihfc.com",
+    "logo": null,
+    "showOnSite": true,
+    "order": 44
+  },
+  {
+    "name": "Can Fin Homes",
+    "slug": "can-fin-homes",
+    "type": "hfc",
+    "website": "https://www.canfinhomes.com",
+    "logo": null,
+    "showOnSite": true,
+    "order": 45
+  },
+  {
+    "name": "Aadhar Housing Finance",
+    "slug": "aadhar-housing-finance",
+    "type": "hfc",
+    "website": "https://www.aadharhousing.com",
+    "logo": null,
+    "showOnSite": true,
+    "order": 46
   }
 ]

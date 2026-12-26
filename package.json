@@ -2,7 +2,7 @@
   "name": "masterfinserv",
   "version": "0.1.0",
   "private": true,
-  "description": "Master FinServe: loan facilitator website with an admin panel and lead desk",
+  "description": "Master FinServ: loan facilitator website with an admin panel and lead desk",
   "type": "module",
   "packageManager": "pnpm@10.28.0",
   "engines": {

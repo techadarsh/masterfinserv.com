@@ -4,13 +4,13 @@
     "slug": "personal-loan",
     "icon": "personal-loan",
     "shortDescription": "Money for a planned or urgent expense, without pledging property.",
-    "intro": "## One EMI, no property pledged\n\nA personal loan is money you borrow on the strength of your income and repayment record. You do not mortgage a house or pledge gold. That makes the paperwork lighter, and it also means the lender studies you closely: what comes into your account every month, what already goes out as EMI and how you have repaid earlier loans.\n\n## When it fits and when it does not\n\nIt suits a one-time expense with a clear amount: a hospital bill, a wedding in the family, repairs at home, or closing several costly card balances. It suits less well if you need money again and again, or if the sum is large and you own property. A [loan against property](/loans/loan-against-property) is usually cheaper for big amounts, though your property is then at risk.\n\n## What the EMI looks like\n\nAt an assumed 13% a year, ₹5 lakh over 48 months works out to an EMI of about ₹13,414. Your rate will depend on your profile. A longer tenure lowers the EMI but adds to the total interest, so choose the shortest tenure you can pay comfortably. Try your own figures on the [EMI calculator](/calculators/emi).\n\n## Before you apply\n\n- Add up your current EMIs. Lenders compare them with your income. Our guide on [FOIR](/blog/what-is-foir) shows how.\n- Do not apply to many lenders in the same week. Each application can leave an enquiry on your credit report.\n- Ask for the processing fee, insurance and foreclosure charges in writing, not only the rate.\n\n## How we help\n\nTell us the amount, your city and how you earn. We look at which lenders’ published conditions your profile is likely to meet, tell you which papers to keep ready and follow the file with you. If an application was turned down earlier, share the reason if you know it. We can look at it again, though we cannot promise a different result.",
-    "rateMin": 10.0,
-    "rateMax": 24.0,
-    "rateNote": "Published ranges: State Bank of India 10.00% to 15.00%, HDFC Bank 10.25% to 24.00% (fixed). Other lenders, including NBFCs, may charge more.",
+    "intro": "## One EMI, no property pledged\n\nA personal loan is money you borrow on the strength of your income and repayment record. You do not mortgage a house or pledge gold. That makes the paperwork lighter, and it also means the lender studies you closely: what comes into your account every month, what already goes out as EMI and how you have repaid earlier loans.\n\n## When it fits and when it does not\n\nIt suits a one-time expense with a clear amount: a hospital bill, a wedding in the family, repairs at home, or closing several costly card balances. It suits less well if you need money again and again, or if the sum is large and you own property. A [loan against property](/loans/loan-against-property) is usually cheaper for big amounts, though your property is then at risk.\n\n## What the EMI looks like\n\nAt 9.99% a year, ₹5 lakh over 48 months works out to an EMI of about ₹12,679. That is the starting rate. The lender may set a higher one, up to 23.99%, depending on your profile. A longer tenure lowers the EMI but adds to the total interest, so choose the shortest tenure you can pay comfortably. Try your own figures on the [EMI calculator](/calculators/emi).\n\n## Before you apply\n\n- Add up your current EMIs. Lenders compare them with your income. Our guide on [FOIR](/blog/what-is-foir) shows how.\n- Do not apply to many lenders in the same week. Each application can leave an enquiry on your credit report.\n- Ask for the processing fee, insurance and foreclosure charges in writing, not only the rate.\n\n## How we help\n\nTell us the amount, your city and how you earn. We look at which lenders’ published conditions your profile is likely to meet, tell you which papers to keep ready and follow the file with you. If an application was turned down earlier, share the reason if you know it. We can look at it again, though we cannot promise a different result.",
+    "rateMin": 9.99,
+    "rateMax": 23.99,
+    "rateNote": "Rates as we work with them: 9.99% to 23.99% a year. The lender decides your rate.",
     "ratesAsOf": "2026-12-26",
-    "amountMin": 25000,
-    "amountMax": 10000000,
+    "amountMin": 100000,
+    "amountMax": 50000000,
     "tenureMinMonths": 12,
     "tenureMaxMonths": 84,
     "typicalTime": "A few working days in many cases; some lenders finish faster when documents and verification are complete.",
@@ -49,7 +49,7 @@
       },
       {
         "q": "Which factors affect my interest rate?",
-        "a": "Lenders price personal loans individually. They commonly look at your credit score, income, employer or business stability, existing EMIs and relationship with the bank. Published rates span a wide range, from around 10% to 24% a year at large banks, so your actual offer may differ considerably from the starting figure you see advertised."
+        "a": "Lenders price personal loans individually. They commonly look at your credit score, income, employer or business stability, existing EMIs and relationship with the bank. Rates run from 9.99% to 23.99% a year. 9.99% is the starting rate, and your own offer may be considerably higher."
       },
       {
         "q": "Can I repay a personal loan early?",
@@ -71,14 +71,14 @@
     ],
     "calculatorDefaults": {
       "amount": 500000,
-      "rate": 13,
+      "rate": 9.99,
       "months": 48
     },
     "featured": true,
     "order": 1,
     "meta": {
       "title": "Personal loan: rates, eligibility, papers",
-      "description": "Personal loan help across India: indicative rates, EMI example, eligibility and documents. We charge no fee. The lender decides approval and rate."
+      "description": "Personal loan up to ₹5 crore. Indicative rates 9.99% to 23.99% a year, EMI example and documents. We charge no fee. The lender decides."
     }
   },
   {
@@ -86,13 +86,13 @@
     "slug": "business-loan",
     "icon": "business-loan",
     "shortDescription": "Funds for stock, expansion or working needs, repaid from business income.",
-    "intro": "## Money for stock, growth or a slow season\n\nA business loan is repaid from what your shop, factory or practice earns. Traders use it to buy stock before the festival season, service firms to take on staff, and manufacturers to add capacity. Many such loans are unsecured, so no property is mortgaged, but the rate is higher than on a secured loan.\n\n## What a lender reads in your file\n\nTurnover matters, but it is not everything. Lenders usually look at:\n\n- how long the business has been running\n- profit shown in your income tax returns\n- money moving through your bank account and the average balance\n- GST returns, where you are registered\n- existing EMIs and limits, and how you have repaid them\n\nA shop with good daily sales that are mostly in cash and never banked can look much smaller on paper than it is. Banking your sales regularly helps the next application more than any covering letter.\n\n## Term loan or overdraft\n\nA term loan gives you the whole amount at once and a fixed EMI. It suits a known purchase. An overdraft or cash credit gives you a limit, and interest is charged on what you use. It suits money that goes out and comes back, like stock. See [working capital finance](/loans/working-capital), or compare the three routes in our [guide with a ₹25 lakh example](/blog/business-loan-vs-loan-against-property-vs-overdraft).\n\n## A sample figure\n\nAt an assumed 17% a year, ₹10 lakh over 36 months is an EMI of about ₹35,653, and about ₹2.83 lakh of interest in all. Check that a normal month, not your best month, can carry that EMI.\n\n## How we help\n\nSend us your turnover, years in business and the amount you need. We tell you which documents are missing before the file goes to a lender, so it is not sent back for them later.",
+    "intro": "## Money for stock, growth or a slow season\n\nA business loan is repaid from what your shop, factory or practice earns. Traders use it to buy stock before the festival season, service firms to take on staff, and manufacturers to add capacity. Many such loans are unsecured, so no property is mortgaged, but the rate is higher than on a secured loan.\n\n## What a lender reads in your file\n\nTurnover matters, but it is not everything. Lenders usually look at:\n\n- how long the business has been running\n- profit shown in your income tax returns\n- money moving through your bank account and the average balance\n- GST returns, where you are registered\n- existing EMIs and limits, and how you have repaid them\n\nA shop with good daily sales that are mostly in cash and never banked can look much smaller on paper than it is. Banking your sales regularly helps the next application more than any covering letter.\n\n## Term loan or overdraft\n\nA term loan gives you the whole amount at once and a fixed EMI. It suits a known purchase. An overdraft or cash credit gives you a limit, and interest is charged on what you use. It suits money that goes out and comes back, like stock. See [working capital finance](/loans/working-capital), or compare the three routes in our [guide with a ₹25 lakh example](/blog/business-loan-vs-loan-against-property-vs-overdraft).\n\n## A sample figure\n\nAt 10.75% a year, ₹10 lakh over 36 months is an EMI of about ₹32,620, and about ₹1.74 lakh of interest in all. That is the starting rate; the lender may set a higher one, up to 25%. Check that a normal month, not your best month, can carry that EMI.\n\n## How we help\n\nSend us your turnover, years in business and the amount you need. We tell you which documents are missing before the file goes to a lender, so it is not sent back for them later.",
     "rateMin": 10.75,
     "rateMax": 25.0,
-    "rateNote": "Published ranges: HDFC Bank 10.75% to 22.50% (fixed), Bajaj Finance 14% to 25%. Unsecured pricing varies widely with the business profile.",
+    "rateNote": "Rates as we work with them: 10.75% to 25% a year. Unsecured pricing varies widely with the business profile. The lender decides your rate.",
     "ratesAsOf": "2026-12-26",
-    "amountMin": 75000,
-    "amountMax": 8000000,
+    "amountMin": 100000,
+    "amountMax": 100000000,
     "tenureMinMonths": 12,
     "tenureMaxMonths": 96,
     "typicalTime": "From a couple of days to two weeks or more, depending on the lender, amount and completeness of the file.",
@@ -148,14 +148,14 @@
     ],
     "calculatorDefaults": {
       "amount": 1000000,
-      "rate": 17,
+      "rate": 10.75,
       "months": 36
     },
     "featured": true,
     "order": 2,
     "meta": {
       "title": "Business loan for shops and small firms",
-      "description": "Business loan help for proprietors, firms and companies: indicative rates, eligibility, documents and EMI example. No fee to customers."
+      "description": "Business loan up to ₹10 crore for proprietors, firms and companies: indicative rates, eligibility, documents and EMI example. No fee to customers."
     }
   },
   {
@@ -163,13 +163,13 @@
     "slug": "loan-against-property",
     "icon": "loan-against-property",
     "shortDescription": "A larger, longer loan secured by a house or commercial property you own.",
-    "intro": "## Borrow against a house or shop you already own\n\nA loan against property (LAP) is a loan secured by residential or commercial property. You keep living in it or running your business from it, but it is mortgaged to the lender until you repay. Because there is security, lenders can usually offer a longer tenure and a lower rate than on unsecured loans.\n\n## How much you may get\n\nTwo limits apply, and the lower one wins.\n\n1. **Property limit.** The lender’s valuer decides the market value and the lender lends only a part of it. Do not assume your own estimate or the circle rate.\n2. **Income limit.** Your income, after existing EMIs, must be able to carry the new EMI.\n\nSo a valuable property does not by itself give a large loan if the income shown is small. The [eligibility calculator](/calculators/eligibility) gives a rough idea.\n\n## Property papers decide the pace\n\nLenders run a legal and a technical check. Keep the title deed, earlier chain documents, approved map, latest tax receipt and electricity bill ready. Gaps in the chain, construction beyond the approved plan or a property in gram panchayat or village abadi land can reduce the number of lenders willing to look at it. Tell us this at the start.\n\n## A sample figure\n\nAt an assumed 11% a year, ₹25 lakh over 120 months is an EMI of about ₹34,438. Total interest over the full term is about ₹16.3 lakh. The small EMI is comfortable, but a long tenure costs real money, so prepay when your cash flow allows. See the [rules on prepayment charges](/blog/loan-prepayment-charges-rbi-rules).\n\n## Think before you mortgage\n\nIf repayments stop, the lender can take legal action against the property. Borrow for a need that will last or that will earn, and keep a few months of EMI aside.",
+    "intro": "## Borrow against a house or shop you already own\n\nA loan against property (LAP) is a loan secured by residential or commercial property. You keep living in it or running your business from it, but it is mortgaged to the lender until you repay. Because there is security, lenders can usually offer a longer tenure and a lower rate than on unsecured loans.\n\n## How much you may get\n\nTwo limits apply, and the lower one wins.\n\n1. **Property limit.** The lender’s valuer decides the market value and the lender lends only a part of it. Do not assume your own estimate or the circle rate.\n2. **Income limit.** Your income, after existing EMIs, must be able to carry the new EMI.\n\nSo a valuable property does not by itself give a large loan if the income shown is small. The [eligibility calculator](/calculators/eligibility) gives a rough idea.\n\n## Property papers decide the pace\n\nLenders run a legal and a technical check. Keep the title deed, earlier chain documents, approved map, latest tax receipt and electricity bill ready. Gaps in the chain, construction beyond the approved plan or a property in gram panchayat or village abadi land can reduce the number of lenders willing to look at it. Tell us this at the start.\n\n## A sample figure\n\nAt 7.5% a year, ₹25 lakh over 120 months is an EMI of about ₹29,675. Total interest over the full term is about ₹10.6 lakh. That is the starting rate; the lender may set a higher one, up to 14.25%. The small EMI is comfortable, but a long tenure costs real money, so prepay when your cash flow allows. See the [rules on prepayment charges](/blog/loan-prepayment-charges-rbi-rules).\n\n## Think before you mortgage\n\nIf repayments stop, the lender can take legal action against the property. Borrow for a need that will last or that will earn, and keep a few months of EMI aside.",
     "rateMin": 7.5,
     "rateMax": 14.25,
-    "rateNote": "Published ranges: State Bank of India (personal use) 9.20% to 10.75%, HDFC Bank floating about 9.50% to 11%, Bajaj Finance 7.50% to 14.25%. Fixed rates can be higher.",
+    "rateNote": "Rates as we work with them: 7.5% to 14.25% a year. Fixed rates can be higher. The lender decides your rate.",
     "ratesAsOf": "2026-12-26",
     "amountMin": 1000000,
-    "amountMax": 155000000,
+    "amountMax": 150000000,
     "tenureMinMonths": 12,
     "tenureMaxMonths": 180,
     "typicalTime": "Often two to four weeks, because legal and valuation checks take time.",
@@ -232,14 +232,14 @@
     ],
     "calculatorDefaults": {
       "amount": 3000000,
-      "rate": 11,
+      "rate": 7.5,
       "months": 120
     },
     "featured": true,
     "order": 3,
     "meta": {
       "title": "Loan against property (LAP): how it works",
-      "description": "Loan against residential or commercial property: how the amount is decided, indicative rates, papers and EMI example. No fee to customers."
+      "description": "Loan against property up to ₹15 crore: how the amount is decided, indicative rates, papers and EMI example. No fee to customers."
     }
   },
   {
@@ -247,7 +247,7 @@
     "slug": "doctor-loan",
     "icon": "doctor-loan",
     "shortDescription": "Loans for registered doctors, for a clinic, equipment or personal needs.",
-    "intro": "## Credit built around a medical career\n\nSome lenders run separate loans for registered doctors. Your degree and registration count in the assessment along with income, which can matter for someone whose practice is young but qualified. Doctors use these loans to open or renovate a clinic, buy an ultrasound machine or dental chair, add beds to a nursing home, or meet a personal expense.\n\n## Who lenders consider\n\nEach lender draws its own line on degrees. MBBS and postgraduate specialists are widely covered. For BDS, BAMS, BHMS and other qualifications, the list is shorter and the amount or rate may differ. Many lenders also ask for some years of experience after qualification. Tell us your degree and the year you got it, and we will check before you collect papers.\n\n## Professional loan, personal loan or equipment finance\n\n- A **doctor loan** is usually unsecured and may allow a higher amount than a plain personal loan for the same doctor.\n- A [personal loan](/loans/personal-loan) can be simpler if you are newly salaried and the need is small.\n- [Machinery finance](/loans/machinery-loan) ties the loan to the equipment and can suit a costly single purchase.\n- A [loan against property](/loans/loan-against-property) suits a large hospital project if you are willing to mortgage property.\n\n## A sample figure\n\nAt an assumed 12% a year, ₹20 lakh over 72 months is an EMI of about ₹39,100. If the money is for new equipment, ask how many procedures a month it takes to cover that EMI, and be cautious with the answer.\n\n## Papers that matter\n\nKeep your degree, council registration, two years of income tax returns if you practise on your own, salary slips if you are employed, bank statements and proof of the clinic. Hospital consultants who earn professional fees should keep Form 16A or the fee statements too. We help you arrange them in the order the lender asks.",
+    "intro": "## Credit built around a medical career\n\nSome lenders run separate loans for registered doctors. Your degree and registration count in the assessment along with income, which can matter for someone whose practice is young but qualified. Doctors use these loans to open or renovate a clinic, buy an ultrasound machine or dental chair, add beds to a nursing home, or meet a personal expense.\n\n## Who lenders consider\n\nEach lender draws its own line on degrees. MBBS and postgraduate specialists are widely covered. For BDS, BAMS, BHMS and other qualifications, the list is shorter and the amount or rate may differ. Many lenders also ask for some years of experience after qualification. Tell us your degree and the year you got it, and we will check before you collect papers.\n\n## Professional loan, personal loan or equipment finance\n\n- A **doctor loan** is usually unsecured and may allow a higher amount than a plain personal loan for the same doctor.\n- A [personal loan](/loans/personal-loan) can be simpler if you are newly salaried and the need is small.\n- [Machinery finance](/loans/machinery-loan) ties the loan to the equipment and can suit a costly single purchase.\n- A [loan against property](/loans/loan-against-property) suits a large hospital project if you are willing to mortgage property.\n\n## A sample figure\n\nAt 10.99% a year, ₹20 lakh over 72 months is an EMI of about ₹38,058. That is the starting rate; the lender may set a higher one, up to 17.5%. If the money is for new equipment, ask how many procedures a month it takes to cover that EMI, and be cautious with the answer.\n\n## Papers that matter\n\nKeep your degree, council registration, two years of income tax returns if you practise on your own, salary slips if you are employed, bank statements and proof of the clinic. Hospital consultants who earn professional fees should keep Form 16A or the fee statements too. We help you arrange them in the order the lender asks.",
     "rateMin": 10.99,
     "rateMax": 17.5,
     "rateNote": "Published ranges: Bajaj Finance 11% to 17.50%; HDFC Bank doctor loan pages show rates from 10.99% or 13.25% depending on the variant.",
@@ -315,7 +315,7 @@
     ],
     "calculatorDefaults": {
       "amount": 2000000,
-      "rate": 12,
+      "rate": 10.99,
       "months": 72
     },
     "featured": false,
@@ -330,7 +330,7 @@
     "slug": "home-loan",
     "icon": "home-loan",
     "shortDescription": "Buy, build or extend a home with a long-term loan.",
-    "intro": "## Buying, building or extending a home\n\nA home loan pays for a flat from a builder, a resale house, construction on your own plot or an extension. The home is mortgaged to the lender. Tenures are long, so a small difference in rate or tenure changes the total cost a lot.\n\n## Your own contribution comes first\n\nThe lender does not fund the full price. You pay the margin, and you should also keep money aside for stamp duty, registration, parking, society charges and furnishing. Using a personal loan for the margin adds an EMI and can reduce the home loan you qualify for.\n\n## Tenure changes the bill\n\nTake ₹30 lakh at an assumed 8.5% a year:\n\n| Tenure | EMI | Total interest |\n|---|---|---|\n| 15 years | about ₹29,542 | about ₹23.2 lakh |\n| 20 years | about ₹26,035 | about ₹32.5 lakh |\n\nThe longer loan saves about ₹3,500 a month and costs about ₹9.3 lakh more if you never prepay.\n\n## The property is checked too\n\nA good income is not enough if the title is unclear or the building lacks approval. Before paying a large token amount, ask the seller for the title chain, approved plan and, for a builder project, the RERA registration number. Have a lawyer read them.\n\n## If you already have a home loan\n\nA [balance transfer](/loans/balance-transfer) may lower your rate. First ask your current lender whether it will reprice the loan for a small fee. Then compare.\n\n## How we help\n\nWe collect the basic details, check which lenders are likely to consider your income type and property, and help you keep the file complete through legal and valuation checks. Start by trying your EMI on the [calculator](/calculators/emi).",
+    "intro": "## Buying, building or extending a home\n\nA home loan pays for a flat from a builder, a resale house, construction on your own plot or an extension. The home is mortgaged to the lender. Tenures are long, so a small difference in rate or tenure changes the total cost a lot.\n\n## Your own contribution comes first\n\nThe lender does not fund the full price. You pay the margin, and you should also keep money aside for stamp duty, registration, parking, society charges and furnishing. Using a personal loan for the margin adds an EMI and can reduce the home loan you qualify for.\n\n## Tenure changes the bill\n\nTake ₹30 lakh at 7.5% a year, the starting rate. The lender may set a higher one, up to 15.25%:\n\n| Tenure | EMI | Total interest |\n|---|---|---|\n| 15 years | about ₹27,810 | about ₹20.1 lakh |\n| 20 years | about ₹24,168 | about ₹28 lakh |\n\nThe longer loan saves about ₹3,600 a month and costs about ₹7.9 lakh more if you never prepay.\n\n## The property is checked too\n\nA good income is not enough if the title is unclear or the building lacks approval. Before paying a large token amount, ask the seller for the title chain, approved plan and, for a builder project, the RERA registration number. Have a lawyer read them.\n\n## If you already have a home loan\n\nA [balance transfer](/loans/balance-transfer) may lower your rate. First ask your current lender whether it will reprice the loan for a small fee. Then compare.\n\n## How we help\n\nWe collect the basic details, check which lenders are likely to consider your income type and property, and help you keep the file complete through legal and valuation checks. Start by trying your EMI on the [calculator](/calculators/emi).",
     "rateMin": 7.5,
     "rateMax": 15.25,
     "rateNote": "Published ranges: State Bank of India term loan 7.50% to 8.80%, HDFC Bank from about 8.10%, Bajaj Finance 7.65% to 15.25%. Mostly floating rates.",
@@ -398,7 +398,7 @@
     ],
     "calculatorDefaults": {
       "amount": 3000000,
-      "rate": 8.5,
+      "rate": 7.5,
       "months": 240
     },
     "featured": false,
@@ -413,7 +413,7 @@
     "slug": "car-loan",
     "icon": "car-loan",
     "shortDescription": "Finance for a new or pre-owned car.",
-    "intro": "## New car or pre-owned\n\nA car loan is secured by the car itself. The lender’s charge is recorded on the registration certificate and removed after you repay. New cars usually get better rates than used ones, and a used car’s age and valuation limit both the amount and the tenure.\n\n## Compare the on-road price, not only the EMI\n\nThe on-road price includes registration, road tax, insurance and accessories. Some lenders fund a share of the ex-showroom price, others a share of on-road. Ask which, because the gap is your down payment.\n\n## Why a long tenure looks cheaper than it is\n\nOn ₹7 lakh at an assumed 9% a year:\n\n- 60 months: EMI about ₹14,531, interest about ₹1.72 lakh\n- 84 months: EMI about ₹11,262, interest about ₹2.46 lakh\n\nThe longer loan frees about ₹3,269 a month but adds about ₹74,000 of interest, and the car loses value all that time.\n\n## Dealer finance or your own choice\n\nThe dealer may offer a loan at the showroom. You are free to compare. Ask every option for the rate, processing fee, documentation charge and foreclosure terms, and check whether a cash discount disappears if you take a particular finance scheme. Many car loans have a fixed rate, so early closure charges can apply.\n\n## After you repay\n\nCollect the no-objection certificate from the lender and get the hypothecation removed at the transport office. Without this, selling the car or claiming insurance can get stuck.\n\n## How we help\n\nTell us the car model, the dealer quotation and how you earn. We help you compare offers from lenders and keep the documents in order so that delivery is not held up.",
+    "intro": "## New car or pre-owned\n\nA car loan is secured by the car itself. The lender’s charge is recorded on the registration certificate and removed after you repay. New cars usually get better rates than used ones, and a used car’s age and valuation limit both the amount and the tenure.\n\n## Compare the on-road price, not only the EMI\n\nThe on-road price includes registration, road tax, insurance and accessories. Some lenders fund a share of the ex-showroom price, others a share of on-road. Ask which, because the gap is your down payment.\n\n## Why a long tenure looks cheaper than it is\n\nOn ₹7 lakh at 8.4% a year, the starting rate (the lender may set a higher one, up to 15.75%):\n\n- 60 months: EMI about ₹14,328, interest about ₹1.6 lakh\n- 84 months: EMI about ₹11,050, interest about ₹2.28 lakh\n\nThe longer loan frees about ₹3,278 a month but adds about ₹69,000 of interest, and the car loses value all that time.\n\n## Dealer finance or your own choice\n\nThe dealer may offer a loan at the showroom. You are free to compare. Ask every option for the rate, processing fee, documentation charge and foreclosure terms, and check whether a cash discount disappears if you take a particular finance scheme. Many car loans have a fixed rate, so early closure charges can apply.\n\n## After you repay\n\nCollect the no-objection certificate from the lender and get the hypothecation removed at the transport office. Without this, selling the car or claiming insurance can get stuck.\n\n## How we help\n\nTell us the car model, the dealer quotation and how you earn. We help you compare offers from lenders and keep the documents in order so that delivery is not held up.",
     "rateMin": 8.4,
     "rateMax": 15.75,
     "rateNote": "Published starting rates for new cars are about 8.40% to 9.60% at State Bank of India and HDFC Bank. Pre-owned cars cost more (State Bank of India up to 15.75%).",
@@ -475,12 +475,11 @@
       }
     ],
     "relatedProducts": [
-      "two-wheeler-loan",
       "personal-loan"
     ],
     "calculatorDefaults": {
       "amount": 700000,
-      "rate": 9,
+      "rate": 8.4,
       "months": 60
     },
     "featured": false,
@@ -491,91 +490,11 @@
     }
   },
   {
-    "name": "Two-wheeler loan",
-    "slug": "two-wheeler-loan",
-    "icon": "two-wheeler-loan",
-    "shortDescription": "Finance for a scooter, motorcycle or electric two-wheeler.",
-    "intro": "## A small loan that deserves a careful look\n\nA scooter or motorcycle loan is short and the EMI is modest, so many people sign at the showroom without reading the charges. Rates on two-wheeler loans spread very widely. On a small amount, processing and documentation fees can add noticeably to the real cost.\n\n## Ask for these five figures\n\n1. Price of the vehicle on road\n2. Down payment you must pay\n3. Loan amount actually sanctioned\n4. EMI and number of EMIs\n5. Annual percentage rate from the Key Facts Statement, which includes the lender’s charges\n\nMultiply the EMI by the number of EMIs, add the down payment and any fee paid separately, and you have what the vehicle really costs you.\n\n## An example\n\nA loan of ₹90,000 at an assumed 18% a year for 24 months has an EMI of about ₹4,493. You repay about ₹1,07,836, which is about ₹17,836 more than you borrowed, before fees. If you can put down more or clear it in a shorter time, the extra cost falls.\n\n## First-time borrowers\n\nFor many young earners this is the first loan. Some lenders consider applicants with no credit history, others do not. Paying every EMI on time builds a record that helps later, while a bounced EMI costs a charge and marks your report. Set the EMI date a few days after your salary or your usual collection day.\n\n## Electric two-wheelers\n\nSome lenders have a separate rate or scheme for electric models. Check the battery warranty too, because the loan and the battery should not both outlive your patience.\n\n## How we help\n\nShare the model, the dealer quotation and your income. We help you see what a lender is likely to ask for and what the loan will cost in full.",
-    "rateMin": 11.85,
-    "rateMax": 36.0,
-    "rateNote": "Published ranges: State Bank of India 11.85% to 15.85%, HDFC Bank from 14.50% (much higher for some), Hero FinCorp 14% to 36%.",
-    "ratesAsOf": "2026-12-26",
-    "amountMin": 10000,
-    "amountMax": 1000000,
-    "tenureMinMonths": 6,
-    "tenureMaxMonths": 60,
-    "typicalTime": "Often within a few days, after verification.",
-    "eligibility": [
-      "Age 18 or above",
-      "Salaried or self-employed with regular income",
-      "Minimum income set by the lender",
-      "Some work or business history, often about 1 year",
-      "Acceptable credit profile"
-    ],
-    "documentsSalaried": [
-      "PAN card and identity/address proof (KYC)",
-      "3 months’ salary slips, salary bank statement or Form 16",
-      "Address proof",
-      "Dealer quotation or invoice"
-    ],
-    "documentsSelfEmployed": [
-      "PAN card and identity/address proof (KYC)",
-      "3 months’ bank statements or latest ITR",
-      "Address proof",
-      "Dealer quotation or invoice"
-    ],
-    "features": [
-      "The vehicle is the security",
-      "Short tenure options",
-      "Light paperwork",
-      "Electric two-wheeler concession at some lenders"
-    ],
-    "feesNote": "We charge you no fee. Lenders may charge processing, documentation and bounce charges, which weigh heavily on small loans.",
-    "lenders": [],
-    "faqs": [
-      {
-        "q": "How much can I borrow for a two-wheeler?",
-        "a": "The amount depends on the vehicle price, your income and credit profile. Upper limits differ a lot between lenders. Lenders may fund only part of the on-road price, so ask about the down payment before choosing a model."
-      },
-      {
-        "q": "Why do two-wheeler loan rates vary so much?",
-        "a": "Rates depend on the lender, your credit score, income stability, the vehicle segment and tenure. Published figures range from about 12% to well over 20% a year. Fees and documentation charges add to the cost, so compare the annual percentage rate rather than the headline rate alone."
-      },
-      {
-        "q": "Can I apply without a credit history?",
-        "a": "Some lenders consider first-time borrowers; a few say so openly. Others require a minimum score. Expect the lender to ask for income proof, and possibly a co-applicant, and note that terms for new borrowers may be less favourable."
-      },
-      {
-        "q": "What is a Key Facts Statement?",
-        "a": "A Key Facts Statement is a standard summary the lender gives before you accept a loan. It sets out the annual percentage rate, fees, repayment schedule and other key terms in one place. Read it carefully, compare the total cost rather than only the interest rate, and ask the lender to explain anything unclear before you sign."
-      },
-      {
-        "q": "Do you charge a fee, and who approves the loan?",
-        "a": "We do not charge customers any fee. We are a loan facilitator: we take your enquiry and help you apply to a lender. The lender alone decides whether to approve, how much to lend and at what rate, after its own checks. Never pay anyone who promises a sure approval, and never share an OTP, PIN or password."
-      }
-    ],
-    "relatedProducts": [
-      "car-loan",
-      "personal-loan"
-    ],
-    "calculatorDefaults": {
-      "amount": 90000,
-      "rate": 18,
-      "months": 24
-    },
-    "featured": false,
-    "order": 7,
-    "meta": {
-      "title": "Two-wheeler loan: cost and documents",
-      "description": "Two-wheeler loan help: what to ask at the showroom, indicative rates, EMI example and documents. We charge customers no fee."
-    }
-  },
-  {
     "name": "Education loan",
     "slug": "education-loan",
     "icon": "education-loan",
     "shortDescription": "Fees and study costs for courses in India and abroad.",
-    "intro": "## Plan the loan before the fee date\n\nAn education loan covers a recognised course in India or abroad. The student is the borrower and a parent or guardian is usually the co-applicant, so both profiles are checked. Admission is needed before sanction, and the gap between the admission letter and the first fee date is often short. Start as soon as you have the letter.\n\n## Secured or unsecured\n\nSmaller amounts, and students at institutes on a lender’s preferred list, may get a loan without collateral. Larger amounts, especially for study abroad, often need property or a deposit as security. A secured loan can carry a lower rate but takes longer because the property has to be checked.\n\n## The moratorium is not free\n\nDuring the course and a period after it, you may not have to pay EMIs. Interest usually still builds up. On ₹8 lakh already disbursed at an assumed 9% simple interest, that is about ₹6,000 a month. If the family can pay even this interest during the course, the amount owed at the start of repayment stays much lower.\n\n## Government support\n\nThe PM-Vidyalaxmi scheme offers collateral-free loans for admission to listed institutions, with interest subvention for eligible family incomes. Check whether the institute is on the list and read the current conditions on the official portal before relying on it.\n\n## Keep ready\n\nAdmission letter, fee structure for the full course, mark sheets, entrance score if any, KYC of student and co-applicant, co-applicant’s income proof and bank statements. For study abroad, add the passport and the estimate of living costs.\n\n## How we help\n\nWe help the family list the full cost of the course, see which lenders are likely to consider the institute and file the papers in time.",
+    "intro": "## Plan the loan before the fee date\n\nAn education loan covers a recognised course in India or abroad. The student is the borrower and a parent or guardian is usually the co-applicant, so both profiles are checked. Admission is needed before sanction, and the gap between the admission letter and the first fee date is often short. Start as soon as you have the letter.\n\n## Secured or unsecured\n\nSmaller amounts, and students at institutes on a lender’s preferred list, may get a loan without collateral. Larger amounts, especially for study abroad, often need property or a deposit as security. A secured loan can carry a lower rate but takes longer because the property has to be checked.\n\n## The moratorium is not free\n\nDuring the course and a period after it, you may not have to pay EMIs. Interest usually still builds up. On ₹8 lakh already disbursed at an 7.5% simple interest, the starting rate, that is about ₹5,000 a month. If the family can pay even this interest during the course, the amount owed at the start of repayment stays much lower.\n\n## Government support\n\nThe PM-Vidyalaxmi scheme offers collateral-free loans for admission to listed institutions, with interest subvention for eligible family incomes. Check whether the institute is on the list and read the current conditions on the official portal before relying on it.\n\n## Keep ready\n\nAdmission letter, fee structure for the full course, mark sheets, entrance score if any, KYC of student and co-applicant, co-applicant’s income proof and bank statements. For study abroad, add the passport and the estimate of living costs.\n\n## How we help\n\nWe help the family list the full cost of the course, see which lenders are likely to consider the institute and file the papers in time.",
     "rateMin": 7.5,
     "rateMax": 10.65,
     "rateNote": "State Bank of India schemes: 7.65% to 10.65% floating, with 7.50% for select institutes until 31 December 2026. Private lenders and NBFCs may charge more.",
@@ -642,7 +561,7 @@
     ],
     "calculatorDefaults": {
       "amount": 1000000,
-      "rate": 9.5,
+      "rate": 7.5,
       "months": 120
     },
     "featured": false,
@@ -662,7 +581,7 @@
     "rateMax": 24.0,
     "rateNote": "Published rates: HDFC Bank 9.10% to 24.00%, State Bank of India from about 9.20%. RBI loan-to-value caps for consumption loans: 85% up to ₹2.5 lakh, 80% above ₹2.5 lakh to ₹5 lakh, 75% above ₹5 lakh.",
     "ratesAsOf": "2026-12-26",
-    "amountMin": 25000,
+    "amountMin": 100000,
     "amountMax": 10000000,
     "tenureMinMonths": 6,
     "tenureMaxMonths": 42,
@@ -723,7 +642,7 @@
     ],
     "calculatorDefaults": {
       "amount": 200000,
-      "rate": 11,
+      "rate": 9.1,
       "months": 12
     },
     "featured": false,
@@ -806,7 +725,7 @@
     ],
     "calculatorDefaults": {
       "amount": 2500000,
-      "rate": 9,
+      "rate": 7.75,
       "months": 180
     },
     "featured": false,
@@ -821,7 +740,7 @@
     "slug": "working-capital",
     "icon": "working-capital",
     "shortDescription": "Cash credit, overdraft or short term loans for day-to-day business needs.",
-    "intro": "## For the gap between paying and getting paid\n\nYour supplier wants money this week, your customer pays after 45 days, and salaries fall in between. Working capital finance is meant for that gap. It funds stock, raw material, wages and receivables. It is not the right money for buying a building or a machine that will earn over many years.\n\n## Common forms\n\n- **Cash credit:** a limit against stock and receivables, usually with security. You report stock at intervals.\n- **Overdraft:** a limit on your current account or against property or deposits.\n- **Working capital term loan:** a fixed sum repaid in instalments.\n\nWith cash credit and overdraft you pay interest on the amount used, not on the whole limit. Using ₹6 lakh at an assumed 12% costs about ₹6,000 in a month; using ₹10 lakh costs about ₹10,000.\n\n## Ask for the right size\n\nWrite down your average monthly purchases, the days you hold stock, the credit you give customers and the credit you get from suppliers. A limit that is too small leaves you short every month. One that is too large tends to get used for other things and becomes hard to bring down.\n\n## Renewal is part of the job\n\nCash credit and overdraft limits are usually reviewed every year. File returns on time, route sales through the account and keep stock statements honest. A weak renewal can reduce the limit just when you need it.\n\n## Collateral and MSME rules\n\nRBI tells banks not to take collateral on loans up to ₹20 lakh to micro and small enterprises, for loans sanctioned or renewed from 1 April 2026. The bank still decides whether to lend. An Udyam registration helps show that your unit is an MSE.\n\n## How we help\n\nShare your turnover, current limits and what the money is for. We help you pick the form and prepare the papers.",
+    "intro": "## For the gap between paying and getting paid\n\nYour supplier wants money this week, your customer pays after 45 days, and salaries fall in between. Working capital finance is meant for that gap. It funds stock, raw material, wages and receivables. It is not the right money for buying a building or a machine that will earn over many years.\n\n## Common forms\n\n- **Cash credit:** a limit against stock and receivables, usually with security. You report stock at intervals.\n- **Overdraft:** a limit on your current account or against property or deposits.\n- **Working capital term loan:** a fixed sum repaid in instalments.\n\nWith cash credit and overdraft you pay interest on the amount used, not on the whole limit. Using ₹6 lakh at 9%, the starting rate, costs about ₹4,500 in a month; using ₹10 lakh costs about ₹7,500. The lender may set a higher rate, up to 23.5%.\n\n## Ask for the right size\n\nWrite down your average monthly purchases, the days you hold stock, the credit you give customers and the credit you get from suppliers. A limit that is too small leaves you short every month. One that is too large tends to get used for other things and becomes hard to bring down.\n\n## Renewal is part of the job\n\nCash credit and overdraft limits are usually reviewed every year. File returns on time, route sales through the account and keep stock statements honest. A weak renewal can reduce the limit just when you need it.\n\n## Collateral and MSME rules\n\nRBI tells banks not to take collateral on loans up to ₹20 lakh to micro and small enterprises, for loans sanctioned or renewed from 1 April 2026. The bank still decides whether to lend. An Udyam registration helps show that your unit is an MSE.\n\n## How we help\n\nShare your turnover, current limits and what the money is for. We help you pick the form and prepare the papers.",
     "rateMin": 9.0,
     "rateMax": 23.5,
     "rateNote": "Published ranges: Tata Capital working capital demand loan 9% to 21%; Bajaj Finance from 12%, up to 23.50%. Bank cash credit is usually priced case by case.",
@@ -883,7 +802,7 @@
     ],
     "calculatorDefaults": {
       "amount": 1000000,
-      "rate": 13,
+      "rate": 9.0,
       "months": 36
     },
     "featured": false,
@@ -898,7 +817,7 @@
     "slug": "machinery-loan",
     "icon": "machinery-loan",
     "shortDescription": "Finance for new equipment and machines for your business.",
-    "intro": "## Finance the machine that earns\n\nA machinery or equipment loan pays for a specific asset: a CNC machine, printing press, packing line, commercial kitchen equipment or a diagnostic machine. The lender pays the supplier against a quotation or invoice and usually holds a charge on the equipment.\n\n## New, used or imported\n\nNew machines from established suppliers are the easiest to finance. Used and imported machines can be harder to value, so fewer lenders take them up, the margin you pay may be higher and the tenure shorter. Ask before you pay any advance to the seller.\n\n## Count the whole project\n\nThe quotation is rarely the full bill. Add transport, installation, electrical load, civil work, training and spares. Check what the loan covers and arrange the rest before the machine arrives, not after.\n\n## Will it pay its own EMI\n\nTake a loan of ₹15 lakh at an assumed 13% for 60 months. The EMI is about ₹34,130. Estimate the extra monthly profit the machine will bring after power, material and operator cost. If that figure is close to or below the EMI in a normal month, wait, buy smaller or bring in more of your own money.\n\n## Guarantee and government schemes\n\nSome micro and small units can borrow under credit guarantee cover instead of giving property as security. Schemes have their own conditions, fees and eligible sectors, and they change, so we check the current terms for your case.\n\n## Papers\n\nQuotation with supplier details, business registration, two years of returns and financials, bank statements, existing loan statements and proof of your business premises.\n\n## How we help\n\nSend us the quotation and a few lines about your business. We help you present the purchase clearly to lenders that finance that kind of equipment.",
+    "intro": "## Finance the machine that earns\n\nA machinery or equipment loan pays for a specific asset: a CNC machine, printing press, packing line, commercial kitchen equipment or a diagnostic machine. The lender pays the supplier against a quotation or invoice and usually holds a charge on the equipment.\n\n## New, used or imported\n\nNew machines from established suppliers are the easiest to finance. Used and imported machines can be harder to value, so fewer lenders take them up, the margin you pay may be higher and the tenure shorter. Ask before you pay any advance to the seller.\n\n## Count the whole project\n\nThe quotation is rarely the full bill. Add transport, installation, electrical load, civil work, training and spares. Check what the loan covers and arrange the rest before the machine arrives, not after.\n\n## Will it pay its own EMI\n\nTake a loan of ₹15 lakh at 10.49% for 60 months. That is the starting rate; the lender may set a higher one, up to 23.5%. The EMI is about ₹32,233. Estimate the extra monthly profit the machine will bring after power, material and operator cost. If that figure is close to or below the EMI in a normal month, wait, buy smaller or bring in more of your own money.\n\n## Guarantee and government schemes\n\nSome micro and small units can borrow under credit guarantee cover instead of giving property as security. Schemes have their own conditions, fees and eligible sectors, and they change, so we check the current terms for your case.\n\n## Papers\n\nQuotation with supplier details, business registration, two years of returns and financials, bank statements, existing loan statements and proof of your business premises.\n\n## How we help\n\nSend us the quotation and a few lines about your business. We help you present the purchase clearly to lenders that finance that kind of equipment.",
     "rateMin": 10.49,
     "rateMax": 23.5,
     "rateNote": "Published starting rates: IDFC FIRST Bank 10.49%, Tata Capital 16%, Bajaj Finance 14% up to 23.50%. Special scheme rates are not included.",
@@ -960,7 +879,7 @@
     ],
     "calculatorDefaults": {
       "amount": 1500000,
-      "rate": 13,
+      "rate": 10.49,
       "months": 60
     },
     "featured": false,

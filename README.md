@@ -1,4 +1,4 @@
-# Master FinServe
+# Master FinServ
 
 Website and lead desk for a loan facilitator (DSA). Next.js 16, Payload CMS 3 and PostgreSQL 16 in one app: the public site at `/`, the admin panel at `/admin`. The design and rules are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -46,7 +46,7 @@ The server applies committed migrations by itself when it starts in production.
 
 ## Starter content
 
-`pnpm seed` reads `src/seed/content/*.json`. It can be run again at any time: it adds what is missing, updates entries nobody has touched, and leaves alone everything edited or deleted in the panel. `pnpm seed --force` overwrites edits too. It ends with a list of anything it could not use.
+`pnpm seed` reads `src/seed/content/*.json`. It can be run again at any time: it adds what is missing, updates entries nobody has touched, and leaves alone everything edited or deleted in the panel. `pnpm seed --force` overwrites edits too. It ends with a list of anything it could not use. `retired.json` lists what is no longer offered: the seed unpublishes it once (unless edited) and redirects its address.
 
 The seed makes the admin login only while there is no admin. On a live server it is the only way to make the first one: the sign-up page is refused there. After that, take `ADMIN_PASSWORD` out of `.env`. Locked out for good? Set a new `ADMIN_EMAIL` and `ADMIN_PASSWORD` and run the seed with `--force`, which also overwrites edited content.
 

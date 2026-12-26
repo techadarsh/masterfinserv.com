@@ -34,7 +34,7 @@ base=http://127.0.0.1:$port
 
 page=$work/home.html
 curl -fsS "$base/" -o "$page"
-grep -q 'Master FinServe' "$page" || fail "the home page does not contain the brand"
+grep -q 'Master FinServ' "$page" || fail "the home page does not contain the brand"
 mapfile -t logos < <(grep -oE '/api/media/file/[^"?& )\\]+\.webp' "$page" | sort -u)
 ((${#logos[@]} >= 5)) || fail "the home page shows only ${#logos[@]} lender logos"
 for logo in "${logos[@]}"; do

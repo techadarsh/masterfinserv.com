@@ -76,6 +76,35 @@ test('a lost connection keeps the form and its answers', async ({ page, context 
   await expect(page.getByRole('heading', { name: 'Your enquiry has reached us' })).toBeVisible()
 })
 
+test('the offer is in the first view on a small phone, with the start of the sentence', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 })
+  await page.goto('/')
+  const strip = page.getByRole('complementary', { name: /Current offer/ })
+  await expect(strip).toBeInViewport({ ratio: 1 })
+  await expect(page.getByText('I need a', { exact: false }).first()).toBeInViewport()
+  await expect(strip.getByRole('link', { name: 'Ask if your loan qualifies' })).toHaveAttribute('href', /text=.*processing%20fee|\/apply\?loan=personal-loan/)
+  const height = async () => (await strip.boundingBox())!.height
+  const before = await height()
+  // The strip changes what it shows without changing its size.
+  await page.waitForTimeout(5800)
+  expect(await height()).toBe(before)
+  await strip.getByRole('button', { name: 'Pause the offer strip' }).click()
+  await expect(strip.getByRole('button', { name: 'Play the offer strip' })).toBeVisible()
+  await strip.getByRole('button', { name: 'Conditions' }).click()
+  const terms = page.getByRole('dialog', { name: /processing fee/ })
+  await expect(terms).toContainText('Conditions apply')
+  await page.keyboard.press('Escape')
+  await expect(terms).toBeHidden()
+})
+
+test('the offer strip stays still when less motion is asked for', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const strip = page.getByRole('complementary', { name: /Current offer/ })
+  await expect(strip.getByRole('link', { name: 'Ask if your loan qualifies' })).toBeVisible()
+  await expect(strip.getByRole('button', { name: 'Pause the offer strip' })).toHaveCount(0)
+})
+
 test('phone menu works with the keyboard', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 })
   await page.goto('/')

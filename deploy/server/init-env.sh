@@ -47,7 +47,7 @@ SMTP_PORT=587
 SMTP_USER=
 SMTP_PASS=
 EMAIL_FROM=
-EMAIL_FROM_NAME="Master FinServe"
+EMAIL_FROM_NAME="Master FinServ"
 ENV
 mv "$tmp" "$ENV_FILE"
 mkdir -p "$APP_DIR/backups"

@@ -112,7 +112,7 @@ export default async function LoanPage({ params }: PageProps<'/loans/[slug]'>) {
       heading: 'What would the EMI be?',
       body: (
         <>
-          <EmiEstimate key={p.slug} {...ranges} />
+          <EmiEstimate key={p.slug} {...ranges} loan={{ name: p.name, rateMin: p.rateMin, rateMax: p.rateMax }} />
           <RateNote asOf={p.ratesAsOf} className="mt-4">
             {calc.emi.disclaimer}
           </RateNote>

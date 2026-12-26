@@ -3,6 +3,7 @@
  *   pnpm seed            adds what is missing and updates what nobody has edited
  *   pnpm seed --force    also overwrites edited and re-creates deleted documents, and the admin login of .env
  *   pnpm seed --dir <x>  reads JSON from another folder
+ * retired.json lists what is no longer offered: it is unpublished (unless edited) and its address is redirected.
  */
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
@@ -295,6 +296,50 @@ async function run(payload: Payload): Promise<void> {
 
 type ConvertFields = Parameters<typeof convertFields>[0]
 
+/** Where the public finds each kind of thing that can be retired. */
+const PREFIX = { 'loan-products': '/loans', posts: '/blog' } as const
+type Retired = Partial<Record<keyof typeof PREFIX, { slug: string; redirect: string }[]>>
+
+/** Done once: whoever publishes it again in the panel afterwards keeps it. */
+async function retire(payload: Payload): Promise<void> {
+  const lists = (load('retired') ?? {}) as Retired
+  for (const [name, entries] of Object.entries(lists)) {
+    const collection = name as keyof typeof PREFIX
+    for (const { slug, redirect } of entries) {
+      const done = `seed:retired:${collection}:${slug}`
+      if (!FORCE && (await payload.kv.get(done))) continue
+      try {
+        const key = `seed:${collection}:${slug}`
+        const receipt = await payload.kv.get<Receipt>(key)
+        // The newest version, which may be a draft the owner is still working on.
+        const latest = async (where: { id: { equals: number | string } } | { slug: { equals: string } }) =>
+          (await payload.find({ collection, where, depth: 0, limit: 1, draft: true })).docs[0]
+        const doc =
+          (receipt?.id !== undefined ? await latest({ id: { equals: receipt.id } }) : undefined) ??
+          (await latest({ slug: { equals: slug } }))
+        if (doc) {
+          const live = await payload.findByID({ collection, id: doc.id, depth: 0, disableErrors: true })
+          if (live?._status === 'published') {
+            if (!FORCE && receipt?.updatedAt !== doc.updatedAt) {
+              count.edited++
+              continue
+            }
+            await payload.update({ collection, id: doc.id, data: { _status: 'draft' }, depth: 0, context })
+            count.updated++
+          }
+        }
+        const from = `${PREFIX[collection]}/${slug}`
+        const { totalDocs } = await payload.count({ collection: 'redirects', where: { from: { equals: from } } })
+        if (!totalDocs) await payload.create({ collection: 'redirects', data: { from, to: redirect, permanent: true }, context })
+        await payload.kv.set(done, true)
+      } catch (error) {
+        count.failed++
+        problems.push(`retired ${collection}/${slug}: ${reason(error)}`)
+      }
+    }
+  }
+}
+
 /** A running site keeps pages in its cache; ask it to read the database again. */
 async function refreshSite(): Promise<void> {
   const { SITE_URL, CRON_SECRET } = process.env
@@ -317,6 +362,7 @@ try {
   console.log(`Seeding from ${DIR}${FORCE ? ' (force: edited documents will be overwritten)' : ''}`)
   await seedAdmin(payload)
   await run(payload)
+  await retire(payload)
 } catch (error) {
   count.failed++
   const text = reason(error) + String((error as { cause?: unknown }).cause ?? '')

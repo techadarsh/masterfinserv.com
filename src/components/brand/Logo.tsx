@@ -16,7 +16,7 @@ export function LogoMark(props: SVGProps<SVGSVGElement>) {
 }
 
 /** Mark and name. Takes its colour from the text colour around it. */
-export function Logo({ name = 'Master FinServe', className = '' }: { name?: string; className?: string }) {
+export function Logo({ name = 'Master FinServ', className = '' }: { name?: string; className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <LogoMark className="size-[1.6em] shrink-0" />

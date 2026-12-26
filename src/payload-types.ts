@@ -349,7 +349,6 @@ export interface LoanProduct {
         | 'doctor-loan'
         | 'home-loan'
         | 'car-loan'
-        | 'two-wheeler-loan'
         | 'education-loan'
         | 'gold-loan'
         | 'balance-transfer'

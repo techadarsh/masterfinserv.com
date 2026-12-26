@@ -38,6 +38,12 @@ export const formatRateRange = (min?: number | null, max?: number | null): strin
   return min === max ? formatPercent(min) : `${formatPercent(min)} to ${formatPercent(max)}`
 }
 
+/** Said beside an estimate worked out at the lowest rate of a loan type. Empty at any other rate. */
+export const startingRateNote = (rate: number, loan?: { name: string; rateMin?: number | null; rateMax?: number | null } | null): string =>
+  loan?.rateMin != null && loan.rateMax != null && rate === loan.rateMin && loan.rateMax > loan.rateMin
+    ? `${formatPercent(rate)} is the starting rate. The lender may set a higher one (${inSentence(loan.name)}: ${formatRateRange(loan.rateMin, loan.rateMax)}).`
+    : ''
+
 /** "Loan Against Property" reads better in small letters inside a sentence. Short forms like "GST" stay. */
 export const inSentence = (name: string): string =>
   name.replace(/\S+/g, (w) => (w.length > 1 && w === w.toUpperCase() ? w : w.toLowerCase()))

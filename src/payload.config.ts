@@ -67,7 +67,7 @@ export default buildConfig({
     importMap: { baseDir: dirname },
     theme: 'light',
     dateFormat: 'd MMM yyyy, h:mm a',
-    meta: { titleSuffix: ' | Master FinServe admin', robots: 'noindex, nofollow', defaultOGImageType: 'off' },
+    meta: { titleSuffix: ' | Master FinServ admin', robots: 'noindex, nofollow', defaultOGImageType: 'off' },
     components: {
       graphics: { Logo: '/components/admin/Brand#LoginLogo', Icon: '/components/admin/Brand#BrandIcon' },
       beforeNavLinks: ['/components/admin/Brand#NavBrand'],
@@ -88,7 +88,7 @@ export default buildConfig({
   email: env.SMTP_HOST
     ? nodemailerAdapter({
         defaultFromAddress: env.EMAIL_FROM || env.SMTP_USER || '',
-        defaultFromName: env.EMAIL_FROM_NAME || 'Master FinServe',
+        defaultFromName: env.EMAIL_FROM_NAME || 'Master FinServ',
         // A mail server that is down must not stop the website from starting.
         skipVerify: true,
         transportOptions: {

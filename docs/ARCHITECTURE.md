@@ -1,4 +1,4 @@
-# Master FinServe: architecture and build contract
+# Master FinServ: architecture and build contract
 
 Marketing + lead generation site for a pan-India loan facilitator (DSA, sole proprietorship, since 2016), with an admin panel the owner runs without a developer.
 

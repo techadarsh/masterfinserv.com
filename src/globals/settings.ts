@@ -27,7 +27,7 @@ export const SiteSettings: GlobalConfig = {
           name: 'business',
           label: 'Business',
           fields: [
-            { name: 'name', label: 'Business name', type: 'text', required: true, defaultValue: 'Master FinServe' },
+            { name: 'name', label: 'Business name', type: 'text', required: true, defaultValue: 'Master FinServ' },
             { name: 'legalType', label: 'Type of business', type: 'text', defaultValue: 'Sole proprietorship' },
             { name: 'owner', label: 'Owner (proprietor)', type: 'text' },
             { name: 'foundedYear', type: 'number', min: 1950, max: 2100, admin: { step: 1 } },
@@ -306,7 +306,7 @@ export const EnquiryForm: GlobalConfig = {
               type: 'textarea',
               required: true,
               defaultValue:
-                'I am 18 or older. I agree that Master FinServe may collect the details in this form, contact me by phone, SMS, WhatsApp and email about this loan enquiry, and share them with lenders on its partner list to check eligibility. I have read the Privacy Policy and Terms. I can withdraw consent at any time.',
+                'I am 18 or older. I agree that Master FinServ may collect the details in this form, contact me by phone, SMS, WhatsApp and email about this loan enquiry, and share them with lenders on its partner list to check eligibility. I have read the Privacy Policy and Terms. I can withdraw consent at any time.',
             },
             {
               name: 'marketingConsentText',
@@ -404,8 +404,8 @@ export const Calculators: GlobalConfig = {
           label: 'EMI',
           fields: [
             enabled,
-            range('amount', 'Loan amount (₹)', [50_000, 5_00_00_000, 10_000, 5_00_000]),
-            range('rate', 'Rate (% a year)', [7, 36, 0.05, 13]),
+            range('amount', 'Loan amount (₹)', [1_00_000, 15_00_00_000, 10_000, 5_00_000]),
+            range('rate', 'Rate (% a year)', [7, 36, 0.05, 9.99]),
             range('months', 'Period (months)', [6, 360, 6, 48]),
             note('An estimate, not an offer. The lender decides the final rate, charges and EMI.'),
           ],
@@ -417,7 +417,7 @@ export const Calculators: GlobalConfig = {
             enabled,
             range('income', 'Monthly income (₹)', [15_000, 10_00_000, 1_000, 50_000]),
             range('existingEmi', 'Current EMIs (₹ a month)', [0, 5_00_000, 500, 0]),
-            range('rate', 'Rate (% a year)', [7, 30, 0.05, 13]),
+            range('rate', 'Rate (% a year)', [7, 30, 0.05, 9.99]),
             range('months', 'Period (months)', [12, 360, 6, 60]),
             range('foirPercent', 'Share of income allowed for all EMIs (%)', [40, 65, 5, 50]),
             range('propertyValue', 'Property value (₹), for a loan against property', [10_00_000, 10_00_00_000, 1_00_000, 50_00_000]),
@@ -438,7 +438,7 @@ export const Calculators: GlobalConfig = {
           label: 'Balance transfer',
           fields: [
             enabled,
-            range('amount', 'Original loan (₹)', [1_00_000, 5_00_00_000, 10_000, 8_00_000]),
+            range('amount', 'Original loan (₹)', [1_00_000, 15_00_00_000, 10_000, 8_00_000]),
             range('currentRate', 'Current rate (% a year)', [7, 36, 0.05, 16]),
             range('months', 'Original period (months)', [12, 360, 6, 60]),
             range('emisPaid', 'EMIs already paid', [1, 300, 1, 12]),
@@ -486,7 +486,7 @@ export const SeoSettings: GlobalConfig = {
             {
               name: 'titleTemplate',
               type: 'text',
-              defaultValue: '%s | Master FinServe',
+              defaultValue: '%s | Master FinServ',
               admin: { description: '%s is replaced by the page title.' },
               validate: (value: unknown) => !value || String(value).includes('%s') || 'Keep %s where the page title should go.',
             },
