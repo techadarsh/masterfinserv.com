@@ -193,25 +193,6 @@ export interface Lead {
     | number
     | boolean
     | null;
-  /**
-   * Your name and the time are added for you.
-   */
-  notes?:
-    | {
-        text: string;
-        author?: string | null;
-        at?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  activity?:
-    | {
-        text: string;
-        by?: string | null;
-        at?: string | null;
-        id?: string | null;
-      }[]
-    | null;
   lender?: (number | null) | Lender;
   disbursedAmount?: number | null;
   disbursedOn?: string | null;
@@ -234,6 +215,22 @@ export interface Lead {
     ip?: string | null;
   };
   ipHash?: string | null;
+  notes?:
+    | {
+        text: string;
+        author?: string | null;
+        at?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  activity?:
+    | {
+        text: string;
+        by?: string | null;
+        at?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   stage: 'new' | 'contacted' | 'documents' | 'submitted' | 'approved' | 'disbursed' | 'closed';
   closedReason?: string | null;
   priority?: ('high' | 'normal' | 'low') | null;
@@ -462,6 +459,10 @@ export interface User {
   name: string;
   role: 'admin' | 'editor' | 'staff';
   phone?: string | null;
+  /**
+   * Untick when someone leaves. Their name stays on old leads, and new leads cannot be given to them.
+   */
+  active?: boolean | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -1043,22 +1044,6 @@ export interface LeadsSelect<T extends boolean = true> {
   monthlyIncome?: T;
   message?: T;
   answers?: T;
-  notes?:
-    | T
-    | {
-        text?: T;
-        author?: T;
-        at?: T;
-        id?: T;
-      };
-  activity?:
-    | T
-    | {
-        text?: T;
-        by?: T;
-        at?: T;
-        id?: T;
-      };
   lender?: T;
   disbursedAmount?: T;
   disbursedOn?: T;
@@ -1082,6 +1067,22 @@ export interface LeadsSelect<T extends boolean = true> {
         ip?: T;
       };
   ipHash?: T;
+  notes?:
+    | T
+    | {
+        text?: T;
+        author?: T;
+        at?: T;
+        id?: T;
+      };
+  activity?:
+    | T
+    | {
+        text?: T;
+        by?: T;
+        at?: T;
+        id?: T;
+      };
   stage?: T;
   closedReason?: T;
   priority?: T;
@@ -1409,6 +1410,7 @@ export interface UsersSelect<T extends boolean = true> {
   name?: T;
   role?: T;
   phone?: T;
+  active?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;

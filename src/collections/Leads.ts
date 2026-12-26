@@ -1,7 +1,8 @@
 import type { CollectionConfig, Field } from 'payload'
 import { anyRole, hiddenUnless, isAdmin, isAdminField, nobody, nobodyField } from '@/access/roles'
 import { phoneNumber } from '@/fields/validate'
-import { tidyLead, trackLead } from '@/hooks/leads'
+import { guardLeadSort, tidyLead, trackLead } from '@/hooks/leads'
+import { leadEndpoints } from '@/lib/crm/endpoints'
 import { exportLeadsHandler } from '@/lib/leads/export'
 import { UTM_KEYS } from '@/lib/leads/schema'
 import { PRIORITIES, STAGES } from '@/lib/leads/stages'
@@ -11,6 +12,13 @@ const systemOnly = { create: nobodyField, update: nobodyField }
 
 const system = (field: Field): Field =>
   ({ ...field, access: systemOnly, admin: { ...('admin' in field ? field.admin : {}), readOnly: true } }) as Field
+
+/** A paid out loan without amount or date would make every total wrong. */
+const whenDisbursed = (message: string) => (value: unknown, { data }: { data: unknown }) =>
+  (data as { stage?: string }).stage !== 'disbursed' || !!value || message
+
+/** These are changed with the buttons of the panel once the lead exists, so the form asks for them only on a new lead. */
+const NEW_ONLY = (name: string) => `/components/admin/leads/CreateFieldsClient#${name}`
 
 export const Leads: CollectionConfig = {
   slug: 'leads',
@@ -22,7 +30,10 @@ export const Leads: CollectionConfig = {
     listSearchableFields: ['name', 'phone', 'email', 'city'],
     hidden: hiddenUnless('admin', 'staff'),
     description: 'People who asked for a loan. Treat their details as private.',
-    components: { listMenuItems: ['/components/admin/ExportLeads#ExportLeads'] },
+    components: {
+      listMenuItems: ['/components/admin/ExportLeads#ExportLeads'],
+      views: { list: { Component: '/components/admin/leads/LeadsView#LeadsView' } },
+    },
   },
   defaultSort: '-createdAt',
   access: {
@@ -31,9 +42,10 @@ export const Leads: CollectionConfig = {
     update: anyRole('admin', 'staff'),
     delete: isAdmin,
   },
-  hooks: { beforeValidate: [tidyLead], beforeChange: [trackLead] },
-  endpoints: [{ path: '/export-csv', method: 'get', handler: exportLeadsHandler }],
+  hooks: { beforeOperation: [guardLeadSort], beforeValidate: [tidyLead], beforeChange: [trackLead] },
+  endpoints: [{ path: '/export-csv', method: 'get', handler: exportLeadsHandler }, ...leadEndpoints],
   fields: [
+    { name: 'desk', type: 'ui', admin: { disableListColumn: true, components: { Field: '/components/admin/leads/LeadPanel#LeadPanelField' } } },
     {
       type: 'tabs',
       tabs: [
@@ -78,46 +90,14 @@ export const Leads: CollectionConfig = {
           ],
         },
         {
-          label: 'Notes and history',
-          fields: [
-            {
-              name: 'notes',
-              type: 'array',
-              labels: { singular: 'Note', plural: 'Notes' },
-              admin: { description: 'Your name and the time are added for you.' },
-              fields: [
-                { name: 'text', type: 'textarea', required: true, maxLength: 2000 },
-                {
-                  type: 'row',
-                  fields: [
-                    { name: 'author', type: 'text', admin: { readOnly: true } },
-                    { name: 'at', label: 'Time', type: 'date', admin: { readOnly: true, date: { pickerAppearance: 'dayAndTime' } } },
-                  ],
-                },
-              ],
-            },
-            system({
-              name: 'activity',
-              label: 'History (automatic)',
-              type: 'array',
-              admin: { initCollapsed: true },
-              fields: [
-                { name: 'text', type: 'textarea', required: true },
-                { name: 'by', type: 'text' },
-                { name: 'at', label: 'Time', type: 'date', admin: { date: { pickerAppearance: 'dayAndTime' } } },
-              ],
-            }),
-          ],
-        },
-        {
           label: 'Result',
           fields: [
             { name: 'lender', type: 'relationship', relationTo: 'lenders' },
             {
               type: 'row',
               fields: [
-                { name: 'disbursedAmount', label: 'Amount disbursed (₹)', type: 'number', min: 0 },
-                { name: 'disbursedOn', type: 'date', admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMM yyyy' } } },
+                { name: 'disbursedAmount', label: 'Amount disbursed (₹)', type: 'number', min: 0, validate: whenDisbursed('Write the amount the lender paid out.') },
+                { name: 'disbursedOn', type: 'date', validate: whenDisbursed('Choose the day the lender paid out.'), admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMM yyyy' } } },
               ],
             },
           ],
@@ -162,6 +142,30 @@ export const Leads: CollectionConfig = {
         },
       ],
     },
+    // Notes and history are shown and written in the panel at the top, so they are kept out of the form: saving an
+    // open form must never put back an older list.
+    {
+      name: 'notes',
+      type: 'array',
+      labels: { singular: 'Note', plural: 'Notes' },
+      admin: { disabled: true },
+      fields: [
+        { name: 'text', type: 'textarea', required: true, maxLength: 2000 },
+        { name: 'author', type: 'text' },
+        { name: 'at', type: 'date' },
+      ],
+    },
+    {
+      name: 'activity',
+      type: 'array',
+      access: systemOnly,
+      admin: { disabled: true },
+      fields: [
+        { name: 'text', type: 'textarea', required: true },
+        { name: 'by', type: 'text' },
+        { name: 'at', type: 'date' },
+      ],
+    },
     {
       name: 'stage',
       type: 'select',
@@ -169,7 +173,7 @@ export const Leads: CollectionConfig = {
       defaultValue: 'new',
       index: true,
       options: [...STAGES],
-      admin: { position: 'sidebar' },
+      admin: { position: 'sidebar', components: { Field: NEW_ONLY('StageOnCreate') } },
     },
     {
       name: 'closedReason',
@@ -181,14 +185,14 @@ export const Leads: CollectionConfig = {
         (data as { stage?: string }).stage !== 'closed' || !!value || 'Write why, for example "Not interested" or "Rejected by lender".',
     },
     { name: 'priority', type: 'select', defaultValue: 'normal', options: [...PRIORITIES], admin: { position: 'sidebar' } },
-    { name: 'followUpAt', label: 'Follow up on', type: 'date', index: true, admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime', displayFormat: 'd MMM yyyy, h:mm a' } } },
-    { name: 'assignedTo', label: 'Given to', type: 'relationship', relationTo: 'users', index: true, admin: { position: 'sidebar' } },
+    { name: 'followUpAt', label: 'Follow up on', type: 'date', index: true, admin: { position: 'sidebar', components: { Field: NEW_ONLY('FollowUpOnCreate') }, date: { pickerAppearance: 'dayAndTime', displayFormat: 'd MMM yyyy, h:mm a' } } },
+    { name: 'assignedTo', label: 'Given to', type: 'relationship', relationTo: 'users', index: true, admin: { position: 'sidebar', components: { Field: '/components/admin/leads/CreateFields#AssigneeOnCreate' } } },
     {
       name: 'assignedToName',
       label: 'Given to (name)',
       type: 'text',
       access: systemOnly,
-      admin: { position: 'sidebar', readOnly: true, condition: (data) => !!data?.assignedToName },
+      admin: { hidden: true },
     },
     {
       name: 'source',

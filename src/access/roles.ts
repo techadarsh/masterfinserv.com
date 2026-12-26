@@ -2,10 +2,10 @@ import type { Access, CollectionConfig, FieldAccess, PayloadRequest, Where } fro
 
 export type Role = 'admin' | 'editor' | 'staff'
 
-/** True when the user has one of the given roles. */
+/** True when the user has one of the given roles and has not been switched off. */
 export const has = (user: unknown, ...roles: Role[]): boolean => {
-  const role = (user as { role?: Role | null } | null | undefined)?.role
-  return !!role && roles.includes(role)
+  const { role, active } = (user as { role?: Role | null; active?: boolean | null } | null | undefined) ?? {}
+  return !!role && active !== false && roles.includes(role)
 }
 
 export const anyRole =

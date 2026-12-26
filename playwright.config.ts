@@ -8,6 +8,8 @@ const baseURL = process.env.E2E_BASE_URL || 'http://localhost:3100'
 export default defineConfig({
   testDir: 'tests/e2e',
   forbidOnly: !!process.env.CI,
+  // Every file signs in as the same admin, and Payload can lose a session when one login is used twice at the same moment.
+  workers: 1,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'line' : 'list',
   use: { baseURL, trace: 'on-first-retry' },

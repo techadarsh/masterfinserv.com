@@ -37,7 +37,8 @@ export const slugField = (source: string, reserved: string[] = [], hasPage = tru
     if (value && reserved.includes(value)) return 'This address is already used by another part of the site.'
     return text(value as string, options)
   }) as TextFieldSingleValidation,
-  hooks: { beforeValidate: [fillSlug(source)] },
+  // A copy gets its own address from its own title.
+  hooks: { beforeValidate: [fillSlug(source)], beforeDuplicate: [() => ''] },
   admin: {
     position: 'sidebar',
     description: hasPage
