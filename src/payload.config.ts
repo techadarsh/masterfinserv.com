@@ -14,6 +14,7 @@ import { LoanProducts } from '@/collections/LoanProducts'
 import { Media } from '@/collections/Media'
 import { Offers } from '@/collections/Offers'
 import { Faqs, Pages } from '@/collections/Pages'
+import { Redirects } from '@/collections/Redirects'
 import { Team, Testimonials } from '@/collections/People'
 import { Categories, Posts } from '@/collections/Posts'
 import { Users } from '@/collections/Users'
@@ -47,6 +48,7 @@ export default buildConfig({
     Testimonials,
     Team,
     Pages,
+    Redirects,
     Cities,
     Media,
     LoanProducts,

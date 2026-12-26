@@ -6,10 +6,11 @@ import { Analytics } from '@/components/site/Analytics'
 import { Announcement } from '@/components/site/Announcement'
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
+import { PreviewBar } from '@/components/site/PreviewBar'
 import { StickyBar } from '@/components/site/StickyBar'
 import { getNavigation, getSeo, getSettings } from '@/lib/data'
 import { JsonLd, organizationJsonLd, websiteJsonLd } from '@/lib/seo'
-import { siteUrl } from '@/lib/site-url'
+import { siteIndexable, siteUrl } from '@/lib/site-url'
 
 // Pages render per request from tagged caches, so the build needs no database.
 export const dynamic = 'force-dynamic'
@@ -39,6 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const seo = await getSeo()
   return {
     metadataBase: new URL(siteUrl()),
+    robots: siteIndexable() ? undefined : { index: false, follow: false },
     title: { default: seo.defaultTitle || 'Master FinServe', template: seo.titleTemplate || '%s | Master FinServe' },
     description: seo.defaultDescription || undefined,
     verification: {
@@ -61,6 +63,7 @@ export default async function FrontendLayout({ children }: { children: ReactNode
         >
           Skip to the page content
         </a>
+        <PreviewBar />
         <Announcement settings={settings} />
         <Header settings={settings} nav={nav} />
         <main id="main" tabIndex={-1} className="outline-none">

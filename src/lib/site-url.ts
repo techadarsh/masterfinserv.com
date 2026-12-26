@@ -5,3 +5,6 @@ export const siteUrl = (): string =>
     (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
     'http://localhost:3100'
   ).replace(/\/+$/, '')
+
+/** Search engines stay out until the owner says the site is ready. Read at run time. */
+export const siteIndexable = (): boolean => process.env.SITE_INDEXABLE?.trim().toLowerCase() === 'true'

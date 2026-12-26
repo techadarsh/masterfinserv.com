@@ -4,6 +4,7 @@ import { editor } from '@/fields/editor'
 import { seoField } from '@/fields/seo'
 import { orderField, slugField } from '@/fields/slug'
 import { notBelow } from '@/fields/validate'
+import { withSlugRedirects } from '@/hooks/slugRedirects'
 import { contentAdmin, publishable } from './content'
 
 export const LOAN_ICONS = [
@@ -37,11 +38,13 @@ export const LoanProducts: CollectionConfig = {
   slug: 'loan-products',
   labels: { singular: 'Loan type', plural: 'Loan types' },
   access: { ...publishable.access, read: readContentForLeads },
+  hooks: withSlugRedirects(publishable.hooks, '/loans'),
   admin: {
     ...contentAdmin,
     group: 'Loan products',
     useAsTitle: 'name',
     defaultColumns: ['name', 'rateMin', 'rateMax', 'featured', 'order', '_status'],
+    preview: (doc) => (doc?.id ? `/api/preview?collection=loan-products&id=${String(doc.id)}` : null),
     description: 'Each loan type has its own page on the website. Empty boxes are simply not shown.',
   },
   defaultSort: 'order',

@@ -33,6 +33,7 @@ The server applies committed migrations by itself when it starts in production.
 | `DATABASE_URL` | yes | PostgreSQL address |
 | `PAYLOAD_SECRET` | yes | 32+ random characters (`openssl rand -hex 32`). Changing it signs everyone out |
 | `SITE_URL` | yes | Public address without a final slash. **The admin panel rejects actions if it differs from the address in the browser** |
+| `SITE_INDEXABLE` | at launch | Every page says "noindex" until this is `true`. Set it on the live domain only, then restart |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` | first seed | The first admin. The password (10+ characters) is only used to create it |
 | `CRON_SECRET` | for scheduling | 16+ random characters. Without it nothing is published on schedule |
 | `TRUSTED_PROXY_HOPS` | yes behind a proxy | Proxies in front of the app: Caddy or nginx 1, Vercel 1, none 0. Too high lets visitors fake their address; at 0 the consent record has no address and the enquiry limit is shared by everyone |
@@ -82,6 +83,12 @@ Run the first two from the server's crontab every night and copy the folder else
 4. Deploy, then seed from your computer with the production values: `DATABASE_URL=... PAYLOAD_SECRET=... SITE_URL=... CRON_SECRET=... ADMIN_EMAIL=... ADMIN_PASSWORD=... pnpm seed`.
 
 `vercel.json` runs the scheduled publishing every five minutes from Mumbai. Neon keeps its own history; also take a `pg_dump` regularly.
+
+## Drafts, preview and redirects
+
+"Preview" on an article or loan type opens it on the website as it will look, drafts included. It works only for a signed-in admin or editor; "Exit preview" at the top goes back to the public view.
+
+Content > Redirects sends old addresses to new ones. Renaming a published article or loan type adds one by itself. A page with a changeable address must call `redirectOrNotFound` (`src/lib/redirect-or-404.ts`) instead of `notFound()`.
 
 ## Who can do what
 

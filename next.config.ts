@@ -24,7 +24,7 @@ const csp = [
   `connect-src 'self'${dev ? ' ws:' : ''} https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.facebook.com https://connect.facebook.net ${bucket}`.trim(),
   "media-src 'self' blob:",
   "worker-src 'self' blob:",
-  'frame-src https://www.youtube-nocookie.com https://www.youtube.com https://www.google.com',
+  'frame-src https://www.youtube-nocookie.com https://www.google.com',
   "frame-ancestors 'self'",
   "form-action 'self' https://www.facebook.com",
   "base-uri 'self'",

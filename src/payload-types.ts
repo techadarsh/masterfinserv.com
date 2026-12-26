@@ -74,6 +74,7 @@ export interface Config {
     testimonials: Testimonial;
     team: Team;
     pages: Page;
+    redirects: Redirect;
     cities: City;
     media: Media;
     'loan-products': LoanProduct;
@@ -96,6 +97,7 @@ export interface Config {
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     team: TeamSelect<false> | TeamSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
+    redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     cities: CitiesSelect<false> | CitiesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'loan-products': LoanProductsSelect<false> | LoanProductsSelect<true>;
@@ -701,6 +703,29 @@ export interface Page {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Sends an old address to a new one. It works only when nothing is published at the old address. Renaming an article or loan type adds one for you.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects".
+ */
+export interface Redirect {
+  id: number;
+  /**
+   * The part after your domain, for example /blog/old-name
+   */
+  from: string;
+  /**
+   * A page on this site such as /loans/personal-loan, or a full https:// address.
+   */
+  to: string;
+  /**
+   * Leave ticked unless the old address will come back.
+   */
+  permanent?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Cities are named on the Locations page. Give a city its own page only when you have something real and local to say: Google punishes copied city pages.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -960,6 +985,10 @@ export interface PayloadLockedDocument {
         value: number | Page;
       } | null)
     | ({
+        relationTo: 'redirects';
+        value: number | Redirect;
+      } | null)
+    | ({
         relationTo: 'cities';
         value: number | City;
       } | null)
@@ -1215,6 +1244,17 @@ export interface PagesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects_select".
+ */
+export interface RedirectsSelect<T extends boolean = true> {
+  from?: T;
+  to?: T;
+  permanent?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

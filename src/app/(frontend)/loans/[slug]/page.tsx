@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { redirectOrNotFound } from '@/lib/redirect-or-404'
 import type { ReactNode } from 'react'
 import { EmiEstimate, type Range } from '@/components/loans/EmiEstimate'
 import { EnquiryPanel } from '@/components/sections/EnquiryPanel'
@@ -73,7 +73,7 @@ const Lines = ({ items }: { items: string[] }) => (
 export default async function LoanPage({ params }: PageProps<'/loans/[slug]'>) {
   const { slug } = await params
   const p = await getProduct(slug)
-  if (!p) notFound()
+  if (!p) return redirectOrNotFound(`/loans/${slug}`)
   const [settings, calc, home, allOffers, posts] = await Promise.all([
     getSettings(),
     getCalculators(),
