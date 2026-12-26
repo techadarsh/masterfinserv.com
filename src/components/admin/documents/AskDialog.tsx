@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { WORK_LABEL, type PaperType, type WorkType } from '@/lib/documents/checklist'
 import { DETAIL_GROUPS } from '@/lib/documents/form'
 import type { DocumentsOverview } from '@/lib/documents/staff-view'
-import { Dialog } from '../Dialog'
+import { Dialog, Star, StarNote } from '../Dialog'
 
 export type Ask = { work: WorkType; papers: string[]; details: string[]; extra: string; note: string }
 
@@ -25,9 +25,10 @@ export function AskDialog({ data, busy, onClose, onAsk }: { data: DocumentsOverv
   const nothing = !papers.length && !extra.trim() && !(again && details.length)
   return (
     <Dialog title={again ? 'Ask for missing papers' : r ? 'Change the list' : 'Ask for documents'} onClose={onClose}>
+      <StarNote />
       {!again && (
         <fieldset className="mf-radios">
-          <legend className="mf-lead__label">Type of work</legend>
+          <legend className="mf-lead__label">Type of work<Star /></legend>
           {(Object.keys(WORK_LABEL) as WorkType[]).map((w) => (
             <label key={w}>
               <input
@@ -43,7 +44,7 @@ export function AskDialog({ data, busy, onClose, onAsk }: { data: DocumentsOverv
         </fieldset>
       )}
       <fieldset className="mf-radios">
-        <legend className="mf-lead__label">{again ? 'What should the customer send again?' : 'Documents'}</legend>
+        <legend className="mf-lead__label">{again ? 'What should the customer send again?' : 'Documents'}<Star /><small>Tick at least one, or write another one below.</small></legend>
         {list.map((p) => (
           <label key={p.key}>
             <input type="checkbox" checked={papers.includes(p.key)} onChange={() => setPapers(toggle(papers, p.key))} />

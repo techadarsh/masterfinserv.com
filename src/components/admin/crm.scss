@@ -80,6 +80,12 @@ html[data-theme] {
   a { text-decoration: none; }
   a:focus-visible { outline: var(--accessibility-outline); outline-offset: 3px; }
 }
+/* The logo brings Tailwind classes, which the panel does not load. */
+.mf-login-brand > span, .mf-nav-brand a > span:has(svg) {
+  display: inline-flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 760; line-height: 1; white-space: nowrap; color: var(--mf-ink);
+  svg { flex: none; width: 1.6em; height: 1.6em; }
+}
+.mf-login-brand > span { font-size: 26px; }
 .mf-nav-home { display: block; margin-top: 18px; padding: 6px 0; font-size: 15px; &:hover { color: var(--mf-ink); } }
 
 @media (pointer: coarse) {
@@ -139,7 +145,8 @@ html[data-theme] {
   &:disabled { opacity: .5; }
 }
 .mf-empty { padding: 14px 0 !important; color: var(--mf-muted); a { color: var(--mf-ink); } }
-.mf-error { color: var(--mf-bad); }
+.mf-error, .mf-star { color: var(--mf-bad); }
+.mf-star-note { margin-bottom: 14px !important; font-size: 15px; color: var(--mf-muted); }
 
 .mf-due {
   display: inline-block; padding: 1px 8px; border-radius: 4px; font-size: 14px; font-weight: 600; white-space: nowrap;
@@ -447,7 +454,7 @@ body:has(.mf-lead) .doc-header { display: none; }
   p { margin-top: 8px; font-size: 14px; color: var(--mf-muted); }
 }
 .mf-dialog .mf-field textarea { width: 100%; padding: 8px 12px; border: 1px solid var(--mf-line-strong); border-radius: 4px; background: #fff; font: 400 16px/1.4 var(--font-body); resize: vertical; }
-.mf-dialog .mf-radios legend { margin-bottom: 6px; }
+.mf-dialog .mf-radios legend { margin-bottom: 6px; small { display: block; font-weight: 400; color: var(--mf-muted); } }
 
 .mf-code {
   display: grid; gap: 14px;

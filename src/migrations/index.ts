@@ -4,6 +4,7 @@ import * as migration_20261226_113133_redirects from './20261226_113133_redirect
 import * as migration_20261226_114735_lead_withdrawal from './20261226_114735_lead_withdrawal';
 import * as migration_20261226_150417_secure_documents from './20261226_150417_secure_documents';
 import * as migration_20261226_150834_brand_rates from './20261226_150834_brand_rates';
+import * as migration_20261226_173000_hero_note from './20261226_173000_hero_note';
 
 export const migrations = [
   {
@@ -35,5 +36,10 @@ export const migrations = [
     up: migration_20261226_150834_brand_rates.up,
     down: migration_20261226_150834_brand_rates.down,
     name: '20261226_150834_brand_rates',
+  },
+  {
+    up: migration_20261226_173000_hero_note.up,
+    down: migration_20261226_173000_hero_note.down,
+    name: '20261226_173000_hero_note',
   },
 ];

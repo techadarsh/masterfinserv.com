@@ -1,7 +1,7 @@
 'use client'
 import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/Button'
-import { controlProps, Field, FieldError, FieldHelp, Input, Textarea } from '@/components/ui/Field'
+import { controlProps, Field, FieldError, FieldHelp, Input, Star, StarNote, Textarea } from '@/components/ui/Field'
 import { Select } from '@/components/ui/Select'
 import { asked, checkDetail, checkGroup, type DetailField, type DetailGroup, type Values } from '@/lib/documents/form'
 import { formatLakhCrore, parseAmount } from '@/lib/format'
@@ -78,6 +78,7 @@ export function DetailsScreen({ group, step, of, done, values, onValues, onSaved
           You have already saved this page. To protect you we do not show your answers again. Fill it in only if you want to change something.
         </Notice>
       )}
+      <StarNote className="mb-5" />
       <div className="grid grid-cols-2 gap-x-4 gap-y-6">
         {fields.map((f, i) => (
           <Fragment key={f.key}>
@@ -119,14 +120,14 @@ function Question({ field: f, value, error, onChange, onLeave }: {
   if (f.kind === 'choice')
     return (
       <fieldset aria-describedby={controlProps(id, { help: f.help, error })['aria-describedby']}>
-        <legend className="mb-1.5 font-semibold text-deep">{f.label}</legend>
+        <legend className="mb-1.5 font-semibold text-deep">{f.label}{!f.optional && <Star />}</legend>
         <div className="grid grid-cols-2 gap-2">
           {f.options!.map((o) => (
             <label
               key={o}
               className="flex min-h-13 cursor-pointer items-center gap-3 rounded-field border border-line bg-paper px-3.5 py-2 has-checked:border-ink has-checked:bg-wash has-checked:ring-1 has-checked:ring-ink"
             >
-              <input type="radio" name={id} checked={value === o} onChange={() => onChange(o)} data-invalid={error ? true : undefined} className="size-5 shrink-0 accent-ink" />
+              <input type="radio" name={id} checked={value === o} required={!f.optional} onChange={() => onChange(o)} data-invalid={error ? true : undefined} className="size-5 shrink-0 accent-ink" />
               {o}
             </label>
           ))}

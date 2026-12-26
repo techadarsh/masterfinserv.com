@@ -1,7 +1,7 @@
 'use client'
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/Button'
-import { Field, FieldError, Input } from '@/components/ui/Field'
+import { Field, FieldError, Input, Star, StarNote } from '@/components/ui/Field'
 import { DETAIL_GROUPS, groupOf, type Values } from '@/lib/documents/form'
 import { SITE_NAME } from '@/lib/documents/policy'
 import { enoughFiles, type CustomerFile, type CustomerStep, type CustomerView } from '@/lib/documents/steps'
@@ -168,7 +168,8 @@ export function CustomerApp({ whatsapp }: { whatsapp: string | null }) {
   const { steps } = view
   const index = steps.findIndex((s) => s.key === screen)
   const step = steps[index]
-  const after = (i: number) => go(steps[i + 1]?.key ?? SEND)
+  /** Straight to the end when nothing after it is open, for example after adding the one paper that was missing. */
+  const after = (i: number) => go(steps.slice(i + 1).some((s) => !s.done) ? steps[i + 1]!.key : SEND)
   const back = () => go(steps[(index < 0 ? steps.length : index) - 1]?.key ?? LIST)
   const waiting = uploads.list.filter((u) => u.status !== 'refused').length
   const finish = async () => {
@@ -240,6 +241,7 @@ function Confirm({ reason, secret, onOpen }: { reason: string; secret: () => str
       {reason ? <Notice className="mb-6">{reason}</Notice> : (
         <p className="mb-6">{SITE_NAME} has sent you this private page. First we make sure that it is really you.</p>
       )}
+      <StarNote className="mb-5" />
       <Field id="mobile" label="Your mobile number" help={`The number you gave ${SITE_NAME} for your loan enquiry.`} error={error} required>
         {(control) => (
           <Input
@@ -261,19 +263,22 @@ const stateOf = (s: CustomerStep): string => (s.done ? 'Done' : s.required ? 'To
 
 function StepList({ steps, onGo }: { steps: CustomerStep[]; onGo: (key: string) => void }) {
   return (
-    <ol className="border-t-2 border-deep">
-      {steps.map((s) => (
-        <li key={s.key} className="border-b border-rule">
-          <button type="button" onClick={() => onGo(s.key)} className="flex min-h-14 w-full items-center gap-3 py-2 text-left hover:bg-wash">
-            <span className={s.done ? 'grid size-7 shrink-0 place-items-center rounded-field bg-ink text-white' : 'size-7 shrink-0 rounded-field border-2 border-line'}>
-              {s.done && <Tick />}
-            </span>
-            <span className="flex-1 font-semibold text-deep">{s.title}</span>
-            <span className={s.done ? 'text-small text-muted' : 'text-small font-semibold text-ink'}>{stateOf(s)}</span>
-          </button>
-        </li>
-      ))}
-    </ol>
+    <>
+      {steps.some((s) => s.required) && <StarNote className="mb-3">means we need it.</StarNote>}
+      <ol className="border-t-2 border-deep">
+        {steps.map((s) => (
+          <li key={s.key} className="border-b border-rule">
+            <button type="button" onClick={() => onGo(s.key)} className="flex min-h-14 w-full items-center gap-3 py-2 text-left hover:bg-wash">
+              <span className={s.done ? 'grid size-7 shrink-0 place-items-center rounded-field bg-ink text-white' : 'size-7 shrink-0 rounded-field border-2 border-line'}>
+                {s.done && <Tick />}
+              </span>
+              <span className="flex-1 font-semibold text-deep">{s.title}{s.required && <Star />}</span>
+              <span className={s.done ? 'text-small text-muted' : 'text-small font-semibold text-ink'}>{stateOf(s)}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </>
   )
 }
 
@@ -353,14 +358,14 @@ function SendScreen({ view, waiting, onGo, onBack, onClosed, onSent }: {
       <div className="mt-6 bg-wash p-4">
         <label className="flex cursor-pointer gap-3">
           <input
-            ref={box} type="checkbox" checked={agree} aria-invalid={error ? true : undefined} aria-describedby={error ? 'agree-error' : undefined}
+            ref={box} type="checkbox" checked={agree} required aria-invalid={error ? true : undefined} aria-describedby={error ? 'agree-error' : undefined}
             onChange={(e) => {
               setAgree(e.target.checked)
               setError('')
             }}
             className="mt-0.5 size-6 shrink-0 accent-ink"
           />
-          <span>{view.consentText}</span>
+          <span>{view.consentText}<Star /></span>
         </label>
         <FieldError id="agree">{error}</FieldError>
         <a href="/privacy-policy" target="_blank" rel="noopener" className="link tap ml-9 mt-1">Read the Privacy Policy</a>

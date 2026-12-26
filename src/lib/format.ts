@@ -4,6 +4,10 @@ const CRORE = 1e7
 const trim = (n: number, digits = 2): string =>
   n.toLocaleString('en-IN', { maximumFractionDigits: digits })
 
+/** No loan here starts below this. A credit card limit may. */
+export const SMALLEST_LOAN = LAKH
+export const TOO_SMALL = 'Loans start at ₹1 lakh.'
+
 /** ₹12,34,567 */
 export const formatINR = (amount: number, digits = 0): string =>
   Number.isFinite(amount)

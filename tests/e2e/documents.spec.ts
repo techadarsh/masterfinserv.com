@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync } from 'node:fs'
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test'
-import { codeFor, db, DETAILS, pdfFile, pngFile, q } from '../support/documents'
+import { codeFor, DETAILS, pdfFile, pngFile, q } from '../support/documents'
 
 /** The whole journey in browsers: staff ask, the customer sends, the bank downloads, staff ask for more and switch off. */
 /** DOC_SHOTS=<folder> saves a picture of every screen, DOC_SIZE=360x740 sets the size of the window. */
@@ -50,7 +50,6 @@ const small = async (browser: Browser, page: Page) => browser.newContext({ viewp
 
 test.describe('customers\' documents', () => {
   test.setTimeout(180_000)
-  test.afterAll(() => db.end())
 
   test('from the first question to the bank', async ({ page, browser, baseURL }) => {
     if (width && height) await page.setViewportSize({ width, height })

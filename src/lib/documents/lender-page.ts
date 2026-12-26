@@ -32,6 +32,7 @@ input[aria-invalid=true]{border-color:#b3261e;box-shadow:inset 0 0 0 1px #b3261e
 .code{font-size:22px;letter-spacing:.12em;text-transform:uppercase}
 .hint{display:block;margin-top:5px;color:#4a5678;font-size:15px}
 .error{display:block;margin-top:5px;color:#b3261e;font-size:15px;font-weight:600}
+.star{color:#b3261e}
 .form{max-width:480px}
 .button{display:inline-block;min-height:52px;padding:14px 24px;border:0;border-radius:4px;background:#0b2a9b;color:#fff;font:inherit;font-weight:700;line-height:24px;text-align:center;text-decoration:none;cursor:pointer}
 .button:hover{background:#071a5e}
@@ -158,8 +159,8 @@ const SIGN_IN = `
 })()`
 
 const field = (name: string, label: string, hint: string, extra: string) => html`
-<label for="${name}">${label}</label>
-<input id="${name}" name="${name}" aria-describedby="${name}-error ${name}-hint" ${trusted(extra)}>
+<label for="${name}">${label}<span class="star" aria-hidden="true"> *</span></label>
+<input id="${name}" name="${name}" required aria-describedby="${name}-error ${name}-hint" ${trusted(extra)}>
 <span class="error" id="${name}-error"></span>${hint ? html`<span class="hint" id="${name}-hint">${hint}</span>` : html`<span id="${name}-hint"></span>`}`
 
 export const signInPage = (): Response =>
@@ -170,6 +171,7 @@ export const signInPage = (): Response =>
 <div id="message" class="note bad" role="alert" tabindex="-1" hidden><p></p></div>
 <noscript><div class="note bad"><p>Please switch on JavaScript in this browser to open the documents.</p></div></noscript>
 <form id="form" class="form" action="#" novalidate hidden>
+<p class="hint"><span class="star">*</span> means you must fill it in.</p>
 ${field('code', 'Access code', 'It came in a separate message, for example ABCD-2345.', 'class="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12"')}
 ${field('name', 'Your name', '', 'autocomplete="name" maxlength="80"')}
 ${field('bank', 'Bank or lender', '', 'autocomplete="organization" maxlength="80"')}

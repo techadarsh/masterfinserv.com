@@ -1,9 +1,9 @@
 'use client'
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { fromIst, istDateKey } from '@/lib/crm/dates'
 import { formatLakhCrore, parseAmount } from '@/lib/format'
 import { STAGES, type Stage } from '@/lib/leads/stages'
-import { Dialog } from '../Dialog'
+import { Dialog, Star, StarNote } from '../Dialog'
 import { CheckIcon } from '../icons'
 
 export type MoveExtra = { closedReason?: string; disbursedAmount?: number; disbursedOn?: string }
@@ -54,6 +54,12 @@ export function MoveDialog({ name, current, to, amount, onClose, onMove }: {
   )
 }
 
+/** React still passes the event on to Payload's own form around a lead's page, which must not send itself too. */
+const quietly = (e: FormEvent) => {
+  e.preventDefault()
+  e.stopPropagation()
+}
+
 function CloseForm({ onDone }: { onDone: (reason: string) => void }) {
   const [reason, setReason] = useState('')
   const [text, setText] = useState('')
@@ -61,12 +67,13 @@ function CloseForm({ onDone }: { onDone: (reason: string) => void }) {
   return (
     <form
       onSubmit={(e) => {
-        e.preventDefault()
+        quietly(e)
         if (answer) onDone(answer)
       }}
     >
+      <StarNote />
       <fieldset className="mf-radios">
-        <legend className="mf-sr">Reason</legend>
+        <legend className="mf-lead__label">Reason<Star /></legend>
         {[...REASONS, OTHER].map((r) => (
           <label key={r}>
             <input type="radio" name="reason" value={r} checked={reason === r} onChange={() => setReason(r)} required />
@@ -76,7 +83,7 @@ function CloseForm({ onDone }: { onDone: (reason: string) => void }) {
       </fieldset>
       {reason === OTHER && (
         <label className="mf-field">
-          Write the reason
+          <span>Write the reason<Star /></span>
           <input value={text} onChange={(e) => setText(e.target.value)} maxLength={300} required autoFocus />
         </label>
       )}
@@ -89,27 +96,33 @@ function DisbursedForm({ amount, onDone }: { amount?: number | null; onDone: (ex
   const today = istDateKey(new Date())
   const [text, setText] = useState(amount ? String(amount) : '')
   const [day, setDay] = useState(today)
-  const [error, setError] = useState('')
+  const [error, setError] = useState<{ at: 'amount' | 'day'; text: string } | null>(null)
+  const form = useRef<HTMLFormElement>(null)
   const value = parseAmount(text)
+  const fail = (at: 'amount' | 'day', message: string) => {
+    setError({ at, text: message })
+    form.current?.querySelector<HTMLInputElement>(`[name=${at}]`)?.focus()
+  }
   const submit = (e: FormEvent) => {
-    e.preventDefault()
+    quietly(e)
     const disbursedOn = fromIst(day, '12:00')
-    if (!value) return setError('Write the amount, for example 5 lakh or 500000.')
-    if (!disbursedOn || day > today) return setError('Choose today or an earlier day.')
+    if (!value) return fail('amount', 'Write the amount, for example 5 lakh or 500000.')
+    if (!disbursedOn || day > today) return fail('day', 'Choose today or an earlier day.')
     onDone({ disbursedAmount: value, disbursedOn })
   }
   return (
-    <form onSubmit={submit} noValidate>
+    <form ref={form} onSubmit={submit} noValidate>
+      <StarNote />
       <label className="mf-field">
-        Amount paid out (₹)
-        <input value={text} onChange={(e) => setText(e.target.value)} inputMode="text" placeholder="5 lakh" autoFocus aria-describedby="mf-paid-hint" />
-        <small id="mf-paid-hint">{value ? formatLakhCrore(value) : 'You can write 5 lakh, 1.2 crore or 500000.'}</small>
+        <span>Amount paid out (₹)<Star /></span>
+        <input name="amount" required aria-invalid={error?.at === 'amount' || undefined} value={text} onChange={(e) => { setText(e.target.value); setError(null) }} inputMode="text" placeholder="5 lakh" autoFocus aria-describedby="mf-paid-hint" />
+        <small id="mf-paid-hint">{error?.at === 'amount' ? <span role="alert" className="mf-error">{error.text}</span> : value ? formatLakhCrore(value) : 'You can write 5 lakh, 1.2 crore or 500000.'}</small>
       </label>
       <label className="mf-field">
-        Date
-        <input type="date" value={day} max={today} onChange={(e) => setDay(e.target.value)} />
+        <span>Date<Star /></span>
+        <input name="day" type="date" required aria-invalid={error?.at === 'day' || undefined} aria-describedby="mf-paid-day" value={day} max={today} onChange={(e) => { setDay(e.target.value); setError(null) }} />
+        <small id="mf-paid-day">{error?.at === 'day' ? <span role="alert" className="mf-error">{error.text}</span> : null}</small>
       </label>
-      {error && <p role="alert" className="mf-error">{error}</p>}
       <button type="submit" className="mf-btn mf-btn--primary">Mark as disbursed</button>
     </form>
   )

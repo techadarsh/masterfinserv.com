@@ -208,6 +208,7 @@ describe('details', () => {
   const home = { residence: 'Rented', currentAddress: '12 Test Street\nIndore', currentPin: '452 001', sinceMonth: 'May', sinceYear: '2019', cityYears: '7', permanentSame: 'yes', permanentAddress: 'ignored' }
   it('cleans good answers and leaves out what was not asked', () => {
     expect(checkGroup(groupOf('home')!, home, now)).toEqual({ values: { residence: 'Rented', currentAddress: '12 Test Street\nIndore', currentPin: '452001', sinceMonth: 'May', sinceYear: '2019', cityYears: '7', permanentSame: 'yes' }, errors: {} })
+    expect(checkGroup(groupOf('loan')!, { amount: '99999', tenureYears: '5' }).errors.amount).toBe('Loans start at ₹1 lakh.')
     expect(checkGroup(groupOf('loan')!, { amount: '5 lakh', tenureYears: '5' }).values).toEqual({ amount: '500000', tenureYears: '5' })
   })
   it('explains what is wrong', () => {

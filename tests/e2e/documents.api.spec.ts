@@ -4,7 +4,7 @@ import http from 'node:http'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { expect, request, test, type APIRequestContext } from '@playwright/test'
-import { codeFor, db, DETAILS, PAGE, pdfFile, pngFile, q, setUpApp, split, uploadTo } from '../support/documents'
+import { codeFor, DETAILS, PAGE, pdfFile, pngFile, q, setUpApp, split, uploadTo } from '../support/documents'
 
 /** docs/SECURE-DOCUMENTS.md, rule by rule, over HTTP. Needs DATABASE_URL and DOCUMENTS_DIR of the running server. */
 const PASSWORD = 'e2e-only-password-1'
@@ -109,7 +109,6 @@ test.afterAll(async () => {
   for (const id of leads) await as.admin.delete(`/api/leads/${id}`)
   for (const url of cleanup.reverse()) await as.admin.delete(url)
   await q('delete from authenticators where user_id = $1', ids.admin)
-  await db.end()
 })
 
 test('the authenticator: only the first admin sets it up freely', async () => {

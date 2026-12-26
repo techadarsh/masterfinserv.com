@@ -25,7 +25,7 @@ type PageMeta = {
   meta?: MetaGroup
   /** A picture that belongs to the page, such as an article cover. */
   image?: Media | null
-  /** Do not add "| Master FinServ". */
+  /** Do not add "| Master FinServ". A title that names us already never gets it. */
   fullTitle?: boolean
   noIndex?: boolean
   article?: { publishedAt?: string | null; updatedAt?: string | null; author?: string | null }
@@ -52,7 +52,7 @@ export async function buildMetadata({
     ogImage(image) ??
     ogImage(seo.ogImage) ?? { url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: 'Master FinServ, loan facilitator' }
   return {
-    title: fullTitle ? { absolute: pageTitle } : pageTitle,
+    title: fullTitle || pageTitle.includes('Master FinServ') ? { absolute: pageTitle } : pageTitle,
     description: about,
     alternates: { canonical: absoluteUrl(path) },
     robots: !siteIndexable()

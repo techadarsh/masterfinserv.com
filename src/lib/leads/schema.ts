@@ -1,4 +1,4 @@
-import { parseAmount } from '@/lib/format'
+import { parseAmount, SMALLEST_LOAN, TOO_SMALL } from '@/lib/format'
 import { normaliseMobile } from '@/lib/phone'
 
 /** The enquiry form is owned by the admin panel. These rules are shared by the panel, the page and the server. */
@@ -131,16 +131,23 @@ export function checkField(field: EnquiryField, raw: string): { value?: string |
   }
 }
 
-/** Only keys that exist in the live form survive; anything else in the request is dropped. */
+/** The one product that is not a sum of money lent, so its limit may be below the smallest loan. */
+const CREDIT_CARD = 'credit-card'
+
+/** Only keys that exist in the live form survive; anything else in the request is dropped. `only` checks one step. */
 export function checkAnswers(
   steps: EnquiryStep[],
   read: (key: string) => string,
+  only: EnquiryStep[] = steps,
 ): { values: Answers; errors: FieldErrors } {
   const values: Answers = {}
   const errors: FieldErrors = {}
-  for (const field of steps.flatMap((s) => s.fields)) {
+  const loan = steps.flatMap((s) => s.fields).find((f) => f.mapsTo === 'loanProduct')
+  const isCard = !!loan && read(loan.key) === CREDIT_CARD
+  for (const field of only.flatMap((s) => s.fields)) {
     const { value, error } = checkField(field, read(field.key))
     if (error) errors[field.key] = error
+    else if (field.mapsTo === 'amount' && value !== undefined && Number(value) < SMALLEST_LOAN && !isCard) errors[field.key] = TOO_SMALL
     else if (value !== undefined) values[field.key] = value
   }
   return { values, errors }
