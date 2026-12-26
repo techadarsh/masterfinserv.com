@@ -29,7 +29,7 @@ test('loan page: figures, EMI estimate, prefilled links', async ({ page }) => {
   const main = page.locator('main')
   await expect(main.getByText(/Indicative, as of/).first()).toBeVisible()
   await expect(main.getByRole('link', { name: 'Check eligibility' })).toHaveAttribute('href', '/apply?loan=personal-loan')
-  await expect(main.getByRole('link', { name: 'Ask on WhatsApp' })).toHaveAttribute('href', /text=.*Personal%20Loan/)
+  await expect(main.getByRole('link', { name: 'Ask on WhatsApp' })).toHaveAttribute('href', /text=.*Personal%20loan/)
   const result = main.locator('#emi output')
   const before = await result.textContent()
   await main.getByLabel('Loan amount', { exact: true }).first().fill('10 lakh')
@@ -55,10 +55,17 @@ test('credit card page has no rate or EMI', async ({ page }) => {
   await expect(page.locator('#emi')).toHaveCount(0)
   // Related loans further down still show their own rates.
   await expect(page.locator('#rates-and-charges')).toContainText('Fees and charges')
-  await expect(page.locator('#rates-and-charges')).not.toContainText('Interest a year')
+  await expect(page.locator('#rates-and-charges')).not.toContainText('Interest rate a year')
 })
 
 test('unknown slugs and cities without a page are 404', async ({ request }) => {
   for (const path of ['/loans/no-such-loan', '/locations/no-such-city', '/locations/delhi'])
     expect((await request.get(path)).status(), path).toBe(404)
+})
+
+test('the offer above ₹15 lakh stays off loans that never reach it', async ({ request }) => {
+  const offer = 'Zero processing fee on loans above'
+  const text = async (slug: string) => (await request.get(`/loans/${slug}`)).text()
+  for (const slug of ['home-loan', 'loan-against-property']) expect(await text(slug), slug).toContain(offer)
+  for (const slug of ['two-wheeler-loan', 'car-loan', 'credit-card']) expect(await text(slug), slug).not.toContain(offer)
 })

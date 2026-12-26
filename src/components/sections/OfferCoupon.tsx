@@ -1,7 +1,7 @@
 import { Guilloche } from '@/components/brand/Guilloche'
 import { LinkButton } from '@/components/ui/Button'
 import type { OfferView } from '@/lib/data'
-import { formatDate } from '@/lib/format'
+import { formatDate, inSentence } from '@/lib/format'
 
 /** A coupon with a printed stub. The conditions are always on the coupon itself. Also for /offers and loan pages. */
 export function OfferCoupon({ offer }: { offer: OfferView }) {
@@ -17,7 +17,7 @@ export function OfferCoupon({ offer }: { offer: OfferView }) {
         <p className="mt-2 max-w-[62ch]">{offer.summary}</p>
         <p className="mt-2 text-small text-muted">
           {[
-            loan && `For ${loan.name.toLowerCase()}.`,
+            loan && `For ${inSentence(loan.name)}.`,
             offer.lender && `From ${offer.lender.name}.`,
             offer.endsAt ? `Ends on ${formatDate(offer.endsAt)}.` : '',
           ]

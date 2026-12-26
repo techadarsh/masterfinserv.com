@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { redirectOrNotFound } from '@/lib/redirect-or-404'
 import type { ReactNode } from 'react'
+import { PageText } from '@/components/content/PageText'
 import { EmiEstimate, type Range } from '@/components/loans/EmiEstimate'
 import { EnquiryPanel } from '@/components/sections/EnquiryPanel'
 import { OfferCoupon } from '@/components/sections/OfferCoupon'
@@ -12,7 +13,7 @@ import { PageHead } from '@/components/site/PageHead'
 import { Accordion } from '@/components/ui/Accordion'
 import { LinkButton } from '@/components/ui/Button'
 import { ChatIcon } from '@/components/ui/icons'
-import { Prose } from '@/components/ui/Prose'
+import { textOf } from '@/components/ui/Prose'
 import { oldestDate, RateNote } from '@/components/ui/RateNote'
 import { RuledTable } from '@/components/ui/RuledTable'
 import { Container } from '@/components/ui/Section'
@@ -28,6 +29,7 @@ import {
   type ProductDetail,
 } from '@/lib/data'
 import { formatLakhCrore, formatMonths, formatRateRange } from '@/lib/format'
+import { offerFits } from '@/lib/offers'
 import { buildMetadata } from '@/lib/seo'
 import type { Calculator } from '@/payload-types'
 
@@ -60,10 +62,11 @@ function emiRanges(p: ProductDetail, calc: Calculator): { amount: Range; rate: R
   }
 }
 
-const Lines = ({ items }: { items: string[] }) => (
-  <ul className="border-t border-rule">
+/** Ruled lines. The last one is left to the line under the section, or there would be two. */
+const Lines = ({ items, topRule = true }: { items: string[]; topRule?: boolean }) => (
+  <ul className={topRule ? 'border-t border-rule' : ''}>
     {items.map((item) => (
-      <li key={item} className="border-b border-rule py-3">
+      <li key={item} className="border-b border-rule py-3 last:border-b-0 last:pb-0">
         {item}
       </li>
     ))}
@@ -85,7 +88,7 @@ export default async function LoanPage({ params }: PageProps<'/loans/[slug]'>) {
   const { whatsapp } = contactLinks(settings)
   const rate = formatRateRange(p.rateMin, p.rateMax)
   const figures = [
-    ['Interest a year', rate],
+    ['Interest rate a year', rate],
     ['Loan amount', span(p.amountMin, p.amountMax, formatLakhCrore)],
     ['Time to repay', span(p.tenureMinMonths, p.tenureMaxMonths, formatMonths)],
     ['Time it usually takes', p.typicalTime ?? ''],
@@ -96,8 +99,7 @@ export default async function LoanPage({ params }: PageProps<'/loans/[slug]'>) {
     { heading: 'Salaried', items: p.documentsSalaried ?? [] },
     { heading: 'Self-employed', items: p.documentsSelfEmployed ?? [] },
   ].filter((d) => d.items.length)
-  // Offers for this loan, and those for any loan. A card has no loan amount, so the general ones do not apply.
-  const offers = allOffers.filter((o) => (o.loanProduct ? o.loanProduct.slug === p.slug : !!ranges))
+  const offers = allOffers.filter((o) => offerFits(o, p))
   const process = home.sections.find((s): s is HomeSectionOf<'process'> => s.blockType === 'process')
   const steps = process?.steps ?? []
   const faqs = p.faqs ?? []
@@ -134,18 +136,18 @@ export default async function LoanPage({ params }: PageProps<'/loans/[slug]'>) {
           <div className="grid gap-8 md:grid-cols-2">
             {documents.map((d) => (
               <div key={d.heading}>
-                <h3 className="mb-2 border-b-2 border-deep pb-2 text-title font-bold">{d.heading}</h3>
-                <Lines items={d.items} />
+                <h3 className="border-b-2 border-deep pb-2 text-title font-bold">{d.heading}</h3>
+                <Lines items={d.items} topRule={false} />
               </div>
             ))}
           </div>
-          <p className="mt-4 text-small text-muted">The lender can ask for more.</p>
+          <p className="mt-5 text-small text-muted">The lender can ask for more.</p>
         </>
       ),
     })
   if (rate || p.feesNote) {
     const rows = [
-      rate && ['Interest a year', rate],
+      rate && ['Interest rate a year', rate],
       p.feesNote && ['Fees and charges', p.feesNote],
     ].filter((r): r is string[] => !!r)
     sections.push({
@@ -162,7 +164,20 @@ export default async function LoanPage({ params }: PageProps<'/loans/[slug]'>) {
     })
   }
   if (p.intro?.root?.children?.length)
-    sections.push({ id: 'about-this-loan', nav: 'About this loan', body: <Prose value={p.intro} /> })
+    sections.push({
+      id: 'about-this-loan',
+      nav: 'About this loan',
+      body: (
+        <>
+          <PageText value={p.intro} />
+          {/\d%/.test(textOf(p.intro.root)) && (
+            <RateNote asOf={p.ratesAsOf} className="mt-5 max-w-[68ch]">
+              EMI examples assume the rate stated with them.
+            </RateNote>
+          )}
+        </>
+      ),
+    })
   if (offers.length)
     sections.push({
       id: 'offers',
@@ -188,7 +203,12 @@ export default async function LoanPage({ params }: PageProps<'/loans/[slug]'>) {
       id: 'questions',
       nav: 'Questions',
       heading: 'Common questions',
-      body: <Accordion items={faqs.map((f, i) => ({ id: f.id ?? i, title: f.q, content: f.a }))} />,
+      body: (
+        <>
+          <Accordion className="[&>:last-child]:border-b-0" items={faqs.map((f, i) => ({ id: f.id ?? i, title: f.q, content: f.a }))} />
+          {faqs.some((f) => /\d%/.test(f.a)) && <RateNote asOf={p.ratesAsOf} className="mt-4" />}
+        </>
+      ),
     })
   if (p.relatedProducts.length)
     sections.push({

@@ -335,6 +335,12 @@
     visibility: hidden;
     transition-delay: 0s;
   }
+  /* A phone on its side, or a page zoomed a lot: the bar would take a third of the screen. */
+  @media (max-height: 25rem) {
+    .sticky-bar {
+      display: none;
+    }
+  }
   /* It comes back late: at once, it could slide under the finger that is tapping "Send". */
   .sticky-bar {
     transition: visibility 0s 0.6s;

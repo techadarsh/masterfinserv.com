@@ -31,7 +31,7 @@ export function LoanRows({ loans }: { loans: ProductSummary[] }) {
           {p.rateMin != null || p.rateMax != null || p.amountMax || p.tenureMaxMonths ? (
             <dl className="figures grid gap-x-6 gap-y-1 sm:grid-cols-3">
               {[
-                ['Interest a year', formatRateRange(p.rateMin, p.rateMax) || 'Set by the lender'],
+                ['Interest rate a year', formatRateRange(p.rateMin, p.rateMax) || 'Set by the lender'],
                 ['Amount', upTo(p.amountMax ? formatLakhCrore(p.amountMax) : '')],
                 ['Time to repay', upTo(p.tenureMaxMonths ? formatMonths(p.tenureMaxMonths) : '')],
               ].map(([label, value]) => (

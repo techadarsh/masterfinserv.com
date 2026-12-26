@@ -17,7 +17,7 @@ export function EmiEstimate({ amount, rate, months }: { amount: Range; rate: Ran
     <div className="grid gap-8 md:grid-cols-[7fr_5fr] md:items-start">
       <div className="grid gap-5">
         <RangeField label="Loan amount" format="amount" {...pick(amount)} value={p} onChange={setAmount} />
-        <RangeField label="Interest a year" format="percent" {...pick(rate)} value={r} onChange={setRate} />
+        <RangeField label="Interest rate a year" format="percent" {...pick(rate)} value={r} onChange={setRate} />
         <RangeField label="Time to repay" format="months" {...pick(months)} value={n} onChange={setMonths} />
       </div>
       <output aria-live="polite" className="block border-2 border-ink bg-paper px-5 py-4">

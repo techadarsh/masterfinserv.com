@@ -22,6 +22,7 @@ export default async function EligibilityPage({ searchParams }: { searchParams: 
   const sum = eligibility(ex)
   return (
     <CalculatorPage
+      asOf={asOf}
       path="/calculators/eligibility"
       title="Loan eligibility calculator"
       intro="Enter your income and current EMIs to see roughly how much you may be able to borrow, and why."

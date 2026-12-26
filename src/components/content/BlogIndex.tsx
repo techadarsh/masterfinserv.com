@@ -1,7 +1,8 @@
 import { PostList } from '@/components/sections/PostList'
 import { Accordion } from '@/components/ui/Accordion'
 import { LinkButton } from '@/components/ui/Button'
-import { Breadcrumbs, type Crumb } from '@/components/ui/Breadcrumbs'
+import { PageHead } from '@/components/site/PageHead'
+import type { Crumb } from '@/components/ui/Breadcrumbs'
 import { Container } from '@/components/ui/Section'
 import { SiteLink } from '@/components/ui/SiteLink'
 import { getCategories, getFaqs, getPosts, type CategoryView, type PostPage } from '@/lib/data'
@@ -41,7 +42,7 @@ const Pager = ({ base, page, totalPages }: { base: string; page: number; totalPa
 async function NoGuides({ inTopic }: { inTopic: boolean }) {
   const faqs = (await getFaqs()).slice(0, 6)
   return (
-    <div className="mt-8 grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+    <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
       <div>
         <p className="text-lead">
           {inTopic ? 'There is no guide on this topic yet.' : 'We have not published a guide yet.'} If you have a question
@@ -82,39 +83,40 @@ export async function BlogIndex({
   const categories = await usedCategories()
   const base = current ? `/blog/category/${current}` : '/blog'
   return (
-    <Container className="pb-16 pt-6 lg:pb-24">
-      <Breadcrumbs items={crumbs} />
-      <h1 className="display mt-4 text-display">{heading}</h1>
-      {intro && <p className="mt-3 max-w-[56ch] text-lead text-muted">{intro}</p>}
-      {categories.length > 0 && (
-        <nav aria-label="Topics" className="mt-6">
-          <ul className="flex flex-wrap gap-2">
-            {[{ slug: '', name: 'All guides' }, ...categories].map((c) => {
-              const active = c.slug === (current ?? '')
-              return (
-                <li key={c.slug}>
-                  <SiteLink
-                    href={c.slug ? `/blog/category/${c.slug}` : '/blog'}
-                    aria-current={active ? 'page' : undefined}
-                    className={cn(topic, active ? '' : 'border-rule text-ink hover:bg-wash')}
-                  >
-                    {c.name}
-                  </SiteLink>
-                </li>
-              )
-            })}
-          </ul>
-        </nav>
-      )}
-      {list.posts.length ? (
-        <div className="mt-8 lg:mt-10">
-          <h2 className="sr-only">Guides, newest first</h2>
-          <PostList posts={list.posts} />
-          <Pager base={base} page={list.page} totalPages={list.totalPages} />
-        </div>
-      ) : (
-        <NoGuides inTopic={!!current} />
-      )}
-    </Container>
+    <>
+      <PageHead crumbs={crumbs} title={heading} lead={intro ?? undefined}>
+        {categories.length > 0 && (
+          <nav aria-label="Topics" className="mt-6">
+            <ul className="flex flex-wrap gap-2">
+              {[{ slug: '', name: 'All guides' }, ...categories].map((c) => {
+                const active = c.slug === (current ?? '')
+                return (
+                  <li key={c.slug}>
+                    <SiteLink
+                      href={c.slug ? `/blog/category/${c.slug}` : '/blog'}
+                      aria-current={active ? 'page' : undefined}
+                      className={cn(topic, active ? '' : 'border-line bg-paper text-ink hover:border-ink')}
+                    >
+                      {c.name}
+                    </SiteLink>
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
+        )}
+      </PageHead>
+      <Container className="py-10 lg:py-16">
+        {list.posts.length ? (
+          <>
+            <h2 className="sr-only">Guides, newest first</h2>
+            <PostList posts={list.posts} />
+            <Pager base={base} page={list.page} totalPages={list.totalPages} />
+          </>
+        ) : (
+          <NoGuides inTopic={!!current} />
+        )}
+      </Container>
+    </>
   )
 }

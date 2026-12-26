@@ -54,7 +54,6 @@ export function TransferCalculator({
     })
   const r = transferResult(v, ranges.gstPercent)
   const out = verdict(v, r)
-  const saves = r.worthIt ? 'Saving after charges' : 'Result after charges'
 
   return (
     <>
@@ -89,10 +88,7 @@ export function TransferCalculator({
         }
         result={
           <>
-            <p className="text-title font-bold text-deep">{out.title}</p>
-            <div className="mt-3">
-              <Headline label={saves} figure={out.figure} />
-            </div>
+            <Headline label={out.title} figure={out.figure} />
             <p className="mt-3">{out.reason}</p>
             {r.longerTenure && (
               <p className="mt-3 border-l-4 border-ink pl-3 text-small">
@@ -118,7 +114,7 @@ export function TransferCalculator({
           className="mt-5"
           stack
           caption="Keeping the loan compared with transferring it"
-          head={['', 'Keep your loan', 'Transfer']}
+          head={['What you compare', 'Keep your loan', 'Transfer']}
           numeric={[1, 2]}
           rows={[
             ['EMI a month', rupees(r.currentEmi), rupees(r.newEmi)],

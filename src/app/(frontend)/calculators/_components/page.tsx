@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react'
 import { Accordion } from '@/components/ui/Accordion'
-import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
+import { PageHead } from '@/components/site/PageHead'
 import { Container, Section } from '@/components/ui/Section'
 import { SiteLink } from '@/components/ui/SiteLink'
 import { enabledCalculators } from '@/lib/calculators/enabled'
 import { loanPresets } from '@/lib/calculators/inputs'
 import { getCalculators, getProducts } from '@/lib/data'
-import { oldestDate } from '@/components/ui/RateNote'
+import { oldestDate, RateNote } from '@/components/ui/RateNote'
 import { notFound } from 'next/navigation'
 
 /** The panel's settings for a calculator page, or a 404 when it is switched off. */
@@ -42,6 +42,7 @@ export async function CalculatorPage({
   children,
   explainHeading,
   explain,
+  asOf,
   faqs,
 }: {
   path: string
@@ -50,24 +51,29 @@ export async function CalculatorPage({
   children: ReactNode
   explainHeading: string
   explain: ReactNode
+  /** Date of the rates, for the note under the worked example. */
+  asOf: string | null
   faqs: { q: string; a: string }[]
 }) {
   const others = enabledCalculators(await getCalculators()).filter((c) => c.href !== path)
   return (
     <>
-      <Container className="pb-14 pt-6 lg:pb-20">
-        <Breadcrumbs
-          items={[
-            { label: 'Calculators', href: '/calculators' },
-            { label: title, href: path },
-          ]}
-        />
-        <h1 className="display mt-4 text-display">{title}</h1>
-        <p className="mt-2 max-w-[62ch] text-muted sm:text-lead">{intro}</p>
-        <div className="mt-6 lg:mt-10">{children}</div>
-      </Container>
+      <PageHead
+        crumbs={[
+          { label: 'Calculators', href: '/calculators' },
+          { label: title, href: path },
+        ]}
+        title={title}
+        lead={intro}
+        className="max-lg:pb-5"
+      />
+      {/* On phones the strip with the result joins the head, so there is no gap between them. */}
+      <Container className="pb-14 lg:pb-20 lg:pt-14">{children}</Container>
       <Section heading={explainHeading} tone="wash" layout="aside">
         <div className="prose max-w-[68ch]">{explain}</div>
+        <RateNote asOf={asOf} className="mt-6 max-w-[68ch]">
+          Rates in the worked example are assumed.
+        </RateNote>
       </Section>
       <Section heading="Questions people ask" layout="aside">
         <Accordion items={faqs.map((f) => ({ id: f.q, title: f.q, content: f.a }))} />

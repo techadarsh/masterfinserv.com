@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
+import { PageText } from '@/components/content/PageText'
 import { YouTube } from '@/components/content/YouTube'
-import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
+import { PageHead } from '@/components/site/PageHead'
 import { LinkButton } from '@/components/ui/Button'
 import { MediaImage } from '@/components/ui/MediaImage'
-import { Prose } from '@/components/ui/Prose'
 import { Container, Section } from '@/components/ui/Section'
 import { getAbout, getSettings, getTeam, type AuthorView } from '@/lib/data'
 import { buildMetadata } from '@/lib/seo'
@@ -39,11 +39,13 @@ export default async function AboutPage() {
   })
   return (
     <>
-      <Container className="pb-12 pt-6 lg:pb-16">
-        <Breadcrumbs items={[{ label: 'About', href: '/about' }]} />
-        <h1 className="display mt-4 max-w-[20ch] text-display">{about.heading || `About ${settings.business.name}`}</h1>
-        {about.intro && <p className="mt-4 max-w-[56ch] whitespace-pre-line text-lead text-muted">{about.intro}</p>}
-        <Prose value={about.story} className="mt-8 max-w-[35rem]!" />
+      <PageHead
+        crumbs={[{ label: 'About', href: '/about' }]}
+        title={about.heading || `About ${settings.business.name}`}
+        lead={about.intro || settings.business.tagline || undefined}
+      />
+      <Container className="py-10 lg:py-16">
+        <PageText value={about.story} className="max-w-[35rem]!" />
       </Container>
 
       {owner && (

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { EnquiryPanel } from '@/components/sections/EnquiryPanel'
 import { OfferCoupon } from '@/components/sections/OfferCoupon'
 import { contactLinks } from '@/components/site/contact'
 import { PageHead } from '@/components/site/PageHead'
@@ -57,6 +58,9 @@ export default async function OffersPage() {
           </div>
         )}
       </Container>
+      {offers.length > 0 && (
+        <EnquiryPanel heading="Ask about an offer" body="Tell us the loan you need. We check which offer applies to it and what the lender asks for." />
+      )}
     </>
   )
 }

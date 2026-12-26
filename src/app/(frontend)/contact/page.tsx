@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { EnquiryPanel } from '@/components/sections/EnquiryPanel'
 import { contactLinks, showPhone } from '@/components/site/contact'
-import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
+import { PageHead } from '@/components/site/PageHead'
 import { LinkButton } from '@/components/ui/Button'
 import { ChatIcon, PhoneIcon } from '@/components/ui/icons'
 import { Container } from '@/components/ui/Section'
@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const Row = ({ term, children }: { term: string; children: ReactNode }) => (
-  <div className="grid gap-x-6 border-b border-rule py-3 sm:grid-cols-[9rem_1fr]">
+  <div className="grid grid-cols-[5.5rem_1fr] gap-x-3 border-b border-rule py-1 sm:grid-cols-[9rem_1fr] sm:gap-x-6 sm:py-3">
     <dt className="py-2.5 text-muted">{term}</dt>
     <dd className="min-w-0 py-2.5 [overflow-wrap:anywhere] [&_a]:-my-2.5">{children}</dd>
   </div>
@@ -35,28 +35,30 @@ export default async function ContactPage() {
   return (
     <>
       {data && <JsonLd data={data} />}
-      <Container className="pt-6">
-        <Breadcrumbs items={[{ label: 'Contact', href: '/contact' }]} />
-      </Container>
-      <Container className="grid gap-8 pb-12 pt-4 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:pb-16">
+      <PageHead
+        crumbs={[{ label: 'Contact', href: '/contact' }]}
+        title="Contact us"
+        lead="Ask about a loan, or about a file we are already working on."
+      >
+        {(tel || whatsapp) && (
+          <div className="mt-6 flex flex-wrap gap-3">
+            {tel && (
+              <LinkButton href={tel} className="figures max-sm:w-full">
+                <PhoneIcon /> Call {showPhone(phone)}
+              </LinkButton>
+            )}
+            {whatsapp && (
+              <LinkButton href={whatsapp} variant="whatsapp" className="max-sm:w-full">
+                <ChatIcon /> Message on WhatsApp
+              </LinkButton>
+            )}
+          </div>
+        )}
+      </PageHead>
+      <Container className="grid gap-8 py-10 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-16">
         <div>
-          <h1 className="display text-display">Contact us</h1>
-          <p className="mt-3 max-w-[42ch] text-lead text-muted">Ask about a loan, or about a file we are already working on.</p>
-          {(tel || whatsapp) && (
-            <div className="mt-6 flex flex-wrap gap-3">
-              {tel && (
-                <LinkButton href={tel} className="figures">
-                  <PhoneIcon /> Call {showPhone(phone)}
-                </LinkButton>
-              )}
-              {whatsapp && (
-                <LinkButton href={whatsapp} variant="whatsapp">
-                  <ChatIcon /> Message on WhatsApp
-                </LinkButton>
-              )}
-            </div>
-          )}
-          {compliance?.fraudWarning && <p className="mt-6 max-w-[46ch] border-l-4 border-ink pl-4 font-semibold text-deep">{compliance.fraudWarning}</p>}
+          <h2 className="display text-title">Ways to reach us</h2>
+          {compliance?.fraudWarning && <p className="mt-3 max-w-[46ch] border-l-4 border-ink pl-4">{compliance.fraudWarning}</p>}
         </div>
         <dl className="self-start border-t-2 border-deep">
           {tel && (

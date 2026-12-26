@@ -84,12 +84,12 @@ export function RangeField({
         <label htmlFor={id} className="font-semibold text-deep">
           {label}
         </label>
-        <span className="flex items-center gap-2">
+        <span className="ml-auto flex items-center gap-2">
           {before}
           <input
             id={id}
             name={name}
-            className="control figures w-36! text-right"
+            className="control figures w-34! text-right sm:w-36!"
             inputMode={format === 'amount' ? 'text' : 'decimal'}
             autoComplete="off"
             value={draft ?? plain(value)}

@@ -1,16 +1,17 @@
 import type { Metadata } from 'next'
 import { draftMode } from 'next/headers'
 import { Contents } from '@/components/content/Contents'
+import { PageText } from '@/components/content/PageText'
 import { PostList } from '@/components/sections/PostList'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { LinkButton } from '@/components/ui/Button'
 import { MediaImage } from '@/components/ui/MediaImage'
-import { headingsOf, Prose } from '@/components/ui/Prose'
+import { headingsOf } from '@/components/ui/Prose'
 import { RateNote } from '@/components/ui/RateNote'
 import { Container, Section } from '@/components/ui/Section'
 import { SiteLink } from '@/components/ui/SiteLink'
 import { getPost, getPosts, getSettings, type AuthorView, type PostDetail, type ProductSummary } from '@/lib/data'
-import { formatDate, formatRateRange } from '@/lib/format'
+import { formatDate, formatRateRange, inSentence } from '@/lib/format'
 import { redirectOrNotFound } from '@/lib/redirect-or-404'
 import { articleJsonLd, buildMetadata, JsonLd } from '@/lib/seo'
 
@@ -62,7 +63,7 @@ function LoanCta({ product }: { product: ProductSummary }) {
       <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
         <LinkButton href={`/apply?loan=${product.slug}`}>Check eligibility</LinkButton>
         <SiteLink href={`/loans/${product.slug}`} className="link tap">
-          Read about the {product.name.toLowerCase()}
+          Read about the {inSentence(product.name)}
         </SiteLink>
       </div>
     </aside>
@@ -150,7 +151,7 @@ export default async function ArticlePage({ params }: Props) {
             {post.cover && (
               <MediaImage media={post.cover} sizes="(min-width: 640px) 560px, 100vw" priority className="mb-8 h-auto w-full rounded-field" />
             )}
-            <Prose value={post.content} className="max-w-full! [overflow-wrap:anywhere] sm:text-lead" />
+            <PageText value={post.content} className="max-w-full! [overflow-wrap:anywhere] sm:text-lead" />
             {post.relatedProduct && <LoanCta product={post.relatedProduct} />}
             {settings.compliance?.disclaimer && (
               <aside aria-label="Disclaimer" className="mt-10 border-t border-rule pt-4 text-small text-muted">

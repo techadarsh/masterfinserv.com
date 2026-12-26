@@ -2,6 +2,10 @@ import { expect, test, type Page } from '@playwright/test'
 
 const phone = () => `9${String(Date.now()).slice(-9)}`
 
+// Each file run gets its own made-up address, so running the suite twice does not hit the enquiry limit.
+const octet = () => 1 + Math.floor(Math.random() * 254)
+test.use({ extraHTTPHeaders: { 'X-Forwarded-For': `10.${octet()}.${octet()}.${octet()}` } })
+
 // "force" because Playwright cannot measure movement when scripts are off.
 const fillSecondStep = async (page: Page, force = false) => {
   await page.getByLabel('Full name').fill('Test Visitor')
@@ -55,6 +59,21 @@ test('enquiry form: errors take focus, answers survive, success shows WhatsApp',
   await page.getByRole('button', { name: 'Send enquiry' }).click()
   await expect(page.getByRole('heading', { name: 'Your enquiry has reached us' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Continue on WhatsApp' })).toHaveAttribute('href', /wa\.me\/91\d{10}\?text=/)
+})
+
+test('a lost connection keeps the form and its answers', async ({ page, context }) => {
+  await page.goto('/apply?loan=home-loan&amount=2000000&city=Indore')
+  await page.getByRole('radio', { name: 'Salaried' }).check()
+  await page.getByRole('button', { name: 'Continue' }).click()
+  await fillSecondStep(page)
+  await page.waitForTimeout(3000)
+  await context.setOffline(true)
+  await page.getByRole('button', { name: 'Send enquiry' }).click()
+  await expect(page.getByRole('alert').filter({ hasText: 'Check your internet connection' })).toBeFocused()
+  await expect(page.getByLabel('Full name')).toHaveValue('Test Visitor')
+  await context.setOffline(false)
+  await page.getByRole('button', { name: 'Send enquiry' }).click()
+  await expect(page.getByRole('heading', { name: 'Your enquiry has reached us' })).toBeVisible()
 })
 
 test('phone menu works with the keyboard', async ({ page }) => {

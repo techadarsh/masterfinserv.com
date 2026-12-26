@@ -40,15 +40,15 @@ export default async function LoansPage() {
       />
       <Container className="py-10 lg:py-16">
         {products.length ? (
-          <>
-            <RateNote asOf={oldestDate(products.map((p) => p.ratesAsOf))} />
-            {grouped(products).map((g) => (
-              <section key={g.heading} className="mt-10 first-of-type:mt-8">
-                <h2 className="display mb-4 text-heading">{g.heading}</h2>
-                <LoanRows loans={g.loans} />
-              </section>
-            ))}
-          </>
+          grouped(products).map((g) => (
+            <section key={g.heading} className="mt-14 first:mt-0">
+              <h2 className="display mb-4 text-heading">{g.heading}</h2>
+              <LoanRows loans={g.loans} />
+              {g.loans.some((p) => p.rateMin != null || p.rateMax != null) && (
+                <RateNote asOf={oldestDate(g.loans.map((p) => p.ratesAsOf))} className="mt-4" />
+              )}
+            </section>
+          ))
         ) : (
           <p className="text-lead">Tell us what you need below and we will call you.</p>
         )}

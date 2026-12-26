@@ -3,7 +3,7 @@ import { SiteLink } from '@/components/ui/SiteLink'
 import type { SiteSettings } from '@/lib/data'
 import { contactLinks } from './contact'
 
-const item = 'flex min-h-13 items-center justify-center gap-1.5 rounded-field font-bold leading-tight'
+const item = 'flex min-h-13 items-center justify-center gap-1.5 rounded-field font-bold leading-tight max-[400px]:text-small max-[340px]:[&>svg]:hidden'
 
 /** Phones only. CSS hides it while a form field has focus or the menu is open. */
 export function StickyBar({ settings }: { settings: SiteSettings }) {

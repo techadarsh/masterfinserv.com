@@ -22,6 +22,7 @@ export default async function EmiPage({ searchParams }: { searchParams: Promise<
   const firstInterest = (ex.amount * ex.rate) / 1200
   return (
     <CalculatorPage
+      asOf={asOf}
       path="/calculators/emi"
       title="EMI calculator"
       intro="See the monthly instalment, what the loan costs in interest and how the balance falls each year."

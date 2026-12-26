@@ -1,11 +1,14 @@
 import 'server-only'
 import type { Where } from 'payload'
+import { cache } from 'react'
 import { CITY_PAGE_MIN_CHARS, cityHasPage } from '@/lib/cities'
+import type { SiteMap } from '@/lib/links'
 import { offerState } from '@/lib/offers'
 import type { RedirectRule } from '@/lib/redirects'
 import type { Category, City, Faq, Lender, LoanProduct, Media, Offer, Page, Post, Team, Testimonial } from '@/payload-types'
 import { asSite, cached, payloadClient, related, relatedList } from './core'
 import { previewUser } from './preview'
+import { getCalculators } from './settings'
 
 export { CITY_PAGE_MIN_CHARS }
 
@@ -412,6 +415,26 @@ export const getCity = cached(
     return docs[0] && cityHasPage(docs[0]) ? slugged(docs[0]) : null
   },
 )
+
+/* Links ------------------------------------------------------------------------------------ */
+
+/** What a link inside a text may lead to. Built from lists that are already cached, so it costs no extra query. */
+export const getSiteMap = cache(async (): Promise<SiteMap> => {
+  const [products, posts, categories, pages, cities, redirects, calculators] = await Promise.all([
+    getProducts(), getPostSlugs(), getCategories(), getPages(), getCities(), getRedirects(), getCalculators(),
+  ])
+  return {
+    published: new Set([
+      ...products.map((p) => `/loans/${p.slug}`),
+      ...posts.map((p) => `/blog/${p.slug}`),
+      ...categories.map((c) => `/blog/category/${c.slug}`),
+      ...pages.map((p) => `/${p.slug}`),
+      ...cities.filter((c) => c.hasPage).map((c) => `/locations/${c.slug}`),
+    ]),
+    redirects,
+    calculators,
+  }
+})
 
 /* Redirects -------------------------------------------------------------------------------- */
 

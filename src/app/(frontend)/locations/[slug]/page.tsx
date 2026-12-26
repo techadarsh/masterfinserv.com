@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { PageText } from '@/components/content/PageText'
 import { EnquiryPanel } from '@/components/sections/EnquiryPanel'
 import { LoanRows } from '@/components/sections/Products'
 import { PageHead } from '@/components/site/PageHead'
 import { Accordion } from '@/components/ui/Accordion'
-import { Prose } from '@/components/ui/Prose'
 import { oldestDate, RateNote } from '@/components/ui/RateNote'
 import { Section } from '@/components/ui/Section'
 import { SiteLink } from '@/components/ui/SiteLink'
@@ -41,7 +41,7 @@ export default async function CityPage({ params }: PageProps<'/locations/[slug]'
         lead={`We help people in ${city.name}, ${city.state} apply to banks and NBFCs, and charge no fee. The lender decides approval, rate and amount.`}
       />
       <Section>
-        <Prose value={city.localContent} />
+        <PageText value={city.localContent} />
       </Section>
       {faqs.length > 0 && (
         <Section heading="Common questions" layout="aside" className="border-t border-rule">

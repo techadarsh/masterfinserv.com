@@ -25,7 +25,8 @@ export default async function ApplyPage({ searchParams }: PageProps<'/apply'>) {
   return (
     <EnquiryPanel
       headingLevel="h1"
-      heading="Tell us what you need"
+      crumbs={[{ label: 'Check eligibility', href: '/apply' }]}
+      heading="Check your loan eligibility"
       body="We read your answers, then call to go through eligibility and documents. The lender takes the decision."
       prefill={prefill}
     >

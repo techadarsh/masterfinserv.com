@@ -94,7 +94,7 @@ export function Analytics({ ga4Id, metaPixelId }: { ga4Id?: string | null; metaP
     >
       <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-8 gap-y-3 sm:px-2 lg:px-4">
         <p className="max-w-[62ch] text-small">
-          May we use {tools} to see which pages and adverts help people? They set cookies. The site works the same if you
+          May we use {tools} to see which pages and adverts help people? This sets cookies. The site works the same if you
           say no.{' '}
           <SiteLink href="/privacy-policy" className="link">
             Privacy policy

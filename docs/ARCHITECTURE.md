@@ -72,6 +72,8 @@ Globals:
 - `seo-settings`: default title template, description, OG image, targetKeywords[] (keyword, page, note; an internal planning list), GA4 id, Meta Pixel id, Search Console and Bing verification codes.
 - `crm-settings`: lead sources[], WhatsApp reply templates[].
 
+Links inside long texts go through `PageText`: a link to something unpublished shows as plain words, and a renamed page gives its new address. A general offer (no loan type) shows on a loan page only when that loan can be large enough for it: the floor is read from the title ("above ₹15 lakh") and compared with `amountMax`, or with the usual amount when no maximum is on record (`offerFits`).
+
 Empty content hides its section. The site never shows "coming soon", placeholder people, fake reviews or lorem ipsum.
 
 ## Leads and mini CRM
@@ -95,7 +97,9 @@ Empty content hides its section. The site never shows "coming soon", placeholder
 - Client facts allowed: since 2016, 50+ lenders, 2,000+ customers, 5,000+ loans arranged, Rs 200 crore+ arranged, no fee from customers, online process, helps after rejection or a low credit score (no promise of outcome).
 
 ## SEO
-Per-page metadata, canonical, OG image; JSON-LD: Organization + WebSite (site), FinancialService (contact, only when an address is set), BreadcrumbList, Article. No self-review stars, no FAQPage reliance. Named author and reviewer on posts. Sitemap lists only indexable, published URLs. Core Web Vitals targets on mobile: LCP < 2.0 s, CLS < 0.05, JS on content pages under 120 kB gzip. Analytics load only when an id is set and after the visitor accepts.
+Per-page metadata, canonical, OG image; JSON-LD: Organization + WebSite (site), FinancialService (contact, only when an address is set), BreadcrumbList, Article. No self-review stars, no FAQPage reliance. Named author and reviewer on posts. Sitemap lists only indexable, published URLs. Core Web Vitals targets on mobile: LCP < 2.0 s, CLS < 0.05, JS as below. Analytics load only when an id is set and after the visitor accepts.
+
+JavaScript budget: **our own code at most 20 kB gzip on any public page, 160 kB gzip in total.** The first target was 120 kB in total, which this stack cannot meet: React 19 and the Next 16 App Router runtime alone are 139 kB gzip (React DOM 74, router and server-component client 45, the rest 20) on an empty page. Measured in December 2026, gzip level 9: legal pages and guides 146 kB, enquiry pages 151, home 153, of which our code is 7 to 14 kB. Caddy sends zstd, which is smaller again. Next also lists a 39 kB polyfill file with `noModule`; current browsers never download it. Going under 120 would mean leaving Next for the public site, or serving pages without React, and the paint times do not call for it.
 
 ## Design direction: "ink and security print"
 The subject is a loan file: forms, cheques, passbooks, sanction letters. Banks draw trust with guilloche, the fine interlaced line pattern on cheques. That is the brand's signature.
@@ -105,6 +109,7 @@ The subject is a loan file: forms, cheques, passbooks, sanction letters. Banks d
 - Signature: a generated SVG guilloche (one shared component) used in the hero, footer edge and offer coupons. Nowhere else.
 - Hero: the enquiry itself, as a sentence filled in like a bank form: "I need a [business loan] of [₹10 lakh] for [4 years]". It shows the estimated EMI live and starts the form with those values. No stock-photo hero.
 - Shape: left aligned; radius 4px on fields and buttons, 10px on panels; ruled lines (as in a passbook) for rates, documents and tables rather than cards of cards. Sections differ in structure, not just content.
+- Inside pages: every list, tool and service page opens with `PageHead` (wash band, breadcrumbs, h1, one short answer). Pages for reading (guides, legal) stay plain white. A list ends without a rule when its section already has one.
 - Motion: one page-load draw of the guilloche; otherwise motion only answers a user action. Respect reduced motion.
 - Avoid: uppercase tracked eyebrows, one coloured word in a heading, identical icon-card grids, arrows in button text, middle-dot meta strings, numbered markers except the real 4-step process.
 - Mobile: sticky bottom bar with Call, WhatsApp, Check eligibility; hides while a form field has focus. Targets at least 44px. Zoom stays enabled.

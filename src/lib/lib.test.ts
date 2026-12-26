@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { isSafeLink } from '@/fields/validate'
 import { isCronRequest } from './cron'
 import { formatDate, formatINR, formatLakhCrore, formatMonths, formatPercent, formatRateRange, parseAmount } from './format'
-import { offerState } from './offers'
+import { offerFits, offerFloor, offerState } from './offers'
 import { normaliseMobile, telUrl, whatsappUrl } from './phone'
 import { slugify } from './slug'
 
@@ -52,6 +52,20 @@ it('offerState follows the clock', () => {
   expect(at('2026-06-01', '2026-06-15T00:00:00Z')).toBe('expired')
   expect(at('2026-06-01', '2026-06-20')).toBe('live')
   expect(at(null, null, 'draft')).toBe('draft')
+})
+
+it('general offers show only on loans large enough for them', () => {
+  expect(offerFloor('Zero processing fee on loans above ₹15 lakh')).toBe(1500000)
+  expect(offerFloor('Home loans from 8.5%')).toBe(0)
+  expect(offerFloor('Festive offer')).toBe(0)
+  const offer = { title: 'Zero processing fee on loans above ₹15 lakh' }
+  const loan = (amountMax: number | null, usual?: number) => ({ slug: 'x', amountMax, calculatorDefaults: usual ? { amount: usual } : null })
+  expect(offerFits(offer, loan(10000000))).toBe(true)
+  expect(offerFits(offer, loan(1000000))).toBe(false) // two-wheeler
+  expect(offerFits(offer, loan(null, 700000))).toBe(false) // car: no limit on record
+  expect(offerFits(offer, loan(null, 2500000))).toBe(true) // balance transfer
+  expect(offerFits({ title: 'Any' }, loan(null))).toBe(false) // credit card
+  expect(offerFits({ title: 'Any', loanProduct: { slug: 'x' } }, loan(null))).toBe(true)
 })
 
 it('slugify', () => {

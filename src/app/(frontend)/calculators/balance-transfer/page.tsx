@@ -22,6 +22,7 @@ export default async function BalanceTransferPage({ searchParams }: { searchPara
   const sum = balanceTransfer(ex)
   return (
     <CalculatorPage
+      asOf={asOf}
       path="/calculators/balance-transfer"
       title="Balance transfer calculator"
       intro="A lower rate is only half the story. See what is left of the saving after the charges of moving."

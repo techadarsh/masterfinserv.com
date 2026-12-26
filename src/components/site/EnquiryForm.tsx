@@ -1,17 +1,18 @@
 'use client'
 
-import { startTransition, useActionState, useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { useActionState, useEffect, useId, useRef, useState, useTransition, type FormEvent } from 'react'
 import { Button, LinkButton } from '@/components/ui/Button'
 import { controlProps, Field, FieldError, FieldHelp, Input, Textarea } from '@/components/ui/Field'
 import { ChatIcon } from '@/components/ui/icons'
 import { Select } from '@/components/ui/Select'
 import type { PublicEnquiryForm } from '@/lib/data'
+import { cn } from '@/lib/cn'
 import { formatLakhCrore, parseAmount } from '@/lib/format'
 import { submitEnquiry } from '@/lib/leads/actions'
 import { readCampaign } from '@/lib/leads/campaign'
 import { prefillValues, type EnquiryPrefill } from '@/lib/leads/prefill'
 import { checkField, FORM_FIELDS, type EnquiryField, type FieldErrors } from '@/lib/leads/schema'
-import { INITIAL_ENQUIRY_STATE } from '@/lib/leads/state'
+import { INITIAL_ENQUIRY_STATE, type EnquiryState } from '@/lib/leads/state'
 import { trackEnquiry } from '@/lib/track'
 
 const AUTOCOMPLETE: Partial<Record<EnquiryField['mapsTo'], string>> = {
@@ -34,7 +35,10 @@ export function EnquiryForm({
 }) {
   const uid = useId()
   const idOf = (key: string) => `${uid}-${key}`
-  const [state, action, pending] = useActionState(submitEnquiry, INITIAL_ENQUIRY_STATE)
+  /** The browser's own post, used without JavaScript. Its answer is there on the first render. */
+  const [posted, action] = useActionState(submitEnquiry, INITIAL_ENQUIRY_STATE)
+  const [state, setState] = useState<EnquiryState>(posted)
+  const [pending, startTransition] = useTransition()
   const steps = form.steps.filter((s) => s.fields.length)
   const last = steps.length - 1
 
@@ -124,7 +128,19 @@ export function EnquiryForm({
     data.set(startedAt, String(openedAt.current))
     data.set(pageUrl, window.location.pathname)
     for (const [key, value] of Object.entries(readCampaign())) data.set(`utm_${key}`, value)
-    startTransition(() => action(data))
+    startTransition(async () => {
+      const answer = await submitEnquiry(state, data).catch(
+        // The connection dropped. Without this the whole page would be replaced and every answer lost.
+        (): EnquiryState => ({
+          status: 'error',
+          message: 'Your enquiry could not be sent. Check your internet connection and press the button again.',
+          fieldErrors: {},
+          values: Object.fromEntries([...data].map(([key, value]) => [key, String(value)])),
+          whatsappUrl: null,
+        }),
+      )
+      startTransition(() => setState(answer))
+    })
   }
 
   /** An error goes away as soon as the answer is changed. */
@@ -271,11 +287,13 @@ function Question({
   const [typed, setTyped] = useState(initial)
 
   if (f.type === 'radio') {
+    // Side by side only when every choice fits on one line.
+    const short = f.options.every((o) => o.label.length <= 16)
     const { 'aria-describedby': describedBy } = controlProps(id, { help: f.help, error })
     return (
       <fieldset className={className} aria-describedby={describedBy}>
         <legend className="mb-1.5 font-semibold text-deep">{f.label}</legend>
-        <div className="grid gap-2 sm:grid-cols-[repeat(auto-fit,minmax(11rem,1fr))]">
+        <div className={cn('grid gap-2', short && 'sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]')}>
           {f.options.map((o) => (
             <label
               key={o.value}
@@ -290,7 +308,7 @@ function Question({
                 data-invalid={error ? true : undefined}
                 className="size-5 shrink-0 accent-ink"
               />
-              {o.label}
+              <span className="text-balance">{o.label}</span>
             </label>
           ))}
         </div>

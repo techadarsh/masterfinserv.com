@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
+import { PageHead } from '@/components/site/PageHead'
 import { oldestDate, RateNote } from '@/components/ui/RateNote'
 import { Container } from '@/components/ui/Section'
 import { SiteLink } from '@/components/ui/SiteLink'
@@ -51,36 +51,38 @@ export default async function CalculatorsPage() {
   }
 
   return (
-    <Container className="pb-16 pt-6 lg:pb-24">
-      <Breadcrumbs items={[{ label: 'Calculators', href: '/calculators' }]} />
-      <h1 className="display mt-4 text-display">Loan calculators</h1>
-      <p className="mt-2 max-w-[62ch] text-muted sm:text-lead">
-        See the numbers before you talk to anyone. No phone number needed, and nothing you type here is sent to us.
-      </p>
-      <ul className="mt-8 border-t-2 border-deep lg:mt-10">
-        {tools.map((t) => {
-          const [from, result] = sample(t.key)
-          return (
-            <li key={t.href} className="relative grid gap-x-10 gap-y-3 border-b border-rule py-6 md:grid-cols-[6fr_5fr] md:items-center">
-              <div>
-                <h2 className="text-title font-bold">
-                  <SiteLink href={t.href} className="link after:absolute after:inset-0">
-                    {t.title}
-                  </SiteLink>
-                </h2>
-                <p className="mt-1 text-muted">{t.text}</p>
-              </div>
-              <p>
-                <span className="figures block text-small text-muted">{from}</span>
-                <span className="display figures block text-title text-ink">{result}</span>
-              </p>
-            </li>
-          )
-        })}
-      </ul>
-      <RateNote asOf={oldestDate(loans.map((l) => l.asOf))} className="mt-4 max-w-[72ch]">
-        These are estimates, not offers.
-      </RateNote>
-    </Container>
+    <>
+      <PageHead
+        crumbs={[{ label: 'Calculators', href: '/calculators' }]}
+        title="Loan calculators"
+        lead="See the numbers before you talk to anyone. No phone number needed, and nothing you type here is sent to us."
+      />
+      <Container className="py-10 lg:py-16">
+        <ul className="border-t-2 border-deep">
+          {tools.map((t) => {
+            const [from, result] = sample(t.key)
+            return (
+              <li key={t.href} className="relative grid gap-x-10 gap-y-3 border-b border-rule py-6 md:grid-cols-[6fr_5fr] md:items-center">
+                <div>
+                  <h2 className="text-title font-bold">
+                    <SiteLink href={t.href} className="link after:absolute after:inset-0">
+                      {t.title}
+                    </SiteLink>
+                  </h2>
+                  <p className="mt-1 text-muted">{t.text}</p>
+                </div>
+                <p>
+                  <span className="figures block text-small text-muted">{from}</span>
+                  <span className="display figures block text-title text-ink">{result}</span>
+                </p>
+              </li>
+            )
+          })}
+        </ul>
+        <RateNote asOf={oldestDate(loans.map((l) => l.asOf))} className="mt-4 max-w-[72ch]">
+          These are estimates, not offers.
+        </RateNote>
+      </Container>
+    </>
   )
 }

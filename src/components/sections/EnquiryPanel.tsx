@@ -1,19 +1,23 @@
 import type { ReactNode } from 'react'
 import { contactLinks, showPhone } from '@/components/site/contact'
 import { EnquiryForm } from '@/components/site/EnquiryForm'
+import { Breadcrumbs, type Crumb } from '@/components/ui/Breadcrumbs'
 import { ChatIcon, PhoneIcon } from '@/components/ui/icons'
 import { Container } from '@/components/ui/Section'
 import { SiteLink } from '@/components/ui/SiteLink'
+import { cn } from '@/lib/cn'
 import { getEnquiryForm, getSettings } from '@/lib/data'
 import type { EnquiryPrefill } from '@/lib/leads/prefill'
 
 /** The enquiry form with other ways to reach us beside it. For the home page, /apply, /contact and loan pages. */
 export async function EnquiryPanel({
-  heading, body, headingLevel: Heading = 'h2', prefill, submitLabel, children, showContacts = true,
+  heading, body, headingLevel: Heading = 'h2', crumbs, prefill, submitLabel, children, showContacts = true,
 }: {
   heading?: string | null
   body?: string | null
   headingLevel?: 'h1' | 'h2'
+  /** Only when the panel is the page itself. */
+  crumbs?: Crumb[]
   prefill?: EnquiryPrefill
   submitLabel?: string
   /** Extra text under the heading. */
@@ -24,7 +28,12 @@ export async function EnquiryPanel({
   const [form, settings] = await Promise.all([getEnquiryForm(), getSettings()])
   const { tel, phone, whatsapp } = contactLinks(settings)
   return (
-    <section id="enquiry" className="bg-wash py-10 sm:py-14 lg:py-20">
+    <section id="enquiry" className={cn('bg-wash pb-10 sm:pb-14 lg:pb-20', crumbs ? 'pt-3' : 'pt-10 sm:pt-14 lg:pt-20')}>
+      {crumbs && (
+        <Container className="mb-5 lg:mb-8">
+          <Breadcrumbs items={crumbs} />
+        </Container>
+      )}
       <Container className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
         <div>
           {heading && <Heading className="display text-heading">{heading}</Heading>}

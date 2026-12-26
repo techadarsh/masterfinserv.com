@@ -13,8 +13,9 @@ import { SiteLink } from './SiteLink'
 /** Any rich text value from the panel. */
 export type RichTextValue = { root: { children: unknown[]; [k: string]: unknown }; [k: string]: unknown }
 
-type Node = { type?: string; tag?: string; text?: string; children?: Node[] }
-const textOf = (node: Node): string => node.text ?? (node.children ?? []).map(textOf).join('')
+type Node = { type?: string; tag?: string; text?: string; children?: unknown[] }
+/** The words of a rich text, without their looks. */
+export const textOf = (node: Node): string => node.text ?? ((node.children ?? []) as Node[]).map(textOf).join('')
 
 /** The h2 headings with the ids Prose gives them, for a table of contents. */
 export const headingsOf = (value?: RichTextValue | null): { id: string; text: string }[] =>
@@ -40,8 +41,12 @@ const hrefOf = ({ linkType, url, doc }: LinkFields): string | null => {
   return doc && slug ? `${PATHS[doc.relationTo] ?? '/'}${String(slug)}` : null
 }
 
-const renderLink = (fields: LinkFields, children: ReactNode) => {
-  const href = hrefOf(fields)
+/** Gives the address to use, or null to leave the words as plain text. */
+type Resolve = (href: string) => string | null
+
+const renderLink = (fields: LinkFields, children: ReactNode, resolve: Resolve) => {
+  const written = hrefOf(fields)
+  const href = written && resolve(written)
   return href ? (
     <SiteLink href={href} {...(fields.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
       {children}
@@ -59,17 +64,17 @@ const TONES = {
 
 type Blocks = CalloutBlock | FaqInlineBlock | CtaInlineBlock
 
-const converters: JSXConvertersFunction<DefaultNodeTypes | SerializedBlockNode<Blocks>> = ({ defaultConverters }) => ({
+const convertersWith = (resolve: Resolve): JSXConvertersFunction<DefaultNodeTypes | SerializedBlockNode<Blocks>> => ({ defaultConverters }) => ({
     ...defaultConverters,
-    link: ({ node, nodesToJSX }) => renderLink(node.fields as LinkFields, nodesToJSX({ nodes: node.children })),
-    autolink: ({ node, nodesToJSX }) => renderLink(node.fields as LinkFields, nodesToJSX({ nodes: node.children })),
+    link: ({ node, nodesToJSX }) => renderLink(node.fields as LinkFields, nodesToJSX({ nodes: node.children }), resolve),
+    autolink: ({ node, nodesToJSX }) => renderLink(node.fields as LinkFields, nodesToJSX({ nodes: node.children }), resolve),
     heading: ({ node, nodesToJSX }) => {
       const Tag = node.tag === 'h1' ? 'h2' : node.tag
       return <Tag id={slugify(textOf(node as Node)) || undefined}>{nodesToJSX({ nodes: node.children })}</Tag>
     },
     table: ({ node, nodesToJSX }) => (
       <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Table">
-        <table className="figures w-full border-collapse border-t-2 border-deep text-left">
+        <table className="figures w-full border-collapse [overflow-wrap:normal] border-t-2 border-deep text-left">
           <tbody>{nodesToJSX({ nodes: node.children })}</tbody>
         </table>
       </div>
@@ -120,24 +125,37 @@ const converters: JSXConvertersFunction<DefaultNodeTypes | SerializedBlockNode<B
           </section>
         ) : null
       },
-      ctaBlock: ({ node }) => (
-        <aside className="cut-corner bg-wash p-6 sm:p-8">
-          <p className="display pr-6 text-title text-deep">{node.fields.heading}</p>
-          {node.fields.text && <p className="mt-2 whitespace-pre-line">{node.fields.text}</p>}
-          <LinkButton href={node.fields.buttonUrl} className="mt-5">
-            {node.fields.buttonLabel}
-          </LinkButton>
-        </aside>
-      ),
+      ctaBlock: ({ node }) => {
+        const href = resolve(node.fields.buttonUrl)
+        return (
+          <aside className="cut-corner bg-wash p-6 sm:p-8">
+            <p className="display pr-6 text-title text-deep">{node.fields.heading}</p>
+            {node.fields.text && <p className="mt-2 whitespace-pre-line">{node.fields.text}</p>}
+            {href && (
+              <LinkButton href={href} className="mt-5">
+                {node.fields.buttonLabel}
+              </LinkButton>
+            )}
+          </aside>
+        )
+      },
     },
   })
 
-/** Long text from the panel, with every block its editor offers. */
-export function Prose({ value, className }: { value?: RichTextValue | null; className?: string }) {
+/** Long text from the panel, with every block its editor offers. Pages use PageText, which also checks the links. */
+export function Prose({
+  value,
+  className,
+  resolve = (href) => href,
+}: {
+  value?: RichTextValue | null
+  className?: string
+  resolve?: Resolve
+}) {
   if (!value?.root?.children?.length) return null
   return (
     <div className={cn('prose max-w-[68ch]', className)}>
-      <RichText data={value as unknown as SerializedEditorState} converters={converters} disableContainer />
+      <RichText data={value as unknown as SerializedEditorState} converters={convertersWith(resolve)} disableContainer />
     </div>
   )
 }

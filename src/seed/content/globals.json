@@ -35,7 +35,7 @@
       },
       {
         "value": "₹200 crore+",
-        "label": "arranged"
+        "label": "in loans"
       },
       {
         "value": "10",
@@ -71,7 +71,7 @@
         "sentence": "I need a [loan] of [amount] for [years]",
         "ctaLabel": "Check eligibility",
         "secondaryCtaLabel": "Ask on WhatsApp",
-        "note": "The EMI shown is an estimate at an assumed rate. The lender decides approval, rate and charges."
+        "note": "The EMI is an estimate at an assumed rate."
       },
       {
         "blockType": "trustStats",
@@ -207,13 +207,17 @@
         "blockType": "ctaForm",
         "enabled": true,
         "heading": "Tell us what you need",
-        "body": "It takes two short steps. We never ask for OTP, PIN, password, card details or advance payment.",
-        "ctaLabel": "Send enquiry"
+        "body": "It takes two short steps. We never ask for OTP, PIN, password, card details or advance payment."
       }
     ]
   },
   "about-page": {
-    "story": "## Who we are\n\nMaster FinServe is a loan facilitation business run as a proprietorship by Kamal Rathore. We have been arranging loans since 2016. We are a Direct Selling Agent (DSA), which means we help you apply. The bank or NBFC gives the loan and takes the decision.\n\n## What we do\n\nPeople usually come to us with a plain problem: stock to buy, a clinic to open, a house to finish, a costly loan to replace, or an application that was turned down. We ask how you earn and what you already repay, tell you which documents are needed, and follow the file with the lender.\n\n## Where things stand\n\nMore than 2,000 happy customers, more than 5,000 loans arranged and over ₹200 crore arranged, with over 50 lenders.\n\n## How we work\n\n- We charge customers no fee.\n- We do not promise approval or a rate, because neither is ours to give.\n- We never ask for OTP, PIN, password, card details or advance payment.\n- We call between 9 am and 7 pm.\n- If something goes wrong, there is a named [grievance officer](/grievance-redressal).",
+    "intro": "We help people across India apply to banks and NBFCs. The lender decides, and we charge you no fee.",
+    "meta": {
+      "title": "About Master FinServe",
+      "description": "Who runs Master FinServe, what a loan facilitator (DSA) does, how we work and what we never ask you for."
+    },
+    "story": "## Who we are\n\nMaster FinServe is a loan facilitation business run as a proprietorship by Kamal Rathore. We have been arranging loans since 2016. We are a Direct Selling Agent (DSA), which means we help you apply. The bank or NBFC gives the loan and takes the decision.\n\n## What we do\n\nPeople usually come to us with a plain problem: stock to buy, a clinic to open, a house to finish, a costly loan to replace, or an application that was turned down. We ask how you earn and what you already repay, tell you which documents are needed, and follow the file with the lender.\n\n## So far\n\nWe have arranged more than 5,000 loans, worth over ₹200 crore, for more than 2,000 happy customers. We work with over 50 lenders.\n\n## How we work\n\n- We charge customers no fee.\n- We do not promise approval or a rate, because neither is ours to give.\n- We never ask for OTP, PIN, password, card details or advance payment.\n- We call between 9 am and 7 pm.\n- If something goes wrong, there is a named [grievance officer](/grievance-redressal).",
     "photos": [],
     "awards": [],
     "videos": []
@@ -359,55 +363,55 @@
             "options": [
               {
                 "value": "personal-loan",
-                "label": "Personal Loan"
+                "label": "Personal loan"
               },
               {
                 "value": "business-loan",
-                "label": "Business Loan"
+                "label": "Business loan"
               },
               {
                 "value": "loan-against-property",
-                "label": "Loan Against Property"
+                "label": "Loan against property"
               },
               {
                 "value": "doctor-loan",
-                "label": "Doctor Loan"
+                "label": "Doctor loan"
               },
               {
                 "value": "home-loan",
-                "label": "Home Loan"
+                "label": "Home loan"
               },
               {
                 "value": "car-loan",
-                "label": "Car Loan"
+                "label": "Car loan"
               },
               {
                 "value": "two-wheeler-loan",
-                "label": "Two-Wheeler Loan"
+                "label": "Two-wheeler loan"
               },
               {
                 "value": "education-loan",
-                "label": "Education Loan"
+                "label": "Education loan"
               },
               {
                 "value": "gold-loan",
-                "label": "Gold Loan"
+                "label": "Gold loan"
               },
               {
                 "value": "balance-transfer",
-                "label": "Balance Transfer"
+                "label": "Balance transfer"
               },
               {
                 "value": "working-capital",
-                "label": "Working Capital Finance"
+                "label": "Working capital finance"
               },
               {
                 "value": "machinery-loan",
-                "label": "Machinery Loan"
+                "label": "Machinery loan"
               },
               {
                 "value": "credit-card",
-                "label": "Credit Card"
+                "label": "Credit card"
               }
             ]
           },
@@ -525,69 +529,7 @@
         "step": 6,
         "default": 48
       },
-      "presets": {
-        "personal-loan": {
-          "amount": {
-            "min": 50000,
-            "max": 5000000,
-            "step": 10000,
-            "default": 500000
-          },
-          "rate": {
-            "min": 9.99,
-            "max": 30,
-            "step": 0.05,
-            "default": 13
-          },
-          "months": {
-            "min": 12,
-            "max": 84,
-            "step": 6,
-            "default": 48
-          }
-        },
-        "business-loan": {
-          "amount": {
-            "min": 100000,
-            "max": 7500000,
-            "step": 50000,
-            "default": 1000000
-          },
-          "rate": {
-            "min": 12,
-            "max": 30,
-            "step": 0.05,
-            "default": 17
-          },
-          "months": {
-            "min": 12,
-            "max": 60,
-            "step": 6,
-            "default": 36
-          }
-        },
-        "loan-against-property": {
-          "amount": {
-            "min": 500000,
-            "max": 50000000,
-            "step": 100000,
-            "default": 3000000
-          },
-          "rate": {
-            "min": 8.5,
-            "max": 18,
-            "step": 0.05,
-            "default": 11
-          },
-          "months": {
-            "min": 12,
-            "max": 180,
-            "step": 12,
-            "default": 120
-          }
-        }
-      },
-      "disclaimer": "An estimate, not an offer. It does not include fees or taxes. The lender decides the final rate, charges and EMI."
+      "disclaimer": "This is an estimate, not an offer, and leaves out fees and taxes."
     },
     "eligibility": {
       "enabled": true,

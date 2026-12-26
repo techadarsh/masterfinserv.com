@@ -16,7 +16,7 @@ export function PostList({ posts }: { posts: PostSummary[] }) {
   if (!first) return null
   return (
     <div className="grid gap-x-16 gap-y-2 lg:grid-cols-2">
-      <article className="relative border-t-2 border-deep pb-6 pt-5">
+      <article className="relative self-start border-t-2 border-deep pb-6 pt-5 lg:sticky lg:top-28">
         {first.cover && (
           <MediaImage media={first.cover} sizes="(min-width: 1024px) 560px, 100vw" className="mb-5 aspect-[16/9] w-full rounded-field object-cover" />
         )}

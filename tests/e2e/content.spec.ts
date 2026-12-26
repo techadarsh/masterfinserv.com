@@ -114,6 +114,21 @@ test('a published article, its feed entry and its old address after a rename', a
   for (const rule of rules.docs) cleanup.push(`/api/redirects/${rule.id}`)
 })
 
+test('a link in a text to a draft is plain words until the draft is published', async ({ page }) => {
+  const target = await draftPost('target')
+  const link = { type: 'link', version: 3, format: '', indent: 0, direction: null, fields: { linkType: 'custom', url: `/blog/${target.slug}`, newTab: false }, children: [{ type: 'text', version: 1, text: 'the other guide' }] }
+  const content = paragraph('See')
+  content.root.children[1]!.children.push(link as never)
+  const from = await create('posts', { title: 'E2E linking', slug: `e2e-linking-${Date.now()}`, excerpt: 'Made by a test.', content, _status: 'published' })
+  await page.goto(`/blog/${from.slug}`)
+  await expect(page.getByText('the other guide')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'the other guide' })).toHaveCount(0)
+  expect((await admin.patch(`/api/posts/${target.id}`, { data: { _status: 'published' } })).ok()).toBe(true)
+  await page.reload()
+  await page.getByRole('link', { name: 'the other guide' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'E2E target' })).toBeVisible()
+})
+
 test('redirects from the panel apply to unknown addresses only, and only to safe targets', async ({ page }) => {
   const from = `/e2e-old-${Date.now()}`
   for (const to of ['http://example.com', '//example.com', 'javascript:alert(1)'])

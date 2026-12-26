@@ -8,10 +8,6 @@
     "credentials": "10+ years in loans",
     "showOnAbout": true,
     "isAuthor": true,
-    "order": 1,
-    "meta": {
-      "title": "Kamal Rathore, founder",
-      "description": "Kamal Rathore is the founder of Master FinServe, with more than 10 years of experience in loans."
-    }
+    "order": 1
   }
 ]

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import { Contents } from '@/components/content/Contents'
+import { PageText } from '@/components/content/PageText'
 import { showPhone } from '@/components/site/contact'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
-import { headingsOf, Prose } from '@/components/ui/Prose'
+import { headingsOf } from '@/components/ui/Prose'
 import { Container } from '@/components/ui/Section'
 import { getPage, getSettings, type SiteSettings } from '@/lib/data'
 import { formatDate } from '@/lib/format'
@@ -92,7 +93,7 @@ export default async function CmsPage(props: Props) {
           </div>
         )}
         <div className={long ? 'mt-8 min-w-0 lg:col-start-2' : 'mt-8'}>
-          <Prose value={page.content} className="max-w-[35rem]! [overflow-wrap:anywhere] sm:text-lead" />
+          <PageText value={page.content} className="max-w-[35rem]! [overflow-wrap:anywhere] sm:text-lead" />
         </div>
       </article>
     </Container>
