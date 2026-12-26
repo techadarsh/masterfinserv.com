@@ -18,7 +18,7 @@ body{margin:0;background:#fff;color:#101b3b;font:17px/1.55 Anek,"Segoe UI",Arial
 .bar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:68px}
 .brand{color:#0b2a9b;font-size:21px;font-weight:760;letter-spacing:-.01em;white-space:nowrap}
 .brand svg{width:30px;height:30px;vertical-align:-8px;margin-right:9px}
-main{padding-top:36px;padding-bottom:64px}
+main.wrap{padding-top:40px;padding-bottom:64px}
 main:focus{outline:0}
 h1,h2{color:#071a5e;line-height:1.15;margin:0;font-weight:740}
 h1{font-size:34px}
@@ -53,11 +53,12 @@ th{width:34%;color:#4a5678}
 td{white-space:pre-line;word-wrap:break-word;overflow-wrap:anywhere}
 .files th{width:auto;color:#101b3b;font-weight:600}
 .files th small{display:block;color:#4a5678;font-size:15px;font-weight:400}
-.files td{width:150px;white-space:nowrap}
+.files td{width:150px;padding-right:0;text-align:right;white-space:nowrap}
+.ref{white-space:nowrap}
 .files .get{display:inline-block;min-height:44px;line-height:44px;margin:-8px 0}
 .pass{display:inline-block;margin-top:4px;padding:1px 9px;background:#e7eefc;font-family:Consolas,"Courier New",monospace;font-size:16px;word-break:break-all}
 [hidden]{display:none}
-@media(max-width:640px){h1{font-size:28px}main{padding-top:24px}.details th,.details td{display:block;width:auto;border:0;padding:0}.details th{padding-top:10px;font-size:15px}.details td{padding-bottom:10px;border-bottom:1px solid #c3cfea}.actions .button{display:block;width:100%}.files td{width:96px;padding-right:0}}
+@media(max-width:640px){h1{font-size:28px}main.wrap{padding-top:28px}.details th,.details td{display:block;width:auto;border:0;padding:0}.details th{padding-top:10px;font-size:15px}.details td{padding-bottom:10px;border-bottom:1px solid #c3cfea}.actions .button{display:block;width:100%}.files td{width:96px;padding-right:0}}
 @media print{.bar,.actions,.files td,.noprint{display:none}}
 `
 
@@ -208,7 +209,7 @@ export const filePage = (v: LenderView): Response => {
   const open = v.left === null || v.left > 0
   return page(
     `Application ${v.ref}`,
-    html`<h1>Loan application ${v.ref}</h1>
+    html`<h1>Loan application <span class="ref">${v.ref}</span></h1>
 <p class="lead">Sent by the customer on ${v.sentAt}. This link works until ${v.until}.</p>
 ${v.moreComing && html`<div class="note"><p>We have asked the customer for more papers. They will appear here when the customer sends them.</p></div>`}
 ${open

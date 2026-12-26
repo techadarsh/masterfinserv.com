@@ -32,7 +32,7 @@ export function FieldHelp({ id, children }: { id: string; children?: ReactNode }
 
 type FieldProps = {
   id: string
-  label: string
+  label: ReactNode
   help?: ReactNode
   error?: string
   required?: boolean

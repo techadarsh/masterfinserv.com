@@ -69,14 +69,14 @@ const takeDownload = async (db: Db, link: LinkRow): Promise<boolean> =>
   (await db.execute(sql`
     update document_links set downloads = downloads + 1 where id = ${link.id} and (max_downloads is null or downloads < max_downloads) returning id`)).rows.length > 0
 
-const backToSignIn = (ref: string) => new Response(null, { status: 303, headers: { Location: pathFor(ref), 'Cache-Control': 'no-store' } })
+const backToPage = (ref: string) => new Response(null, { status: 303, headers: { Location: pathFor(ref), 'Cache-Control': 'no-store' } })
 
 async function download(payload: Payload, db: Db, who: Visitor, { session, link, request }: Open, path: string[]): Promise<Response> {
   const files = await namedFiles(db, request)
   const one = path[0] === 'files' && path.length === 2 ? files.find((f) => String(f.file.id) === path[1]) : undefined
   const what = path.length === 1 ? path[0] : one ? 'file' : ''
   if (!one && what !== 'all.zip' && what !== 'details.pdf') return new Response('Not found', { status: 404 })
-  if (!(await takeDownload(db, link))) return messagePage('No downloads left', 'All downloads of this link are used. Please ask the sender for more.')
+  if (!(await takeDownload(db, link))) return backToPage(link.ref) // the page says that none are left
   const line: LogLine = { leadId: link.leadId, event: 'lender_download', actor: 'lender', ref: link.ref, person: session.person, bank: session.bank, ip: who.ip }
   if (one) {
     const bytes = await bytesOf(one.file)
@@ -112,7 +112,7 @@ export async function lenderRequest(request: Request, ref: string, path: string[
     }
 
     const open = await openFile(db, request.headers, ref)
-    if (action) return open ? await download(payload, db, who, open, path) : backToSignIn(ref)
+    if (action) return open ? await download(payload, db, who, open, path) : backToPage(ref)
     if (!open) return signInPage()
     const { session, link, request: r } = open
     const files = await namedFiles(db, r)

@@ -195,7 +195,7 @@ export function CustomerApp({ whatsapp }: { whatsapp: string | null }) {
     const type = step.key.slice(5)
     content = (
       <FilesScreen
-        key={step.key} step={step} number={index + 1} of={steps.length} names={names} locked={locked}
+        key={step.key} step={step} number={index + 1} of={steps.length} maxBytes={view.maxBytes} names={names} locked={locked}
         uploads={uploads.list.filter((u) => u.type === type)}
         onAdd={(files, replaces) => void uploads.add(type, files, replaces)} onDrop={uploads.drop} onRetry={uploads.resume}
         onRemoved={(id) => changeFiles(type, (files) => files.filter((f) => f.id !== id))}

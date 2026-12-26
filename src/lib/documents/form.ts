@@ -9,6 +9,8 @@ export type DetailKind = 'text' | 'mobile' | 'email' | 'choice' | 'select' | 'ad
 export type DetailField = {
   key: string
   label: string
+  /** One question over two boxes. */
+  question?: string
   kind: DetailKind
   help?: string
   optional?: boolean
@@ -27,9 +29,9 @@ export type Details = Record<string, Values>
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
-const work = (key: string, label: string): DetailField[] => [
-  { key: `${key}Years`, label: `${label}: years`, kind: 'number', min: 0, max: 60, half: true },
-  { key: `${key}Months`, label: 'and months', kind: 'number', min: 0, max: 11, half: true, optional: true },
+const work = (key: string, question: string): DetailField[] => [
+  { key: `${key}Years`, question, label: 'Years', kind: 'number', min: 0, max: 60, half: true },
+  { key: `${key}Months`, question, label: 'Months', kind: 'number', min: 0, max: 11, half: true, optional: true },
 ]
 
 export const DETAIL_GROUPS: DetailGroup[] = [
@@ -65,8 +67,8 @@ export const DETAIL_GROUPS: DetailGroup[] = [
       { key: 'residence', label: 'Your present home is', kind: 'choice', options: ['Rented', 'Owned'], help: 'Choose Owned if it belongs to you or your family.' },
       { key: 'currentAddress', label: 'Your present address', kind: 'address', help: 'House number, street, area, city and state.', autoComplete: 'street-address' },
       { key: 'currentPin', label: 'PIN code', kind: 'pin', autoComplete: 'postal-code' },
-      { key: 'sinceMonth', label: 'Living here since: month', kind: 'select', options: MONTHS, half: true },
-      { key: 'sinceYear', label: 'and year', kind: 'year', half: true },
+      { key: 'sinceMonth', question: 'Since when have you lived here?', label: 'Month', kind: 'select', options: MONTHS, half: true },
+      { key: 'sinceYear', question: 'Since when have you lived here?', label: 'Year', kind: 'year', half: true },
       { key: 'cityYears', label: 'How many years have you lived in this city?', kind: 'number', min: 0, max: 100, help: 'Write 0 if it is less than one year.' },
       { key: 'permanentSame', label: 'My permanent address is the same', kind: 'tick' },
       { key: 'permanentAddress', label: 'Your permanent address', kind: 'address', unless: 'permanentSame', help: 'House number, street, area, city, state and PIN code.' },
@@ -76,8 +78,8 @@ export const DETAIL_GROUPS: DetailGroup[] = [
     key: 'work',
     title: 'Your work',
     fields: [
-      ...work('currentWork', 'In your present job or business'),
-      ...work('totalWork', 'All your work until now'),
+      ...work('currentWork', 'How long have you been in your present job or business?'),
+      ...work('totalWork', 'How long have you worked in your life until now, all jobs together?'),
       { key: 'officeAddress', label: 'Address of your office, shop or business', kind: 'address', help: 'Name of the company or shop, street, area, city and state.' },
       { key: 'officePin', label: 'PIN code of that place', kind: 'pin' },
     ],

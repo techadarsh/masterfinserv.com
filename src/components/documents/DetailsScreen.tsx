@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/Button'
 import { controlProps, Field, FieldError, FieldHelp, Input, Textarea } from '@/components/ui/Field'
 import { Select } from '@/components/ui/Select'
@@ -79,10 +79,13 @@ export function DetailsScreen({ group, step, of, done, values, onValues, onSaved
         </Notice>
       )}
       <div className="grid grid-cols-2 gap-x-4 gap-y-6">
-        {fields.map((f) => (
-          <div key={f.key} className={f.half ? 'self-end' : 'col-span-2'}>
-            <Question field={f} value={answers[f.key] ?? ''} error={errors[f.key]} onChange={(v) => set(f.key, v)} onLeave={() => leave(f)} />
-          </div>
+        {fields.map((f, i) => (
+          <Fragment key={f.key}>
+            {f.question && f.question !== fields[i - 1]?.question && <p aria-hidden="true" className="col-span-2 -mb-4 font-semibold text-deep">{f.question}</p>}
+            <div className={f.half ? '' : 'col-span-2'}>
+              <Question field={f} value={answers[f.key] ?? ''} error={errors[f.key]} onChange={(v) => set(f.key, v)} onLeave={() => leave(f)} />
+            </div>
+          </Fragment>
         ))}
       </div>
       <div aria-live="polite">
@@ -135,7 +138,7 @@ function Question({ field: f, value, error, onChange, onLeave }: {
   const amount = f.kind === 'amount' ? parseAmount(value) : null
   const help = amount && amount >= 1000 ? <><span className="block font-semibold text-deep">{formatLakhCrore(amount)}</span>{f.help}</> : f.help
   return (
-    <Field id={id} label={f.label} help={help} error={error} required={!f.optional}>
+    <Field id={id} label={f.question ? <><span className="sr-only">{f.question} </span><span className="font-normal">{f.label}</span></> : f.label} help={help} error={error} required={!f.optional}>
       {(control) => {
         const common = { ...control, value, onBlur: onLeave, autoComplete: f.autoComplete ?? 'off' }
         if (f.kind === 'select')

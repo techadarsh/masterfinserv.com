@@ -10,10 +10,11 @@ import type { Upload } from './useUploads'
 
 const ACCEPT = '.pdf,application/pdf,image/jpeg,image/png,image/webp,image/heic,image/heif,.heic'
 
-export function FilesScreen({ step: s, number, of, uploads, names, locked, onAdd, onDrop, onRetry, onRemoved, onPassword, onNext, onBack, onClosed }: {
+export function FilesScreen({ step: s, number, of, maxBytes, uploads, names, locked, onAdd, onDrop, onRetry, onRemoved, onPassword, onNext, onBack, onClosed }: {
   step: CustomerStep
   number: number
   of: number
+  maxBytes: number
   uploads: Upload[]
   /** Names of files added on this visit. The server never tells them. */
   names: Record<number, string>
@@ -122,7 +123,7 @@ export function FilesScreen({ step: s, number, of, uploads, names, locked, onAdd
 
       {room > 0 ? (
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <Button variant={s.done ? 'secondary' : 'primary'} onClick={() => pick(camera.current)}>
+          <Button variant={count ? 'secondary' : 'primary'} onClick={() => pick(camera.current)}>
             {count ? 'Take one more photo' : 'Take a photo'}
           </Button>
           <Button variant="secondary" onClick={() => pick(chooser.current)}>{count ? 'Choose one more file' : 'Choose a file'}</Button>
@@ -130,13 +131,13 @@ export function FilesScreen({ step: s, number, of, uploads, names, locked, onAdd
       ) : (
         <p className="mt-5 text-muted">{s.max === 1 ? 'One file is enough here.' : `This is the most you can add here (${s.max} files).`}</p>
       )}
-      <p className="mt-3 text-small text-muted">PDF or photo, each up to 10 MB{(s.min ?? 1) > 1 ? `. We need at least ${s.min} files` : ''}.</p>
+      <p className="mt-3 text-small text-muted">PDF or photo, each up to {fileSize(maxBytes)}{(s.min ?? 1) > 1 ? `. We need at least ${s.min} files` : ''}.</p>
       {/* Hidden, and pressed by the buttons above: the browser's own file button cannot be translated or made larger. */}
       <input ref={camera} type="file" accept="image/*" capture="environment" className="hidden" tabIndex={-1} aria-hidden="true" data-testid="camera" onChange={(e) => picked(e.target)} />
       <input ref={chooser} type="file" accept={ACCEPT} multiple={(s.max ?? 1) > 1} className="hidden" tabIndex={-1} aria-hidden="true" data-testid="chooser" onChange={(e) => picked(e.target)} />
 
       <Buttons>
-        <Button variant={s.done || uploads.length ? 'primary' : 'secondary'} onClick={onNext}>
+        <Button variant={s.done || uploads.some((u) => u.status !== 'refused') ? 'primary' : 'secondary'} onClick={onNext}>
           {s.done || uploads.some((u) => u.status !== 'refused') ? 'Continue' : 'Skip for now'}
         </Button>
         <Button variant="secondary" onClick={onBack}>Back</Button>
