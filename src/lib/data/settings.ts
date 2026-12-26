@@ -1,5 +1,6 @@
 import 'server-only'
 import { SITE_CONTEXT } from '@/access/roles'
+import { isLinkable } from '@/lib/calculators/enabled'
 import type { EnquiryField, EnquiryStep, FieldType, LeadTarget } from '@/lib/leads/schema'
 import type {
   AboutPage,
@@ -26,12 +27,18 @@ export const getSettings = cached('site-settings', ['site-settings', 'media'], a
 export type NavLink = { label: string; href: string }
 export type SiteNavigation = { headerLinks: NavLink[]; footerColumns: { heading: string; links: NavLink[] }[] }
 
-export const getNavigation = cached('navigation', ['navigation'], async (): Promise<SiteNavigation> => {
-  const doc: Navigation = await (await payloadClient()).findGlobal({ slug: 'navigation', ...asSite() })
-  const pick = (l: NavLink): NavLink => ({ label: l.label, href: l.href })
+/** Links to a calculator that is switched off are left out, so no menu leads to a missing page. */
+export const getNavigation = cached('navigation', ['navigation', 'calculators'], async (): Promise<SiteNavigation> => {
+  const payload = await payloadClient()
+  const [doc, calc] = await Promise.all([
+    payload.findGlobal({ slug: 'navigation', ...asSite() }) as Promise<Navigation>,
+    payload.findGlobal({ slug: 'calculators', ...asSite() }),
+  ])
+  const pick = (links: NavLink[]): NavLink[] =>
+    links.filter((l) => isLinkable(l.href, calc)).map((l) => ({ label: l.label, href: l.href }))
   return {
-    headerLinks: (doc.headerLinks ?? []).map(pick),
-    footerColumns: (doc.footerColumns ?? []).map((c) => ({ heading: c.heading, links: (c.links ?? []).map(pick) })),
+    headerLinks: pick(doc.headerLinks ?? []),
+    footerColumns: (doc.footerColumns ?? []).map((c) => ({ heading: c.heading, links: pick(c.links ?? []) })),
   }
 })
 
