@@ -1,4 +1,4 @@
-import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
+import { MigrateUpArgs, sql } from '@payloadcms/db-postgres'
 
 const OLD = 'The EMI is an estimate at an assumed rate.'
 const NEW = 'The EMI is an estimate at the starting rate.'
@@ -11,6 +11,5 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
   await db.execute(sql`UPDATE "home_page_blocks_hero" SET "note" = ${NEW} WHERE "note" = ${OLD}`)
 }
 
-export async function down({ db }: MigrateDownArgs): Promise<void> {
-  await db.execute(sql`UPDATE "home_page_blocks_hero" SET "note" = ${OLD} WHERE "note" = ${NEW}`)
-}
+/** Nothing to undo: nobody can tell our sentence from the same words written by the owner. */
+export async function down(): Promise<void> {}
