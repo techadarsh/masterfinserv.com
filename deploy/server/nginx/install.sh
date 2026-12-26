@@ -39,7 +39,27 @@ done
 
 if [[ -f $site ]] && grep -q 'managed by Certbot' "$site"; then
   grep -q "127.0.0.1:$port;" "$site" || die "$site has HTTPS set up but points to another port. Change 'proxy_pass' in it to $port, then: nginx -t && systemctl reload nginx"
-  log "already installed with HTTPS, nothing changed"
+  if grep -q masterfinserv_documents "$site"; then
+    log "already installed with HTTPS, nothing changed"
+    exit 0
+  fi
+  # A site from before the documents feature. Certbot has written into the file, so only the new parts are added.
+  old=$(mktemp)
+  cp -p "$site" "$old"
+  template=$(sed "s/127\.0\.0\.1:3120;/127.0.0.1:$port;/" "$here/masterfinserv.com.conf")
+  block=$(sed -n "/# Customers' papers/,/^    }/p" <<<"$template")
+  zone=$(grep '^limit_conn_zone' <<<"$template")
+  while IFS= read -r l; do
+    if [[ $l == '    location / {' ]]; then printf '%s\n\n' "$block"; fi
+    printf '%s\n' "$l"
+  done < <(printf '%s\n' "$zone"; cat "$old") >"$site"
+  if ! grep -q 'location /documents/' "$site" || ! "${nginx[@]}" -t; then
+    cp -p "$old" "$site"
+    die "the rules for customers' documents could not be added. The site is as it was"
+  fi
+  rm -f "$old"
+  "${reload[@]}"
+  log "added the rules for customers' documents, HTTPS stays as it is"
   exit 0
 fi
 

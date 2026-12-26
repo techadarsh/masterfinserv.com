@@ -1,7 +1,8 @@
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
+import { crc32 } from 'node:zlib'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { DEFAULT_BUSINESS, DEFAULT_SALARIED, guessWork, toPapers } from './checklist'
 import { ALPHABET, decrypt, documentsReady, encrypt, grouped, plainCode, randomSecret, readableCode, readKeyRing, sameText, seal, unseal, type KeyRing } from './crypto'
@@ -15,9 +16,9 @@ import { detailsPdf } from './pdf'
 import { sealIn } from './sealed'
 import { cookieFor } from './sessions'
 import { sniff } from './sniff'
-import { listStored, readStored, removeStored, storeFile } from './store'
+import { listStored, openStored, removeStored, storeFile } from './store'
 import { base32, hotp, matchTotp, otpauthUrl, stepAt } from './totp'
-import { zip } from './zip'
+import { zip, type Entry } from './zip'
 
 const K1 = `k1:${'a1'.repeat(32)}`
 const K2 = `k2:${'b2'.repeat(32)}`
@@ -142,16 +143,28 @@ describe('stored files', () => {
   it('gives back the same bytes, keeps no clear text, and notices a changed file', async () => {
     const file = await storeFile(body(pdf.subarray(0, 10), pdf.subarray(10, 50_000), pdf.subarray(50_000)), 1e6)
     expect(file).toMatchObject({ size: pdf.length, kind: 'pdf' })
-    expect((await readStored(file)).equals(pdf)).toBe(true)
+    const content = await openStored(file)
+    expect(content).toMatchObject({ size: pdf.length, crc: crc32(pdf) })
+    expect((await drain(content.read())).equals(pdf)).toBe(true)
     const [disk] = onDisk()
     const raw = readFileSync(disk!)
     expect(raw.length).toBe(pdf.length + 28)
     for (const text of ['Asha', 'PDF', 'statement']) expect(raw.includes(text)).toBe(false)
     raw[raw.length - 40]! ^= 1
     writeFileSync(disk!, raw)
-    await expect(readStored(file)).rejects.toThrow()
+    await expect(openStored(file)).rejects.toThrow()
+    writeFileSync(disk!, raw.subarray(0, 28))
+    await expect(openStored(file)).rejects.toThrow()
     await removeStored([file.name])
     expect(onDisk()).toEqual([])
+  })
+  it('notices when the files of two people are swapped, on the disk or in the database', async () => {
+    const [a, b] = [await storeFile(body(pdf), 1e6), await storeFile(body(pdf), 1e6)]
+    const [atA, atB] = [a, b].map((f) => path.join(dir, f.name.slice(0, 2), f.name))
+    await expect(openStored({ name: a.name, keyEnc: b.keyEnc })).rejects.toThrow()
+    renameSync(atB!, atA!)
+    await expect(openStored(a)).rejects.toThrow()
+    await removeStored([a.name])
   })
   it('leaves nothing behind when a file is refused', async () => {
     await expect(storeFile(body(pdf), 1000)).rejects.toMatchObject({ reason: 'too-big' })
@@ -167,7 +180,7 @@ describe('stored files', () => {
     expect((await listStored(Date.now())).names.size).toBe(0)
   })
   it('never builds a path from a strange name', async () => {
-    for (const name of ['../../etc/passwd', '..', '', 'a'.repeat(31), `${'a'.repeat(32)}/x`]) await expect(readStored({ name, keyEnc: sealIn('document_files', 'key_enc', name, Buffer.alloc(32)) })).rejects.toThrow('Not a stored')
+    for (const name of ['../../etc/passwd', '..', '', 'a'.repeat(31), `${'a'.repeat(32)}/x`]) await expect(openStored({ name, keyEnc: sealIn('document_files', 'key_enc', name, Buffer.alloc(32)) })).rejects.toThrow('Not a stored')
   })
 })
 
@@ -180,7 +193,8 @@ describe('names and ZIP', () => {
     expect(safeName('Con\r\nSet-Cookie: a')).toBe('Con-Set-Cookie-a')
   })
   it.runIf(has('unzip'))('makes a ZIP that other programs open', async () => {
-    const all = await drain(zip([{ name: 'PAN.pdf', bytes: Buffer.from('one') }, { name: 'Leer.txt', bytes: Buffer.alloc(0) }, { name: 'Big.bin', bytes: Buffer.alloc(300_000, 5) }], new Date('2026-08-15T06:30:00Z')))
+    const entry = (name: string, ...parts: Buffer[]): Entry => ({ name, size: Buffer.concat(parts).length, crc: crc32(Buffer.concat(parts)), read: () => parts })
+    const all = await drain(zip([entry('PAN.pdf', Buffer.from('o'), Buffer.from('ne')), entry('Leer.txt'), entry('Big.bin', Buffer.alloc(300_000, 5))], new Date('2026-08-15T06:30:00Z')))
     const file = path.join(mkdtempSync(path.join(tmpdir(), 'mfs-zip-')), 'a.zip')
     writeFileSync(file, all)
     expect(execFileSync('unzip', ['-t', file]).toString()).toContain('No errors detected')
@@ -264,6 +278,12 @@ describe('links', () => {
     expect(fromOurPage(h({ origin: 'https://example.com' }))).toBe(false)
     expect(await readJson(new Request('https://example.com', { method: 'POST', body: 'x'.repeat(40_000) }))).toEqual({})
     expect(await readJson(new Request('https://example.com', { method: 'POST', body: '[1]' }))).toEqual({})
+    expect(await readJson(new Request('https://example.com', { method: 'POST', body: '{"name":"आशा"}' }))).toEqual({ name: 'आशा' })
+    // Without a size in front, and without an end: it stops reading instead of filling the memory.
+    let sent = 0
+    const endless = new ReadableStream<Uint8Array>({ pull: (c) => c.enqueue(new Uint8Array((sent += 1024) && 1024)) })
+    expect(await readJson(new Request('https://example.com', { method: 'POST', body: endless, duplex: 'half' } as RequestInit))).toEqual({})
+    expect(sent).toBeLessThan(64 * 1024)
     expect(attachment('PAN.pdf', 'application/pdf')).toMatchObject({ 'Content-Disposition': 'attachment; filename="PAN.pdf"', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' })
   })
 })

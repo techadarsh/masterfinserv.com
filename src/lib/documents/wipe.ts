@@ -12,6 +12,8 @@ export async function wipeLead(
   why: string,
   by: { actor: Actor; userId?: number | null } = { actor: 'system' },
 ): Promise<string[]> {
+  // An upload that is just being added holds this row. Waiting for it here means its file goes too.
+  await db.execute(sql`select 1 from document_requests where lead_id = ${leadId} for update`)
   const files = await db.execute(sql`
     delete from document_files where request_id in (select id from document_requests where lead_id = ${leadId}) returning name`)
   await db.execute(sql`

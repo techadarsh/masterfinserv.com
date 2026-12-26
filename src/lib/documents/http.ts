@@ -21,10 +21,15 @@ export const fromOurPage = (headers: Headers): boolean => {
 const MAX_JSON = 32 * 1024
 
 export async function readJson(request: Request): Promise<Record<string, unknown>> {
-  if (Number(request.headers.get('content-length') ?? 0) > MAX_JSON) return {}
   try {
-    const text = await request.text()
-    const data: unknown = text.length <= MAX_JSON ? JSON.parse(text) : null
+    // Counted while it arrives: a sender does not have to say how much is coming, and anyone may post here.
+    const parts: Uint8Array[] = []
+    let size = 0
+    for await (const part of (request.body ?? []) as unknown as AsyncIterable<Uint8Array>) {
+      if ((size += part.length) > MAX_JSON) return {}
+      parts.push(part)
+    }
+    const data: unknown = JSON.parse(Buffer.concat(parts).toString('utf8'))
     return data && typeof data === 'object' && !Array.isArray(data) ? (data as Record<string, unknown>) : {}
   } catch {
     return {}
@@ -74,6 +79,8 @@ export const attachment = (name: string, type: string): Record<string, string> =
   'Content-Disposition': `attachment; filename="${name}"`,
   'Cache-Control': 'no-store',
   'X-Content-Type-Options': 'nosniff',
+  // Otherwise nginx writes what a slow reader has not taken yet to its own disk, in clear.
+  'X-Accel-Buffering': 'no',
 })
 
 /** Sends pieces as the reader asks for them. When one fails the download breaks off instead of looking complete. */

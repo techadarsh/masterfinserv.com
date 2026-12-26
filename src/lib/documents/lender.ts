@@ -3,7 +3,7 @@ import { sql } from '@payloadcms/db-postgres'
 import { getPayload, type Payload } from 'payload'
 import { dateTimeLabel } from '@/lib/crm/dates'
 import { safeError } from '@/lib/safe-error'
-import { bytesOf, mimeOf, namedFiles, passwordOf, pdfOf, sectionsOf, zipOf } from './bundle'
+import { contentOf, mimeOf, namedFiles, passwordOf, pdfOf, sectionsOf, zipOf } from './bundle'
 import { documentsReady, plainCode, sameText, sha256 } from './crypto'
 import { dbOf, linkById, linkBySecret, requestOfLead, type Db, type LinkRow, type RequestRow } from './db'
 import { attachment, evenTime, fromOurPage, readJson, refuse, reply, streamOf, textOf, visitor, withinLimit, type Visitor } from './http'
@@ -77,11 +77,12 @@ async function download(payload: Payload, db: Db, who: Visitor, { session, link,
   const what = path.length === 1 ? path[0] : one ? 'file' : ''
   if (!one && what !== 'all.zip' && what !== 'details.pdf') return new Response('Not found', { status: 404 })
   if (!(await takeDownload(db, link))) return backToPage(link.ref) // the page says that none are left
+  const brokeOff = (error: unknown) => payload.logger.error({ err: error, msg: 'A download of a lender broke off' })
   const line: LogLine = { leadId: link.leadId, event: 'lender_download', actor: 'lender', ref: link.ref, person: session.person, bank: session.bank, ip: who.ip }
   if (one) {
-    const bytes = await bytesOf(one.file)
+    const content = await contentOf(one.file)
     await record(db, { ...line, fileType: one.label, detail: one.name })
-    return new Response(new Uint8Array(bytes), { headers: attachment(one.name, mimeOf(one.file)) })
+    return new Response(streamOf(content.read(), brokeOff), { headers: attachment(one.name, mimeOf(one.file)) })
   }
   if (what === 'details.pdf') {
     const bytes = await pdfOf(request, link.ref, files)
@@ -89,7 +90,7 @@ async function download(payload: Payload, db: Db, who: Visitor, { session, link,
     return new Response(new Uint8Array(bytes), { headers: attachment(`${link.ref}-Details.pdf`, 'application/pdf') })
   }
   await record(db, { ...line, event: 'lender_zip', detail: `${files.length} files` })
-  const stream = streamOf(zipOf(request, link.ref, files), (error) => payload.logger.error({ err: error, msg: 'A ZIP for a lender broke off' }))
+  const stream = streamOf(zipOf(request, link.ref, files), brokeOff)
   return new Response(stream, { headers: attachment(`${link.ref}.zip`, 'application/zip') })
 }
 

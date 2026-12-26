@@ -1,10 +1,8 @@
-import { crc32 } from 'node:zlib'
-
 /**
- * A plain ZIP without compression: PDFs and photos do not get smaller, and one file at a time is in memory.
+ * A plain ZIP without compression: PDFs and photos do not get smaller, and only a small piece is in memory.
  * Names are our own ASCII names, sizes stay far below the 4 GB where ZIP64 would be needed.
  */
-type Entry = { name: string; bytes: Buffer }
+export type Entry = { name: string; size: number; crc: number; read: () => AsyncIterable<Buffer> | Iterable<Buffer> }
 
 const dosTime = (at: Date): [number, number] => {
   const t = new Date(at.getTime() + 5.5 * 3600_000) // the clock in India
@@ -20,7 +18,7 @@ export async function* zip(entries: AsyncIterable<Entry> | Iterable<Entry>, at =
   const [time, date] = dosTime(at)
   const list: Buffer[] = []
   let offset = 0
-  for await (const { name, bytes } of entries) {
+  for await (const { name, size, crc, read } of entries) {
     const file = Buffer.from(name, 'latin1')
     const common = Buffer.alloc(26)
     common.writeUInt16LE(VERSION, 0)
@@ -28,9 +26,9 @@ export async function* zip(entries: AsyncIterable<Entry> | Iterable<Entry>, at =
     common.writeUInt16LE(0, 4) // stored
     common.writeUInt16LE(time, 6)
     common.writeUInt16LE(date, 8)
-    common.writeUInt32LE(crc32(bytes), 10)
-    common.writeUInt32LE(bytes.length, 14)
-    common.writeUInt32LE(bytes.length, 18)
+    common.writeUInt32LE(crc, 10)
+    common.writeUInt32LE(size, 14)
+    common.writeUInt32LE(size, 18)
     common.writeUInt16LE(file.length, 22)
     common.writeUInt16LE(0, 24)
 
@@ -40,8 +38,8 @@ export async function* zip(entries: AsyncIterable<Entry> | Iterable<Entry>, at =
     list.push(Buffer.concat([Buffer.from('PK\x01\x02', 'latin1'), Buffer.from([VERSION, 0]), common, Buffer.alloc(10), start, file]))
 
     yield Buffer.concat([Buffer.from('PK\x03\x04', 'latin1'), common, file])
-    yield bytes
-    offset += 30 + file.length + bytes.length
+    yield* read()
+    offset += 30 + file.length + size
   }
   const directory = Buffer.concat(list)
   const end = Buffer.alloc(22)

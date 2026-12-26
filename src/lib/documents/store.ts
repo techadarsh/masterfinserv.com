@@ -1,7 +1,8 @@
-import { createCipheriv, randomBytes } from 'node:crypto'
-import { mkdir, open, readdir, readFile, rename, stat, statfs, unlink } from 'node:fs/promises'
+import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto'
+import { mkdir, open, readdir, rename, stat, statfs, unlink } from 'node:fs/promises'
 import path from 'node:path'
-import { decrypt, unsealBytes } from './crypto'
+import { crc32 } from 'node:zlib'
+import { unsealBytes } from './crypto'
 import { context, sealIn } from './sealed'
 import { sniff, SNIFF_BYTES, type FileKind } from './sniff'
 
@@ -9,6 +10,9 @@ import { sniff, SNIFF_BYTES, type FileKind } from './sniff'
  * Encrypted files on the disk: 12 bytes nonce, the content, 16 bytes tag. A fresh AES-256 key for each file, kept in
  * the database wrapped by DOCUMENTS_KEY. Without both the file is noise, so deleting the row alone destroys it.
  */
+const NONCE = 12
+const TAG = 16
+
 const folder = () => path.resolve(/* turbopackIgnore: true */ process.env.DOCUMENTS_DIR || 'private-documents')
 
 const NAME = /^[0-9a-f]{32}$/
@@ -28,10 +32,11 @@ export class UploadError extends Error {
 /** Free space that must stay on the disk, which other sites on this server share. */
 const SPARE_BYTES = 1024 * 1024 * 1024
 
-export async function hasSpace(): Promise<boolean> {
+/** `arriving`: bytes of other uploads that are still on their way. */
+export async function hasSpace(arriving = 0): Promise<boolean> {
   await mkdir(folder(), { recursive: true, mode: 0o700 })
   const { bavail, bsize } = await statfs(folder())
-  return bavail * bsize > SPARE_BYTES
+  return bavail * bsize - arriving > SPARE_BYTES
 }
 
 export type Stored = { name: string; keyEnc: string; size: number; kind: FileKind }
@@ -40,13 +45,13 @@ export type Stored = { name: string; keyEnc: string; size: number; kind: FileKin
 export async function storeFile(body: AsyncIterable<Uint8Array>, maxBytes: number): Promise<Stored> {
   const name = randomBytes(16).toString('hex')
   const key = randomBytes(32)
-  const nonce = randomBytes(12)
+  const nonce = randomBytes(NONCE)
   const target = pathOf(name)
   await mkdir(path.dirname(target), { recursive: true, mode: 0o700 })
   const part = `${target}.part`
   const file = await open(part, 'wx', 0o600)
   try {
-    const cipher = createCipheriv('aes-256-gcm', key, nonce, { authTagLength: 16 })
+    const cipher = createCipheriv('aes-256-gcm', key, nonce, { authTagLength: TAG })
     cipher.setAAD(Buffer.from(fileContext(name)))
     await file.writeFile(nonce)
     let size = 0
@@ -76,10 +81,39 @@ export async function storeFile(body: AsyncIterable<Uint8Array>, maxBytes: numbe
   }
 }
 
-/** The whole file is checked before the first byte leaves, so a changed file is never handed out in part. */
-export async function readStored(file: { name: string; keyEnc: string }): Promise<Buffer> {
-  const key = unsealBytes(file.keyEnc, context('document_files', 'key_enc', file.name))
-  return decrypt(key, await readFile(pathOf(file.name)), fileContext(file.name))
+type Sealed = { name: string; keyEnc: string }
+
+/** Small pieces, so that many downloads at once fit in the memory. Ends with an error when the file was changed. */
+async function* clearText({ name, keyEnc }: Sealed): AsyncGenerator<Buffer> {
+  const key = unsealBytes(keyEnc, context('document_files', 'key_enc', name))
+  const file = await open(pathOf(name))
+  try {
+    const end = (await file.stat()).size - TAG
+    if (end <= NONCE) throw new Error('Stored file is too short')
+    const [nonce, tag] = [Buffer.alloc(NONCE), Buffer.alloc(TAG)]
+    await file.read(nonce, 0, NONCE, 0)
+    await file.read(tag, 0, TAG, end)
+    const decipher = createDecipheriv('aes-256-gcm', key, nonce, { authTagLength: TAG })
+    decipher.setAAD(Buffer.from(fileContext(name)))
+    decipher.setAuthTag(tag)
+    for await (const chunk of file.createReadStream({ start: NONCE, end: end - 1, autoClose: false })) yield decipher.update(chunk as Buffer)
+    decipher.final()
+  } finally {
+    await file.close()
+  }
+}
+
+export type Content = { size: number; crc: number; read: () => AsyncGenerator<Buffer> }
+
+/** Reads the whole file once to check it before the first byte leaves, so a changed file is never handed out in part. */
+export async function openStored(file: Sealed): Promise<Content> {
+  let size = 0
+  let crc = 0
+  for await (const part of clearText(file)) {
+    size += part.length
+    crc = crc32(part, crc)
+  }
+  return { size, crc, read: () => clearText(file) }
 }
 
 export async function removeStored(names: string[]): Promise<void> {

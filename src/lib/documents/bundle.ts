@@ -1,3 +1,4 @@
+import { crc32 } from 'node:zlib'
 import { describeDetails, type DetailSection } from './describe'
 import { sentFiles, type Db, type FileRow, type RequestRow } from './db'
 import type { Details } from './form'
@@ -5,7 +6,7 @@ import { fileNames } from './names'
 import { detailsPdf } from './pdf'
 import { openFrom } from './sealed'
 import { KIND_LABEL, MIME } from './sniff'
-import { readStored } from './store'
+import { openStored, type Content } from './store'
 import { zip } from './zip'
 
 /** What staff and banks get to see: only what the customer has sent, never a half-filled round. */
@@ -27,16 +28,17 @@ export async function namedFiles(db: Db, r: RequestRow): Promise<NamedFile[]> {
 }
 
 export const mimeOf = (f: FileRow): string => MIME[f.kind]
-export const bytesOf = (f: FileRow): Promise<Buffer> => readStored(f)
+export const contentOf = (f: FileRow): Promise<Content> => openStored(f)
 
 export const pdfOf = (r: RequestRow, ref: string, files: NamedFile[]): Promise<Buffer> =>
   detailsPdf({ ref, sentAt: r.submittedAt, sections: sectionsOf(r), files: files.map((f) => ({ name: f.name, kind: KIND_LABEL[f.file.kind], password: passwordOf(f.file) })) })
 
-/** Details.pdf and every file, read one at a time. */
+/** Details.pdf and every file, one after the other. */
 export async function* zipOf(r: RequestRow, ref: string, files: NamedFile[]): AsyncGenerator<Buffer> {
   async function* entries() {
-    yield { name: 'Details.pdf', bytes: await pdfOf(r, ref, files) }
-    for (const f of files) yield { name: f.name, bytes: await readStored(f.file) }
+    const pdf = await pdfOf(r, ref, files)
+    yield { name: 'Details.pdf', size: pdf.length, crc: crc32(pdf), read: () => [pdf] }
+    for (const f of files) yield { name: f.name, ...(await openStored(f.file)) }
   }
   yield* zip(entries())
 }

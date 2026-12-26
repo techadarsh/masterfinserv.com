@@ -143,7 +143,29 @@ function overLimit(paper: PaperType, files: FileRow[], replaces: number | null, 
   return null
 }
 
-const addFile: Handler = async ({ payload, db, request, who, ref }, r) => {
+/**
+ * Uploads that have not reached the database yet, by request. The limits per list count only files that have arrived, so
+ * without this one link could fill the disk that other sites share. The page itself sends one file at a time.
+ */
+const arriving = new Map<number, number>()
+const MAX_AT_ONCE = 8
+
+async function whileArriving(id: number, maxBytes: number, work: () => Promise<Response>): Promise<Response> {
+  const own = arriving.get(id) ?? 0
+  if (own >= MAX_AT_ONCE) return refuse(503, 'Too many files are arriving at the same time. Please wait a moment.')
+  const others = [...arriving.values()].reduce((sum, n) => sum + n, 0)
+  arriving.set(id, own + 1)
+  try {
+    return (await hasSpace(others * maxBytes)) ? await work() : uploadRefusal('space', maxBytes)
+  } finally {
+    const left = arriving.get(id)! - 1
+    if (left) arriving.set(id, left)
+    else arriving.delete(id)
+  }
+}
+
+const addFile: Handler = async (c, r) => {
+  const { payload, db, request } = c
   const params = new URL(request.url).searchParams
   const paper = r.papers.find((p) => p.key === params.get('type'))
   const upload = params.get('id') ?? ''
@@ -162,8 +184,12 @@ const addFile: Handler = async ({ payload, db, request, who, ref }, r) => {
   const full = overLimit(paper, files, replaces, size)
   if (full) return refuse(409, full)
   if (!request.body) return uploadRefusal('empty', maxBytes)
-  if (!(await hasSpace())) return uploadRefusal('space', maxBytes)
+  return whileArriving(r.id, maxBytes, () => keepFile(c, r, { paper, uploadKey, replaces, maxBytes }))
+}
 
+type Incoming = { paper: PaperType; uploadKey: string; replaces: number | null; maxBytes: number }
+
+async function keepFile({ payload, request, who, ref }: Context, r: RequestRow, { paper, uploadKey, replaces, maxBytes }: Incoming): Promise<Response> {
   let stored: Stored
   try {
     stored = await storeFile(request.body as unknown as AsyncIterable<Uint8Array>, maxBytes)

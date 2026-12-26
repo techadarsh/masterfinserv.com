@@ -4,7 +4,7 @@ import { has } from '@/access/roles'
 import { dateTimeLabel } from '@/lib/crm/dates'
 import { clientIp } from '@/lib/leads/ip'
 import { formatDate } from '@/lib/format'
-import { bytesOf, mimeOf, namedFiles, passwordOf, pdfOf, readDetails, sectionsOf, zipOf } from './bundle'
+import { contentOf, mimeOf, namedFiles, passwordOf, pdfOf, readDetails, sectionsOf, zipOf } from './bundle'
 import { guessWork, toPapers, type PaperType, type WorkType } from './checklist'
 import { documentsReady, grouped, readableCode } from './crypto'
 import { dbOf, filesOf, inTransaction, linkOfLead, linksOfLead, requestOfLead, type Db, type LinkRow, type RequestRow } from './db'
@@ -279,9 +279,10 @@ const download: Action = async (c) => {
   if (!r) return refuse(404, NOTHING_YET)
   const files = await namedFiles(c.db, r)
   const what = String(c.req.routeParams?.what)
+  const brokeOff = (error: unknown) => c.req.payload.logger.error({ err: error, msg: 'A download of staff broke off' })
   if (what === 'all.zip') {
     await record(c.db, line(c, 'staff_zip', { detail: `${files.length} files` }))
-    const stream = streamOf(zipOf(r, r.ref, files), (error) => c.req.payload.logger.error({ err: error, msg: 'A ZIP for staff broke off' }))
+    const stream = streamOf(zipOf(r, r.ref, files), brokeOff)
     return new Response(stream, { headers: attachment(`Lead-${c.lead.id}.zip`, 'application/zip') })
   }
   if (what === 'details.pdf') {
@@ -291,9 +292,9 @@ const download: Action = async (c) => {
   }
   const one = files.find((f) => String(f.file.id) === what)
   if (!one) return refuse(404, 'This file no longer exists.')
-  const bytes = await bytesOf(one.file)
+  const content = await contentOf(one.file)
   await record(c.db, line(c, 'staff_download', { fileType: one.label, detail: one.name }))
-  return new Response(new Uint8Array(bytes), { headers: attachment(one.name, mimeOf(one.file)) })
+  return new Response(streamOf(content.read(), brokeOff), { headers: attachment(one.name, mimeOf(one.file)) })
 }
 
 const remove: Action = async (c) => {

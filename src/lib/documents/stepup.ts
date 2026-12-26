@@ -16,7 +16,7 @@ import { base32, matchTotp, newTotpSecret, otpauthUrl } from './totp'
  * The authenticator code that stands between a leaked staff password and the customers' papers.
  *
  * Setting it up is itself guarded: whoever has only the password must not be able to register their own phone. The
- * very first admin may set it up freely; everyone after that needs a one-time code from an admin who already has it.
+ * very first admin may set it up freely; everyone after that needs a one-time code from an admin who already has it, or from the server.
  */
 const LOCK_MS = 15 * 60_000
 const SETUP_MS = 2 * DAY_MS
@@ -44,10 +44,15 @@ async function readRow(db: Db, userId: number, now = new Date()): Promise<AuthRo
 
 const ensureRow = (db: Db, userId: number) => db.execute(sql`insert into authenticators (user_id) values (${userId}) on conflict (user_id) do nothing`)
 
-const anyoneSetUp = async (db: Db): Promise<boolean> =>
-  (await db.execute(sql`
-    select 1 from authenticators a join users u on u.id = a.user_id
-    where a.confirmed_at is not null and u.role = 'admin' and u.active is not false limit 1`)).rows.length > 0
+/**
+ * True from the first set-up on, for good. It must not depend on who is an admin now: with a leaked password someone
+ * could remove the real admin and then be "the first". Every reset leaves either a confirmation or a set-up code here.
+ */
+const everSetUp = async (db: Db): Promise<boolean> =>
+  (await db.execute(sql`select 1 from authenticators where confirmed_at is not null or setup_until is not null limit 1`)).rows.length > 0
+
+/** So that two admins cannot both be "the first". */
+const oneAtATime = (db: Db) => db.execute(sql`select pg_advisory_xact_lock(hashtext('authenticators'))`)
 
 /** One wrong code more. After five the person waits 15 minutes. */
 async function countWrong(db: Db, req: PayloadRequest, row: AuthRow): Promise<Response> {
@@ -96,7 +101,7 @@ const status: PayloadHandler = async (req) => {
   const db = dbOf(req.payload)
   const { rows } = await db.execute(sql`select confirmed_at from authenticators where user_id = ${userIdOf(req)}`)
   const setUp = !!rows[0]?.confirmed_at
-  const free = has(req.user, 'admin') && !(await anyoneSetUp(db))
+  const free = has(req.user, 'admin') && !(await everSetUp(db))
   return reply({ setUp, open: await hasStepUp(req), needsSetupCode: !setUp && !free })
 }
 
@@ -105,11 +110,10 @@ const start: PayloadHandler = async (req) => {
   const inside = await hasStepUp(req)
   return inTransaction(req.payload, async (db) => {
     const id = userIdOf(req)
-    // One at a time, so that two admins cannot both be "the first".
-    await db.execute(sql`select pg_advisory_xact_lock(hashtext('authenticators'))`)
+    await oneAtATime(db)
     await ensureRow(db, id)
     const row = (await readRow(db, id))!
-    const free = has(req.user, 'admin') && !row.secret && !(await anyoneSetUp(db))
+    const free = has(req.user, 'admin') && !(await everSetUp(db))
     if (!inside && !free) {
       if (isLocked(row)) return refuse(429, LOCKED)
       if (!typed) return refuse(403, 'Ask an admin for a set-up code. They find it under Settings > Team logins, on your name.', { needsSetupCode: true })
@@ -127,16 +131,20 @@ const confirm: PayloadHandler = async (req) => {
   const code = (await readText(req, 'code')).replace(/\s/g, '')
   return inTransaction(req.payload, async (db) => {
     const id = userIdOf(req)
+    await oneAtATime(db)
     const row = await readRow(db, id)
     if (!row?.pending) return refuse(409, 'Start again: this set-up was not finished in time.')
     if (isLocked(row)) return refuse(429, LOCKED)
     const step = matchTotp(Buffer.from(row.pending, 'hex'), code, Date.now())
     if (!step) return countWrong(db, req, row)
+    const first = !(await everSetUp(db))
     const recovery = Array.from({ length: RECOVERY_CODES }, () => readableCode(RECOVERY_LENGTH))
     await db.execute(sql`
       update authenticators set secret_enc = ${sealIn('authenticators', 'secret_enc', id, row.pending)}, pending_enc = null, setup_enc = null, setup_until = null,
         recovery_enc = ${sealIn('authenticators', 'recovery_enc', id, JSON.stringify(recovery))}, last_step = ${step}, tries = 0, locked_until = null,
         confirmed_at = now() where user_id = ${id}`)
+    // Someone else may have begun while it was still free. They need a set-up code now, like everyone.
+    if (first) await db.execute(sql`update authenticators set pending_enc = null where user_id <> ${id}`)
     await endSessions(db, 'staff', id)
     await record(db, { event: 'app_set_up', actor: 'staff', userId: id, ip: clientIp(req.headers) })
     return letIn(db, req, { recovery: recovery.map((c) => c.match(/.{4}/g)!.join('-')) })

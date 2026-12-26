@@ -103,7 +103,10 @@ cd ~/masterfinserv
 ./init-env.sh                        # adds DOCUMENTS_KEY
 docker compose up -d                 # switches documents on
 docker compose run --rm seed         # the new privacy policy, unless you edited it in the panel
+sudo ~/masterfinserv/nginx/install.sh   # keeps customers' papers out of nginx's temporary files
 ```
+
+The last line is safe to run again and does not touch the HTTPS set-up. Run it after the update, because the update brings the new script.
 
 Copy `.env` to a safe place afterwards, and set up your authenticator app.
 

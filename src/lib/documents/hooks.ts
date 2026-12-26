@@ -47,6 +47,8 @@ export const forgetLead: CollectionAfterDeleteHook<Lead> = async ({ id, req }) =
 
 export const forgetUser: CollectionAfterDeleteHook = async ({ id, req }) => {
   const db = await dbIn(req)
-  await db.execute(sql`delete from authenticators where user_id = ${Number(id)}`)
+  // The empty row stays: it is the sign that the first set-up is over (stepup.ts).
+  await db.execute(sql`
+    update authenticators set secret_enc = null, pending_enc = null, recovery_enc = null, setup_enc = null where user_id = ${Number(id)}`)
   await db.execute(sql`delete from document_sessions where kind = 'staff' and target_id = ${Number(id)}`)
 }

@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import http from 'node:http'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { expect, request, test, type APIRequestContext } from '@playwright/test'
@@ -141,6 +142,27 @@ test('the authenticator: only the first admin sets it up freely', async () => {
   }
 })
 
+test('a leaked admin password cannot become "the first" again', async () => {
+  // A second admin login, made with the stolen password, puts the real admin out of the way.
+  const email = `docs-thief-${run}@example.com`
+  const { doc } = await (await as.admin.post('/api/users', { data: { email, password: PASSWORD, name: 'Thief', role: 'admin' } })).json()
+  const { token } = await (await as.anon.post('/api/users/login', { data: { email, password: PASSWORD } })).json()
+  const thief = await visitor({ Authorization: `JWT ${token}` })
+  const setUp = async () => (await thief.post('/api/users/authenticator/start', { data: {} })).status()
+  for (const [away, back] of [[{ active: false }, { active: true }], [{ role: 'staff' }, { role: 'admin' }]]) {
+    expect((await thief.patch(`/api/users/${ids.admin}`, { data: away })).status()).toBe(200)
+    const status = await setUp()
+    expect((await thief.patch(`/api/users/${ids.admin}`, { data: back })).status()).toBe(200)
+    expect(status, JSON.stringify(away)).toBe(403)
+  }
+  // Deleting a login takes the app's key away, and leaves the sign that the first set-up is over.
+  const { code } = await (await as.admin.post('/api/users/authenticator/reset', { data: { userId: doc.id } })).json()
+  await setUpApp(thief, code)
+  expect((await as.admin.delete(`/api/users/${doc.id}`)).status()).toBe(200)
+  const [row] = await q('select secret_enc, recovery_enc, confirmed_at from authenticators where user_id = $1', doc.id)
+  expect(row).toMatchObject({ secret_enc: null, recovery_enc: null, confirmed_at: expect.any(Date) })
+})
+
 test('five wrong authenticator codes stop for 15 minutes', async () => {
   const other = await visitor({ Authorization: `JWT ${tokens.mate}` })
   await q('update authenticators set tries = 0 where user_id = $1', ids.mate)
@@ -193,6 +215,7 @@ test('the whole way: ask, fill in, send, hand to a bank', async () => {
   expect(file.headers()).toMatchObject({
     'content-type': 'application/pdf', 'content-disposition': 'attachment; filename="PAN.pdf"', 'x-content-type-options': 'nosniff',
     'content-security-policy': "sandbox; default-src 'none'; frame-ancestors 'none'",
+    'x-accel-buffering': 'no',
   })
   expect(file.headers()['cache-control']).toContain('no-store')
   // The bank gets exactly the bytes that the customer sent.
@@ -426,6 +449,31 @@ test('files: only real PDFs and photos, within the limits', async () => {
   expect(onDisk().filter((f) => names.some((n) => f.includes(n)))).toHaveLength(3)
 })
 
+test('one link cannot fill the disk with files that never finish', async () => {
+  const link = await askFor(await newLead())
+  const { api } = await openCustomer(link)
+  const cookie = (await api.storageState()).cookies.map((c) => `${c.name}=${c.value}`).join('; ')
+  const uploads = Array.from({ length: 12 }, (_, i) =>
+    http.request(`${baseURL}${link.path}/files?type=bank-statement&id=up-slow-${i}-x`, { method: 'POST', agent: false, headers: { ...PAGE, Cookie: cookie } }))
+  const answers = uploads.map((u) => new Promise<number>((resolve, reject) => {
+    u.on('response', (r) => (r.resume(), resolve(r.statusCode!))).on('error', reject)
+    u.write(pdfFile('slow'))
+  }))
+  // The refused ones answer at once, the others still wait for their end.
+  const refused = await new Promise<number[]>((resolve) => {
+    const seen: number[] = []
+    for (const a of answers) void a.then((s) => seen.push(s) === 4 && resolve(seen))
+  })
+  expect(refused).toEqual([503, 503, 503, 503])
+  for (const u of uploads) u.end()
+  const all = await Promise.all(answers)
+  expect(all.filter((s) => s === 200)).toHaveLength(6) // the limit of the bank statement
+  expect(all.filter((s) => s === 409)).toHaveLength(2)
+  expect(onDisk().filter((f) => f.endsWith('.part'))).toEqual([])
+  // The places are free again.
+  expect((await uploadTo(api, link.path, 'pan', 'up-after-1', pngFile())).status()).toBe(200)
+})
+
 test('path tricks lead nowhere', async () => {
   const { lead } = await sentLead()
   const bank = await lenderAccess(lead)
@@ -565,6 +613,26 @@ test('everything goes when the lead is deleted or the permission is taken back',
     expect((await events(lead)).at(-1)).toBe('deleted')
     if (end === 'withdraw') expect((await post(as.staff, docs(lead, '/ask'), { papers: ['pan'] })).status()).toBe(400)
   }
+})
+
+test('a file that arrives while the lead is deleted goes too', async () => {
+  for (let i = 0; i < 8; i++) {
+    const lead = await newLead()
+    const link = await askFor(lead)
+    const { api } = await openCustomer(link)
+    const { id } = (await q('select id from document_requests where lead_id = $1', lead))[0]!
+    const before = onDisk().length
+    const uploads = Array.from({ length: 6 }, (_, k) => uploadTo(api, link.path, 'bank-statement', `up-wipe-${k}`, pngFile()))
+    await new Promise((r) => setTimeout(r, i * 5))
+    expect((await as.admin.delete(`/api/leads/${lead}`)).status()).toBe(200)
+    await Promise.all(uploads)
+    expect(await q('select 1 from document_files where request_id = $1', id)).toEqual([])
+    expect(onDisk().length).toBe(before)
+  }
+  // Rows without a request, however they came about, go with the clean-up.
+  await q("insert into document_files (request_id, upload_key, name, type, kind, size, round, key_enc) values (0, $1, $2, 'pan', 'pdf', 1, 1, 'x')", `0:${run}`, 'f'.repeat(32))
+  await sweep()
+  expect(await q('select 1 from document_files where request_id = 0')).toEqual([])
 })
 
 test('the clean-up keeps the promises of the privacy policy', async () => {

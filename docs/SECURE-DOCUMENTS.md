@@ -29,6 +29,8 @@ The Aadhaar **number** is never typed or stored as text. The page asks for a **m
 - Files are encrypted with AES-256-GCM, a fresh data key per file, wrapped by `DOCUMENTS_KEY` (32 bytes, in `.env` only, with an id so that it can be rotated). They live in `DOCUMENTS_DIR`, a separate volume, never in `media`, under random names. The original name is encrypted too.
 - The details form is one encrypted JSON value. No names, addresses or parents' names in clear text in the new tables.
 - Accepts PDF, JPG, PNG, WebP and HEIC, decided from the content and not the name. 10 MB a file, limits per type and per request. Nothing is parsed, resized or previewed on the server. SVG, HTML, archives and Office files are refused.
+- Files pass through in small pieces, in and out, so many large transfers fit in the app's memory. On the way out the whole file is checked first, then sent. One link takes at most 8 uploads at the same moment, and files on their way count when the free disk space is checked.
+- nginx keeps papers on their way in memory (`location /documents/` in its site file) and never writes them to its own disk.
 - Lenders get the original bytes: their fraud checks reject altered statements.
 - Files are always sent as attachments with `nosniff`, `no-store` and a sandboxed CSP.
 
@@ -53,7 +55,7 @@ Files and details are deleted 90 days after a lead is disbursed or closed, and 1
 No virus scan (files are only ever sent as attachments; the lender page says to scan). No SMS OTP (needs a paid, registered sender). A bank officer who downloads a file can still forward it: we can trace and cut the link, not the copy.
 
 ## Decided while building
-- **Setting up the authenticator is guarded too.** The first admin sets it up freely; everyone else needs a one-time code (48 hours) from an admin. Otherwise a leaked password could register its own phone.
+- **Setting up the authenticator is guarded too.** The first admin sets it up freely, once in the life of the site: switching off or deleting that admin does not make the next one "the first". Everyone else needs a one-time code (48 hours) from an admin, or from the server command. Otherwise a leaked password could register its own phone.
 - **Handing a lead on.** Once documents were asked for, only an admin or the person who has the lead can give it to someone else. Otherwise any staff member could take the lead and read the papers.
 - The WhatsApp buttons open the app directly (`whatsapp://`), not `wa.me`: that address would carry the secret through a web server and the browser history. Copy buttons stand beside them.
 - A customer link that was switched off stays dead; asking again makes a new one. A locked customer link is unlocked with the same link, a locked lender link gets a new code. Switching a lender link off needs no authenticator code, because speed matters more there.

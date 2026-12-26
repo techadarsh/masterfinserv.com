@@ -66,6 +66,7 @@ export async function sweepDocuments(payload: Payload, { force = false, now = ne
     await db.execute(sql`delete from document_log where at < ${old.toISOString()}`)
   })
   await attempt('looking for leftover files', async () => {
+    await db.execute(sql`delete from document_files f where not exists (select 1 from document_requests r where r.id = f.request_id)`)
     const { names, old } = await listStored(now.getTime() - LEFTOVER_MS)
     const known = new Set((await db.execute(sql`select name from document_files`)).rows.map((r) => String(r.name)))
     for (const entry of old)
