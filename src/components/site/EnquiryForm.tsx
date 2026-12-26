@@ -11,7 +11,7 @@ import { formatLakhCrore, parseAmount } from '@/lib/format'
 import { submitEnquiry } from '@/lib/leads/actions'
 import { readCampaign } from '@/lib/leads/campaign'
 import { prefillValues, type EnquiryPrefill } from '@/lib/leads/prefill'
-import { checkField, FORM_FIELDS, type EnquiryField, type FieldErrors } from '@/lib/leads/schema'
+import { checkAnswers, FORM_FIELDS, type EnquiryField, type FieldErrors } from '@/lib/leads/schema'
 import { INITIAL_ENQUIRY_STATE, type EnquiryState } from '@/lib/leads/state'
 import { trackEnquiry } from '@/lib/track'
 
@@ -100,11 +100,7 @@ export function EnquiryForm({
   const typed = state.status === 'error' ? state.values : prefillValues(steps, prefill)
 
   const checkStep = (index: number, data: FormData): boolean => {
-    const found: FieldErrors = {}
-    for (const f of steps[index].fields) {
-      const { error } = checkField(f, String(data.get(f.key) ?? ''))
-      if (error) found[f.key] = error
-    }
+    const { errors: found } = checkAnswers(steps, (key) => String(data.get(key) ?? ''), [steps[index]])
     if (index === last && data.get(consent) !== 'on') found[consent] = 'Please tick this box so we may contact you.'
     setErrors(found)
     const ok = !Object.keys(found).length
@@ -212,7 +208,7 @@ export function EnquiryForm({
             </span>
           </legend>
           {s.description && <p className="-mt-2 mb-5 text-muted">{s.description}</p>}
-          <StarNote className="mb-4" />
+          {(i === last || s.fields.some((f) => f.required)) && <StarNote className="mb-4" />}
           <div className="grid gap-5 sm:grid-cols-2">
             {s.fields.map((f) => (
               <Question

@@ -42,7 +42,10 @@ export const Tick = ({ className }: { className?: string }) => (
   </svg>
 )
 
-/** Buttons sit side by side on a wide screen and full width under each other on a phone, the main one first. */
+/**
+ * Buttons sit side by side on a wide screen and full width under each other on a phone, the main one first.
+ * A press must not take the focus out of a box: its message would appear, move the button away and lose the press.
+ */
 export const Buttons = ({ children }: { children: ReactNode }) => (
-  <div className="mt-8 grid gap-3 sm:flex sm:flex-row-reverse sm:justify-end">{children}</div>
+  <div onMouseDown={(e) => e.preventDefault()} className="mt-8 grid gap-3 sm:flex sm:flex-row-reverse sm:justify-end">{children}</div>
 )

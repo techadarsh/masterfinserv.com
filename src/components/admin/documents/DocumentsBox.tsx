@@ -5,7 +5,7 @@ import { dateTimeLabel } from '@/lib/crm/dates'
 import { formatDate } from '@/lib/format'
 import { internationalDigits } from '@/lib/phone'
 import type { DocumentsOverview, StaffDetails, StaffLink } from '@/lib/documents/staff-view'
-import { Dialog } from '../Dialog'
+import { Dialog, Star, StarNote } from '../Dialog'
 import { CheckIcon, WhatsAppIcon } from '../icons'
 import { AskDialog, type Ask } from './AskDialog'
 import { CodeDialog } from './CodeDialog'
@@ -325,13 +325,14 @@ function NewLink({ defaults, busy, onClose, onMake }: {
   const [max, setMax] = useState(defaults.maxDownloads ? String(defaults.maxDownloads) : '')
   return (
     <Dialog title="New link for a bank" onClose={onClose}>
+      <StarNote />
       <label className="mf-field">
-        Bank and person
-        <input value={lender} maxLength={80} autoFocus placeholder="For example HDFC Bank, Vijay Nagar branch" onChange={(e) => setLender(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && e.preventDefault()} />
+        <span>Bank and person<Star /></span>
+        <input aria-required value={lender} maxLength={80} autoFocus placeholder="For example HDFC Bank, Vijay Nagar branch" onChange={(e) => setLender(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && e.preventDefault()} />
       </label>
       <label className="mf-field">
-        Works for
-        <select value={days} onChange={(e) => setDays(Number(e.target.value))}>
+        <span>Works for<Star /></span>
+        <select aria-required value={days} onChange={(e) => setDays(Number(e.target.value))}>
           {[...new Set([...DAYS, defaults.lenderDays])].sort((a, b) => a - b).map((n) => <option key={n} value={n}>{daysLabel(n)}</option>)}
         </select>
       </label>
@@ -351,9 +352,10 @@ function ChangeLink({ link, days, busy, onClose, onAction }: {
   const [name, setName] = useState(link.lender)
   return (
     <Dialog title={link.lender} onClose={onClose}>
+      <StarNote />
       <label className="mf-field">
-        Bank and person
-        <input value={name} maxLength={80} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && e.preventDefault()} />
+        <span>Bank and person<Star /></span>
+        <input aria-required value={name} maxLength={80} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && e.preventDefault()} />
       </label>
       <button type="button" className="mf-btn mf-btn--primary" disabled={busy || name.trim().length < 2 || name.trim() === link.lender} onClick={() => onAction('rename', { lender: name.trim() }, 'Name saved')}>Save name</button>
       <ul className="mf-choices mf-docs__choices">

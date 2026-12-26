@@ -55,6 +55,15 @@ describe('checkAnswers', () => {
     const { errors } = checkAnswers(steps(field({ key: 'mail', type: 'email' })), read({ phone: '12345', mail: 'a@b' }))
     expect(Object.keys(errors).sort()).toEqual(['mail', 'name', 'phone'])
   })
+  it('refuses a loan below ₹1 lakh, but not a card limit or an income', () => {
+    const loan = field({ key: 'loan', type: 'select', mapsTo: 'loanProduct', options: ['personal-loan', 'credit-card'].map((v) => ({ label: v, value: v })) })
+    const form = steps(loan, field({ key: 'amount', type: 'amount', mapsTo: 'amount' }), field({ key: 'income', type: 'amount', mapsTo: 'monthlyIncome' }))
+    const answers = { name: 'Asha', phone: '9876543210', loan: 'personal-loan', amount: '99,999', income: '25,000' }
+    expect(checkAnswers(form, read(answers)).errors).toEqual({ amount: 'Loans start at ₹1 lakh.' })
+    expect(checkAnswers(form, read({ ...answers, amount: '1 lakh' })).errors).toEqual({})
+    expect(checkAnswers(form, read({ ...answers, loan: 'credit-card' })).errors).toEqual({})
+    expect(checkAnswers(form, read(answers), []).errors).toEqual({})
+  })
   it('checks each type', () => {
     expect(checkField(field({ type: 'amount' }), '10 lakh')).toEqual({ value: 1000000 })
     expect(checkField(field({ type: 'amount' }), '-5').error).toBeTruthy()

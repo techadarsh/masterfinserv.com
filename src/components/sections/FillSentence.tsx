@@ -5,7 +5,7 @@ import { Button, LinkButton } from '@/components/ui/Button'
 import { ChatIcon } from '@/components/ui/icons'
 import { RateNote } from '@/components/ui/RateNote'
 import { emi } from '@/lib/calculators'
-import { formatINR, formatLakhCrore, formatPercent, inSentence, parseAmount, startingRateNote } from '@/lib/format'
+import { formatINR, formatLakhCrore, formatPercent, inSentence, parseAmount, SMALLEST_LOAN, startingRateNote, TOO_SMALL } from '@/lib/format'
 
 export type SentenceLoan = {
   slug: string
@@ -21,8 +21,6 @@ export type SentenceLoan = {
 }
 
 const UNITS = { lakh: 1e5, crore: 1e7 } as const
-/** No loan here starts below this. */
-const SMALLEST = 1e5
 type Unit = keyof typeof UNITS
 
 const split = (amount: number): { figure: string; unit: Unit } => {
@@ -49,7 +47,7 @@ export function FillSentence({
   const [touched, setTouched] = useState(false)
 
   const amount = Math.round((parseAmount(money.figure) ?? 0) * UNITS[money.unit])
-  const instalment = amount >= SMALLEST && amount <= 1e10 ? emi(amount, loan.rate, years * 12) : 0
+  const instalment = amount >= SMALLEST_LOAN && amount <= 1e10 ? emi(amount, loan.rate, years * 12) : 0
   const starting = startingRateNote(loan.rate, loan)
   const yearsText = `${years} ${years === 1 ? 'year' : 'years'}`
   const loanText = inSentence(loan.name)
@@ -161,7 +159,7 @@ export function FillSentence({
               {starting && <span className="mt-1 block max-w-[21rem] text-small text-muted">{starting}</span>}
             </>
           ) : (
-            <span className="block py-5">{amount && amount < SMALLEST ? 'Loans start at ₹1 lakh.' : 'Enter an amount to see the EMI.'}</span>
+            <span className="block py-5">{amount && amount < SMALLEST_LOAN ? TOO_SMALL : 'Enter an amount to see the EMI.'}</span>
           )}
         </output>
         <div>

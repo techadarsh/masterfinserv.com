@@ -30,8 +30,8 @@ export function FieldHelp({ id, children }: { id: string; children?: ReactNode }
   ) : null
 }
 
-/** The star on a required question. Screen readers hear it from the control itself. */
-export const Star = () => <span aria-hidden="true" className="text-error"> *</span>
+/** The star on a required question, never alone on a line. Screen readers hear it from the control itself. */
+export const Star = () => <span aria-hidden="true" className="text-error">{'\u00a0*'}</span>
 
 export const StarNote = ({ className, children }: { className?: string; children?: ReactNode }) => (
   <p className={cn('text-small text-muted', className)}>

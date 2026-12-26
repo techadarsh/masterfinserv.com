@@ -159,7 +159,7 @@ const SIGN_IN = `
 })()`
 
 const field = (name: string, label: string, hint: string, extra: string) => html`
-<label for="${name}">${label}<span class="star" aria-hidden="true"> *</span></label>
+<label for="${name}">${label}<span class="star" aria-hidden="true"> *</span></label>
 <input id="${name}" name="${name}" required aria-describedby="${name}-error ${name}-hint" ${trusted(extra)}>
 <span class="error" id="${name}-error"></span>${hint ? html`<span class="hint" id="${name}-hint">${hint}</span>` : html`<span id="${name}-hint"></span>`}`
 
@@ -171,11 +171,11 @@ export const signInPage = (): Response =>
 <div id="message" class="note bad" role="alert" tabindex="-1" hidden><p></p></div>
 <noscript><div class="note bad"><p>Please switch on JavaScript in this browser to open the documents.</p></div></noscript>
 <form id="form" class="form" action="#" novalidate hidden>
+<p class="hint"><span class="star">*</span> means you must fill it in.</p>
 ${field('code', 'Access code', 'It came in a separate message, for example ABCD-2345.', 'class="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12"')}
 ${field('name', 'Your name', '', 'autocomplete="name" maxlength="80"')}
 ${field('bank', 'Bank or lender', '', 'autocomplete="organization" maxlength="80"')}
 ${field('email', 'Your official email', '', 'type="email" autocomplete="email" maxlength="120"')}
-<p class="hint"><span class="star">*</span> means you must fill it in.</p>
 <button class="button" id="send" type="submit">Open the documents</button>
 <p class="hint">Your name, bank, email and internet address are recorded each time you open or download something, to protect the customer.</p>
 </form>`,

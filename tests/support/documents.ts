@@ -4,10 +4,10 @@ import type { APIRequestContext, APIResponse } from '@playwright/test'
 import { hotp, stepAt } from '../../src/lib/documents/totp'
 
 /** Helpers for the document tests. All people, papers and numbers are invented. */
-type Pool = { query: (text: string, values?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }>; end: () => Promise<void> }
+type Pool = { query: (text: string, values?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> }
 const load = createRequire(createRequire(import.meta.url).resolve('@payloadcms/db-postgres'))
-/** The tests turn the clock forward by moving dates in their own rows. */
-export const db: Pool = new (load('pg').Pool)({ connectionString: process.env.DATABASE_URL, max: 2 })
+/** The tests turn the clock forward by moving dates in their own rows. Test files share this pool, so none of them closes it. */
+export const db: Pool = new (load('pg').Pool)({ connectionString: process.env.DATABASE_URL, max: 2, allowExitOnIdle: true })
 export const q = async (text: string, ...values: unknown[]) => (await db.query(text, values)).rows
 
 export const PAGE = { 'X-Requested-With': 'documents' }

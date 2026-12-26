@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { Dialog } from '../Dialog'
+import { Dialog, Star, StarNote } from '../Dialog'
 import { copyText, send } from './request'
 
 type Status = { setUp: boolean; open: boolean; needsSetupCode: boolean }
@@ -105,10 +105,11 @@ function CodeBox({ label, error, busy, button, digits = false, children, onDone 
   }
   return (
     <>
+      <StarNote />
       <label className="mf-field" htmlFor={id}>
-        {label}
+        <span>{label}<Star /></span>
         <input
-          id={id} ref={input} value={text} autoFocus maxLength={20} autoComplete="one-time-code" inputMode={digits ? 'numeric' : 'text'} aria-describedby={`${id}-more`}
+          id={id} ref={input} value={text} autoFocus aria-required maxLength={20} autoComplete="one-time-code" inputMode={digits ? 'numeric' : 'text'} aria-describedby={`${id}-more`}
           aria-invalid={error ? true : undefined}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {
@@ -142,7 +143,8 @@ function Recovery({ codes, onDone }: { codes: string[]; onDone: () => void }) {
       <p>If you lose your phone, each of these codes opens the papers <strong>once</strong>. Write them down or print them and keep them away from this computer. They are not shown again.</p>
       <ul className="mf-code__recovery">{codes.map((c) => <li key={c}>{c}</li>)}</ul>
       <button type="button" className="mf-btn" onClick={() => void copyText(codes.join('\n')).then(setCopied)}>{copied ? 'Copied' : 'Copy the codes'}</button>
-      <label className="mf-code__check"><input type="checkbox" checked={saved} onChange={(e) => setSaved(e.target.checked)} /> I have saved these codes</label>
+      <StarNote />
+      <label className="mf-code__check"><input type="checkbox" aria-required checked={saved} onChange={(e) => setSaved(e.target.checked)} /> <span>I have saved these codes<Star /></span></label>
       <button type="button" className="mf-btn mf-btn--primary" disabled={!saved} onClick={onDone}>Go on</button>
     </>
   )

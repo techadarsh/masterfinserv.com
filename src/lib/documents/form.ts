@@ -1,4 +1,4 @@
-import { parseAmount } from '@/lib/format'
+import { parseAmount, SMALLEST_LOAN, TOO_SMALL } from '@/lib/format'
 import { normaliseMobile } from '@/lib/phone'
 
 /**
@@ -31,7 +31,7 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 
 const work = (key: string, question: string): DetailField[] => [
   { key: `${key}Years`, question, label: 'Years', kind: 'number', min: 0, max: 60, half: true },
-  { key: `${key}Months`, question, label: 'Months', kind: 'number', min: 0, max: 11, half: true, optional: true },
+  { key: `${key}Months`, question, label: 'Months', kind: 'number', min: 0, max: 11, half: true, optional: true, help: 'Optional' },
 ]
 
 export const DETAIL_GROUPS: DetailGroup[] = [
@@ -131,7 +131,7 @@ export const checkDetail = (f: DetailField, raw: string, now = new Date()): { va
       return /^[1-9]\d{5}$/.test(value.replace(/\s/g, '')) ? { value: value.replace(/\s/g, '') } : bad('A PIN code has 6 digits, for example 452001.')
     case 'year': {
       const year = Number(value)
-      return /^\d{4}$/.test(value) && year >= 1920 && year <= now.getFullYear() ? { value } : bad('Write the year with 4 digits, for example 2019.')
+      return /^\d{4}$/.test(value) && year >= 1920 && year <= now.getFullYear() ? { value } : bad(year > now.getFullYear() ? 'This year is still to come. Example: 2019.' : 'Write the year with 4 digits, for example 2019.')
     }
     case 'number': {
       const n = Number(value)
@@ -139,7 +139,7 @@ export const checkDetail = (f: DetailField, raw: string, now = new Date()): { va
     }
     case 'amount': {
       const amount = parseAmount(value)
-      return amount && amount >= 1e5 && amount <= 1e10 ? { value: String(amount) } : bad(amount && amount < 1e5 ? 'Loans start at ₹1 lakh.' : 'Write the amount, for example 5 lakh or 500000.')
+      return amount && amount >= SMALLEST_LOAN && amount <= 1e10 ? { value: String(amount) } : bad(amount && amount < SMALLEST_LOAN ? TOO_SMALL : 'Write the amount, for example 5 lakh or 500000.')
     }
     default: {
       const max = f.kind === 'address' ? 400 : 120

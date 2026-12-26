@@ -168,7 +168,8 @@ export function CustomerApp({ whatsapp }: { whatsapp: string | null }) {
   const { steps } = view
   const index = steps.findIndex((s) => s.key === screen)
   const step = steps[index]
-  const after = (i: number) => go(steps[i + 1]?.key ?? SEND)
+  /** Straight to the end when nothing after it is open, for example after adding the one paper that was missing. */
+  const after = (i: number) => go(steps.slice(i + 1).some((s) => !s.done) ? steps[i + 1]!.key : SEND)
   const back = () => go(steps[(index < 0 ? steps.length : index) - 1]?.key ?? LIST)
   const waiting = uploads.list.filter((u) => u.status !== 'refused').length
   const finish = async () => {
@@ -240,6 +241,7 @@ function Confirm({ reason, secret, onOpen }: { reason: string; secret: () => str
       {reason ? <Notice className="mb-6">{reason}</Notice> : (
         <p className="mb-6">{SITE_NAME} has sent you this private page. First we make sure that it is really you.</p>
       )}
+      <StarNote className="mb-5" />
       <Field id="mobile" label="Your mobile number" help={`The number you gave ${SITE_NAME} for your loan enquiry.`} error={error} required>
         {(control) => (
           <Input
