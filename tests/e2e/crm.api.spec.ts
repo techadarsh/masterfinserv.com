@@ -82,7 +82,7 @@ test('staff give a lead to a team mate without learning more about them', async 
   }
   expect(await guess(`where[assignedTo.email][equals]=${email('mate')}`)).toBe(0)
   expect(await guess('where[assignedTo.role][equals]=staff')).toBe(0)
-  for (const sort of ['assignedTo.email', '-assignedTo.role', 'name,assignedTo.email'])
+  for (const sort of ['assignedTo.email', '-assignedTo.role', 'name,assignedTo.email', 'assignedTo__email'])
     expect((await as.staff.get(`/api/leads?sort=${sort}`)).status(), sort).toBe(400)
   expect((await as.staff.get('/api/leads?sort=-createdAt&limit=1')).status()).toBe(200)
 })

@@ -29,7 +29,8 @@ export const Leads: CollectionConfig = {
     defaultColumns: ['name', 'phone', 'loanProduct', 'amount', 'stage', 'followUpAt', 'createdAt'],
     listSearchableFields: ['name', 'phone', 'email', 'city'],
     hidden: hiddenUnless('admin', 'staff'),
-    description: 'People who asked for a loan. Treat their details as private.',
+    description:
+      'People who asked for a loan. Treat their details as private. A lead nobody has worked on for 24 months is deleted by itself, unless its follow-up date is still to come.',
     components: {
       listMenuItems: ['/components/admin/ExportLeads#ExportLeads'],
       views: { list: { Component: '/components/admin/leads/LeadsView#LeadsView' } },
@@ -116,12 +117,22 @@ export const Leads: CollectionConfig = {
               name: 'consent',
               label: 'Permission given',
               type: 'group',
-              admin: { description: 'Proof of what the person agreed to. Cannot be edited.' },
+              admin: { description: 'Proof of what the person agreed to. Only an admin can record that it was withdrawn.' },
               fields: [
                 system({ name: 'text', type: 'textarea' }),
                 system({ name: 'marketing', label: 'Agreed to receive offers', type: 'checkbox' }),
                 system({ name: 'marketingText', type: 'textarea' }),
                 system({ name: 'at', label: 'Time', type: 'date', admin: { date: { pickerAppearance: 'dayAndTime' } } }),
+                {
+                  name: 'withdrawnAt',
+                  label: 'Permission withdrawn on',
+                  type: 'date',
+                  access: { create: nobodyField, update: isAdminField },
+                  admin: {
+                    date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMM yyyy' },
+                    description: 'Fill in when the person asks us to stop, then close the lead. To erase their details, delete the lead.',
+                  },
+                },
                 {
                   name: 'ip',
                   label: 'Internet address',

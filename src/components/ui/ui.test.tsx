@@ -21,6 +21,12 @@ describe('Prose', () => {
     expect(to('posts', { slug: 'a' })).toContain('href="/blog/a"')
     expect(to('posts', 7)).toBe('<div class="prose max-w-[68ch]"><p>here</p></div>')
   })
+  it('keeps only the words of a link that could run a script', () => {
+    const to = (url: string) => html(link({ linkType: 'custom', url }))
+    for (const url of ['javascript:alert(1)', 'java\nscript:alert(1)', 'data:text/html,x', 'vbscript:x', '//evil.example'])
+      expect(to(url), url).toBe('<div class="prose max-w-[68ch]"><p>here</p></div>')
+    expect(to('https://cms.rbi.org.in')).toContain('href="https://cms.rbi.org.in"')
+  })
   it('renders every block the editor offers', () => {
     const block = (fields: object) => ({ type: 'block', fields })
     const out = html(

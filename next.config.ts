@@ -34,7 +34,8 @@ const csp = [
 const nextConfig: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
-  images: { localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/_next/static/media/**' }, { pathname: '/images/**' }] },
+  // No query strings: each one would be resized and stored again.
+  images: { localPatterns: ['/api/media/file/**', '/_next/static/media/**', '/images/**'].map((pathname) => ({ pathname, search: '' })) },
   outputFileTracingExcludes: {
     '/*': ['.env*', 'media/**', 'backups/**', 'docs/**', 'tests/**', 'src/**', '*.md', 'Dockerfile', '*.yml'],
   },

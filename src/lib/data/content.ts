@@ -12,6 +12,13 @@ export { CITY_PAGE_MIN_CHARS }
 type Slugged<T> = Omit<T, 'slug'> & { slug: string }
 const slugged = <T extends { slug?: string | null }>(doc: T): Slugged<T> => ({ ...doc, slug: doc.slug ?? '' })
 
+/**
+ * Looks an address up only when it is on the list. Every answer is stored on disk, so made-up addresses would
+ * otherwise fill it, one file each.
+ */
+const listed = async <T>(list: Promise<{ slug: string }[]>, slug: string, read: (slug: string) => Promise<T>): Promise<T | null> =>
+  (await list).some((entry) => entry.slug === slug) ? read(slug) : null
+
 const ALL = { pagination: false as const, sort: ['order', 'id'] }
 
 /* Loan types ------------------------------------------------------------------------------- */
@@ -93,7 +100,7 @@ const readProduct = cached(
 /** In preview this is the latest draft, so loan pages need nothing of their own for it. */
 export const getProduct = async (slug: string): Promise<ProductDetail | null> => {
   const draft = (await findDraft('loan-products', slug)) as LoanProduct | undefined
-  return draft ? toDetail(draft) : readProduct(slug)
+  return draft ? toDetail(draft) : listed(getProducts(), slug, readProduct)
 }
 
 /* Lenders ---------------------------------------------------------------------------------- */
@@ -277,7 +284,7 @@ export const getProductPosts = cached(
 )
 export const getPost = async (slug: string): Promise<PostDetail | null> => {
   const draft = (await findDraft('posts', slug)) as Post | undefined
-  return draft ? toPostDetail(draft) : readPost(slug)
+  return draft ? toPostDetail(draft) : listed(getPostSlugs(), slug, readPost)
 }
 
 /** All article links, for the sitemap. */
@@ -346,7 +353,7 @@ export const getTeam = cached('team', ['team', 'media'], async (): Promise<Autho
 
 export type PageView = Slugged<Page>
 
-export const getPage = cached(
+const readPage = cached(
   'page',
   ['pages', 'posts', 'loan-products', 'cities', 'media'],
   async (slug: string): Promise<PageView | null> => {
@@ -356,6 +363,8 @@ export const getPage = cached(
     return docs[0] ? slugged(docs[0]) : null
   },
 )
+
+export const getPage = (slug: string): Promise<PageView | null> => listed(getPages(), slug, readPage)
 
 export const getPages = cached(
   'pages',
@@ -401,8 +410,7 @@ export const getCities = cached('cities', ['cities'], async (): Promise<CitySumm
   }))
 })
 
-/** Null unless the page is switched on and has enough local text. */
-export const getCity = cached(
+const readCity = cached(
   'city',
   ['cities', 'loan-products', 'posts', 'pages', 'media'],
   async (slug: string): Promise<CityView | null> => {
@@ -412,6 +420,9 @@ export const getCity = cached(
     return docs[0] && cityHasPage(docs[0]) ? slugged(docs[0]) : null
   },
 )
+
+/** Null unless the page is switched on and has enough local text. */
+export const getCity = (slug: string): Promise<CityView | null> => listed(getCities(), slug, readCity)
 
 /* Redirects -------------------------------------------------------------------------------- */
 

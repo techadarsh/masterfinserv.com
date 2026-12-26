@@ -44,7 +44,7 @@ src/seed              seed runner + content/*.json
 | Site settings, enquiry form, calculators, SEO/tracking | full | read | none |
 | Leads | full + delete + CSV export | none | read, update, create |
 
-Only admins change `role`. The first user ever created becomes admin. Seed creates the admin from `ADMIN_EMAIL`/`ADMIN_PASSWORD`. Lockout: 5 attempts, 15 minutes. Local API calls made on behalf of a user pass `user` and `overrideAccess: false`.
+Only admins change `role`. The first user ever created becomes admin; in production only the seed can create it. Seed creates the admin from `ADMIN_EMAIL`/`ADMIN_PASSWORD` while there is none. Lockout: 5 attempts, 15 minutes. Local API calls made on behalf of a user pass `user` and `overrideAccess: false`.
 
 ## Content model
 Collections (all publishable ones use drafts, `schedulePublish`, slug, `order`, SEO group):
@@ -75,11 +75,12 @@ Globals:
 Empty content hides its section. The site never shows "coming soon", placeholder people, fake reviews or lorem ipsum.
 
 ## Leads and mini CRM
-`leads`: name, phone, email, city, loanProduct, amount, employmentType, monthlyIncome, message, answers (json for custom fields), stage (new, contacted, documents, submitted, approved, disbursed, closed), closedReason, priority, assignedTo, followUpAt, notes[] (text, author, at), activity[] (automatic, read only), disbursedAmount, disbursedOn, lender, source, pageUrl, utm{}, consent { text, marketing, at, ip }, ipHash.
+`leads`: name, phone, email, city, loanProduct, amount, employmentType, monthlyIncome, message, answers (json for custom fields), stage (new, contacted, documents, submitted, approved, disbursed, closed), closedReason, priority, assignedTo, followUpAt, notes[] (text, author, at), activity[] (automatic, read only), disbursedAmount, disbursedOn, lender, source, pageUrl, utm{}, consent { text, marketing, at, withdrawnAt, ip }, ipHash.
 
 - Views: kanban board and list toggle, dashboard (new today, follow-ups due, funnel, leads by loan type, last 30 days), lead page with one-tap Call and WhatsApp (templates).
 - Submit flow: server action > honeypot, minimum fill time, validation from the live form schema, whitelist, rate limit through Postgres (10 per ipHash per 10 minutes, since mobile networks share IPs) > create lead with `overrideAccess: true` > email notification when SMTP is set (never blocks or fails the submit) > success screen with a prefilled WhatsApp button.
 - Repeat phone within 7 days updates the open lead's activity rather than duplicating it.
+- Leads untouched for 24 months are deleted by the cron (`src/lib/leads/retention.ts`), unless a follow-up date is still to come.
 - CSV export: admin only, enforced on the endpoint, cells that start with `= + - @` are escaped.
 - Public form must never ask for PAN, Aadhaar, OTP, card or bank details.
 

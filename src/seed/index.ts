@@ -1,7 +1,7 @@
 /**
  * Loads starter content into the database. Safe to run again and again:
  *   pnpm seed            adds what is missing and updates what nobody has edited
- *   pnpm seed --force    also overwrites edited and re-creates deleted documents
+ *   pnpm seed --force    also overwrites edited and re-creates deleted documents, and the admin login of .env
  *   pnpm seed --dir <x>  reads JSON from another folder
  */
 import { createHash } from 'node:crypto'
@@ -14,6 +14,7 @@ import { getPayload, type CollectionSlug, type GlobalSlug, type Payload } from '
 import { MIN_PASSWORD } from '@/collections/Users'
 import { editor } from '@/fields/editor'
 import { slugify } from '@/lib/slug'
+import { ensureAdmin } from './admin'
 import { convertFields, type ConvertContext, type Json } from './convert'
 
 const args = process.argv.slice(2)
@@ -71,27 +72,14 @@ function load(name: string): unknown {
 }
 
 async function seedAdmin(payload: Payload): Promise<void> {
-  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase()
-  const password = process.env.ADMIN_PASSWORD
-  if (!email || !password) {
-    const { totalDocs } = await payload.count({ collection: 'users' })
-    if (!totalDocs)
-      warn('ADMIN_EMAIL and ADMIN_PASSWORD are not set and there is no login yet. Until one exists, ANYONE who opens /admin can become the admin.')
-    return
-  }
-  const { totalDocs } = await payload.count({ collection: 'users', where: { email: { equals: email } } })
-  if (totalDocs) return console.log(`Admin ${email}: already there, password not touched`)
-  if (password.length < MIN_PASSWORD) {
+  const result = await ensureAdmin(payload, process.env, FORCE)
+  if (result === 'created') console.log(`Admin ${process.env.ADMIN_EMAIL}: created`)
+  if (result === 'present') console.log('An admin login is already there, nothing changed')
+  if (result === 'no-login') warn('There is no admin login yet, and on a live server only this seed can make it. Set ADMIN_EMAIL and ADMIN_PASSWORD and run it again.')
+  if (result === 'short') {
     count.failed++
     problems.push(`ADMIN_PASSWORD needs at least ${MIN_PASSWORD} characters. Admin not created.`)
-    return
   }
-  await payload.create({
-    collection: 'users',
-    data: { email, password, name: process.env.ADMIN_NAME || 'Admin', role: 'admin' },
-    context,
-  })
-  console.log(`Admin ${email}: created`)
 }
 
 /** Uploads lender-logos/*.png|webp to media. lenders.json refers to them by file name. */

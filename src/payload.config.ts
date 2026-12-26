@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { s3Storage } from '@payloadcms/storage-s3'
-import { buildConfig } from 'payload'
+import { buildConfig, defaultLoggerOptions } from 'payload'
 import sharp from 'sharp'
 
 import { has, isAdmin } from '@/access/roles'
@@ -23,6 +23,7 @@ import { friendly } from '@/fields/friendly'
 import { AboutPage, HomePage, Navigation } from '@/globals/pages'
 import { Calculators, CrmSettings, EnquiryForm, SeoSettings, SiteSettings } from '@/globals/settings'
 import { isCronRequest } from '@/lib/cron'
+import { safeError } from '@/lib/safe-error'
 import { migrations } from '@/migrations'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -39,6 +40,8 @@ export default buildConfig({
   cors: origins,
   graphQL: { disable: true },
   telemetry: false,
+  // Database errors quote the values of the query, which can be a customer's details.
+  logger: { options: { serializers: { err: safeError } }, destination: defaultLoggerOptions },
   // Order here is the order in the menu.
   collections: [
     Leads,

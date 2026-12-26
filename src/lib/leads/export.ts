@@ -33,7 +33,8 @@ const COLUMNS: [string, (l: Lead) => unknown][] = [
   ['UTM medium', (l) => l.utm?.medium],
   ['UTM campaign', (l) => l.utm?.campaign],
   ['Consent time', (l) => l.consent?.at],
-  ['Agreed to offers', (l) => (l.consent?.marketing ? 'yes' : 'no')],
+  ['Agreed to offers', (l) => (l.consent?.marketing && !l.consent.withdrawnAt ? 'yes' : 'no')],
+  ['Permission withdrawn on', (l) => l.consent?.withdrawnAt],
   ['Notes', (l) => (l.notes ?? []).map((n) => `${n.author ?? ''}: ${n.text}`).join('\n')],
 ]
 

@@ -170,7 +170,7 @@ export interface UserAuthOperations {
   };
 }
 /**
- * People who asked for a loan. Treat their details as private.
+ * People who asked for a loan. Treat their details as private. A lead nobody has worked on for 24 months is deleted by itself, unless its follow-up date is still to come.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "leads".
@@ -207,13 +207,17 @@ export interface Lead {
     content?: string | null;
   };
   /**
-   * Proof of what the person agreed to. Cannot be edited.
+   * Proof of what the person agreed to. Only an admin can record that it was withdrawn.
    */
   consent?: {
     text?: string | null;
     marketing?: boolean | null;
     marketingText?: string | null;
     at?: string | null;
+    /**
+     * Fill in when the person asks us to stop, then close the lead. To erase their details, delete the lead.
+     */
+    withdrawnAt?: string | null;
     ip?: string | null;
   };
   ipHash?: string | null;
@@ -1093,6 +1097,7 @@ export interface LeadsSelect<T extends boolean = true> {
         marketing?: T;
         marketingText?: T;
         at?: T;
+        withdrawnAt?: T;
         ip?: T;
       };
   ipHash?: T;

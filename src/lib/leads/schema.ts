@@ -97,12 +97,14 @@ const EMAIL =
 // Control characters have no place in a name or a note, except new lines.
 const CONTROL = /[\u0000-\u0009\u000b-\u001f\u007f\u200b-\u200f\u202a-\u202e]/g
 
+export const withoutControls = (text: string): string => text.replace(CONTROL, ' ')
+
 export type Answers = Record<string, string | number>
 export type FieldErrors = Record<string, string>
 
 /** One field, one message. Used by the server for the verdict and by the page for early feedback. */
 export function checkField(field: EnquiryField, raw: string): { value?: string | number; error?: string } {
-  const value = raw.replace(/\r\n?/g, '\n').replace(CONTROL, ' ').trim()
+  const value = withoutControls(raw.replace(/\r\n?/g, '\n')).trim()
   if (!value) return field.required ? { error: `Please fill in: ${field.label}` } : {}
   if (value.length > LIMITS[field.type]) return { error: 'This is too long.' }
   switch (field.type) {

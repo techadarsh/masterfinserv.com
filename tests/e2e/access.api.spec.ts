@@ -125,6 +125,19 @@ test('staff cannot forge history or consent, or rewrite notes', async () => {
   expect(lead.notes).toHaveLength(1)
 })
 
+test('only an admin records that permission was withdrawn', async () => {
+  const url = `/api/leads/${leadId}`
+  const consent = { withdrawnAt: '2026-12-26T00:00:00.000Z' }
+  expect((await (await as.staff.patch(url, { data: { consent } })).json()).doc.consent.withdrawnAt).toBeNull()
+  expect((await (await as.admin.patch(url, { data: { consent } })).json()).doc.consent.withdrawnAt).toBe(consent.withdrawnAt)
+})
+
+test('pictures are not resized again for every made-up query', async () => {
+  const size = (path: string) => as.anon.get(`/_next/image?url=${encodeURIComponent(path)}&w=640&q=75`)
+  expect((await size('/images/icon-512.png')).status()).toBe(200)
+  expect((await size('/images/icon-512.png?a=1')).status()).toBe(400)
+})
+
 test('admin exports leads and formulas are disarmed', async () => {
   const res = await as.admin.get('/api/leads/export-csv')
   expect(res.status()).toBe(200)
