@@ -8,7 +8,7 @@ Marketing + lead generation site for a pan-India loan facilitator (DSA, sole pro
 - Everything the owner may want to change is editable in `/admin`.
 - Mobile-first public site; tablet-friendly admin.
 
-Not in v1: Hindi, WhatsApp Business API, online applications, document upload, personalised or ranked lender offers.
+Not in v1: Hindi, WhatsApp Business API, personalised or ranked lender offers. Documents are collected only through staff-made links: see SECURE-DOCUMENTS.md.
 
 ## Stack
 Next.js 16.5.3 (App Router), React 19.3.1, Payload 3.97.0 (every `@payloadcms/*` identical), Postgres 16, Tailwind 4.3.5, TypeScript 5.9.3, sharp 0.35.6, graphql ^16, pnpm 10, Node 22.23.5+ or 24. One app, one process. Exact pins, no `^`, for next/react/payload.
@@ -84,7 +84,7 @@ Empty content hides its section. The site never shows "coming soon", placeholder
 - Repeat phone within 7 days updates the open lead's activity rather than duplicating it.
 - Leads untouched for 24 months are deleted by the cron (`src/lib/leads/retention.ts`), unless a follow-up date is still to come.
 - CSV export: admin only, enforced on the endpoint, cells that start with `= + - @` are escaped.
-- Public form must never ask for PAN, Aadhaar, OTP, card or bank details.
+- The public enquiry form never asks for PAN, Aadhaar, OTP, card or bank details. Identity papers go only through a staff-made link (SECURE-DOCUMENTS.md).
 
 ## Routes
 `/`, `/loans`, `/loans/[slug]`, `/offers`, `/lenders`, `/calculators`, `/calculators/emi`, `/calculators/eligibility`, `/calculators/balance-transfer`, `/blog`, `/blog/[slug]`, `/blog/category/[slug]`, `/locations`, `/locations/[slug]`, `/about`, `/contact`, `/apply`, `/grievance-redressal`, legal pages at `/privacy-policy`, `/terms-of-use`, `/disclaimer` via `/[slug]`, `sitemap.xml`, `robots.txt`, branded 404 and error pages.
