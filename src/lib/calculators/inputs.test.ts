@@ -20,14 +20,14 @@ const loans = loanPresets([
 describe('the worked examples on the pages', () => {
   it('EMI', () => {
     const s = emiExample()
-    expect([s.emi, s.totalPayment, s.totalInterest].map(Math.round)).toEqual([13414, 643860, 143860])
+    expect([s.emi, s.totalPayment, s.totalInterest].map(Math.round)).toEqual([12679, 608587, 108587])
     // First month, as the page explains it.
-    expect(Math.round((EMI_EXAMPLE.amount * EMI_EXAMPLE.rate) / 1200)).toBe(5417)
-    expect(Math.round(s.emi - (EMI_EXAMPLE.amount * EMI_EXAMPLE.rate) / 1200)).toBe(7997)
+    expect(Math.round((EMI_EXAMPLE.amount * EMI_EXAMPLE.rate) / 1200)).toBe(4163)
+    expect(Math.round(s.emi - (EMI_EXAMPLE.amount * EMI_EXAMPLE.rate) / 1200)).toBe(8516)
   })
   it('eligibility', () => {
     const r = eligibility(ELIGIBILITY_EXAMPLE)
-    expect([r.maxEmi, Math.round(r.amount)]).toEqual([27500, 1236264])
+    expect([r.maxEmi, Math.round(r.amount)]).toEqual([27500, 1294597])
   })
   it('balance transfer', () => {
     const r = balanceTransfer(TRANSFER_EXAMPLE)
@@ -38,13 +38,13 @@ describe('the worked examples on the pages', () => {
 
 describe('reading the address', () => {
   it('uses defaults when empty or nonsense', () => {
-    const plain = { loan: '', amount: 500000, rate: 13, months: 48 }
+    const plain = { loan: '', amount: 500000, rate: 9.99, months: 48 }
     expect(emiValues(emiR, loans, {})).toEqual(plain)
     expect(emiValues(emiR, loans, { amount: '', rate: 'abc', months: '-4', loan: 'nope' })).toEqual(plain)
   })
   it('takes the loan type’s figures, then the address over them, inside the ranges', () => {
     expect(emiValues(emiR, loans, { loan: 'loan-against-property' })).toMatchObject({ amount: 3000000, rate: 11, months: 120 })
-    expect(emiValues(emiR, loans, { amount: '999999999999', rate: '0', months: '9999' })).toMatchObject({ amount: 50000000, rate: 7, months: 360 })
+    expect(emiValues(emiR, loans, { amount: '999999999999', rate: '0', months: '9999' })).toMatchObject({ amount: 150000000, rate: 7, months: 360 })
     expect(emiValues(emiR, loans, { amount: '10 lakh', rate: '10.5' })).toMatchObject({ amount: 1000000, rate: 10.5 })
   })
   it('allows a 0% rate when the panel does', () => {

@@ -4,6 +4,7 @@
 .ccr
 node_modules
 media
+private-documents
 backups
 deploy
 dist

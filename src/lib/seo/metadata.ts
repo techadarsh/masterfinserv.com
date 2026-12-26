@@ -25,7 +25,7 @@ type PageMeta = {
   meta?: MetaGroup
   /** A picture that belongs to the page, such as an article cover. */
   image?: Media | null
-  /** Do not add "| Master FinServe". */
+  /** Do not add "| Master FinServ". */
   fullTitle?: boolean
   noIndex?: boolean
   article?: { publishedAt?: string | null; updatedAt?: string | null; author?: string | null }
@@ -45,12 +45,12 @@ export async function buildMetadata({
   const seo = await getSeo()
   // Fixed pages (lists, calculators, contact) are worded in Settings > Google.
   const fixed = seo.pages?.find((p) => p.path === path)
-  const pageTitle = meta?.title || fixed?.title || title || seo.defaultTitle || 'Master FinServe'
+  const pageTitle = meta?.title || fixed?.title || title || seo.defaultTitle || 'Master FinServ'
   const about = meta?.description || fixed?.description || description || seo.defaultDescription || undefined
   const own = meta?.image && typeof meta.image === 'object' ? meta.image : null
   const picture = ogImage(own) ??
     ogImage(image) ??
-    ogImage(seo.ogImage) ?? { url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: 'Master FinServe, loan facilitator' }
+    ogImage(seo.ogImage) ?? { url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: 'Master FinServ, loan facilitator' }
   return {
     title: fullTitle ? { absolute: pageTitle } : pageTitle,
     description: about,
@@ -65,7 +65,7 @@ export async function buildMetadata({
       title: pageTitle,
       description: about,
       url: absoluteUrl(path),
-      siteName: 'Master FinServe',
+      siteName: 'Master FinServ',
       locale: 'en_IN',
       images: [picture],
       ...(article && {

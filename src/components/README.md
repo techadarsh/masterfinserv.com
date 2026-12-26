@@ -3,7 +3,7 @@
 Look and rules: `docs/ARCHITECTURE.md`, "Design direction" and "Compliance rules". Tokens are in `src/app/(frontend)/globals.css`.
 
 - `brand/` logo and guilloche. `ui/` small parts. `site/` header, footer, enquiry form. `sections/` home page blocks.
-- Everything is a server component except `RangeField`, `EnquiryForm`, `FillSentence`, `MobileMenu`, `NavLink`, `Analytics`. Keep it so: Next and React alone are about 135 kB of script.
+- Everything is a server component except `RangeField`, `EnquiryForm`, `FillSentence`, `MobileMenu`, `NavLink`, `Analytics`, `OfferStrip`. Keep it so: Next and React alone are about 135 kB of script.
 - Parts that take data return nothing when it is empty. Do not add "coming soon".
 
 ## Tokens
@@ -43,7 +43,7 @@ export const generateMetadata = () => buildMetadata({ path: '/loans', title: 'Lo
 `RangeField` formats: `amount` (reads "10 lakh"), `percent`, `months`, `number`. The parent keeps the value.
 
 ## Ready to use on other pages
-`sections/OfferCoupon` (offer), `sections/PostList` (posts), `sections/Lenders` → `LenderGrid`, `sections/Testimonials` → `TestimonialList`, `sections/EnquiryPanel`, `site/contact` → `contactLinks(settings)`, `showPhone`.
+`sections/OfferCoupon` (offer; `OfferStrip` is its one-line form at the top of the hero), `sections/PostList` (posts), `sections/Lenders` → `LenderGrid`, `sections/Testimonials` → `TestimonialList`, `sections/EnquiryPanel`, `site/contact` → `contactLinks(settings)`, `showPhone`.
 
 ## Enquiry form
 Link to it with values: `/apply?loan=home-loan&amount=20&unit=lakh&years=15&city=Indore` (`amount=2000000` works too).

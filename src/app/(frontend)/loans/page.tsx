@@ -17,7 +17,7 @@ export const generateMetadata = (): Promise<Metadata> =>
 const GROUPS: { heading: string; icons: string[] }[] = [
   {
     heading: 'For you',
-    icons: ['personal-loan', 'home-loan', 'car-loan', 'two-wheeler-loan', 'education-loan', 'balance-transfer', 'credit-card'],
+    icons: ['personal-loan', 'home-loan', 'car-loan', 'education-loan', 'balance-transfer', 'credit-card'],
   },
   { heading: 'For your business or practice', icons: ['business-loan', 'working-capital', 'machinery-loan', 'doctor-loan'] },
   { heading: 'Against something you own', icons: ['loan-against-property', 'gold-loan'] },

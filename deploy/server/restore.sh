@@ -1,20 +1,29 @@
 #!/usr/bin/env bash
-# Puts a backup back. REPLACES the current database (and adds the uploads, if given). Takes a fresh backup first.
-#   ./restore.sh --yes backups/db-....dump [backups/media-....tar.gz]
+# Puts a backup back. REPLACES the current database (and adds the uploads and documents, if given). Takes a fresh backup first.
+#   ./restore.sh --yes backups/db-....dump [backups/media-....tar.gz] [backups/documents-....tar]
+# Documents open only with the DOCUMENTS_KEY that was in .env when they came in.
 set -euo pipefail
 # shellcheck source=lib.sh
 source "$(dirname "$(readlink -f "$0")")/lib.sh"
 require_setup
-[[ ${1:-} == --yes ]] || die "this replaces the live data. Run: ./restore.sh --yes <db file> [media file]"
+[[ ${1:-} == --yes ]] || die "this replaces the live data. Run: ./restore.sh --yes <db file> [media file] [documents file]"
 db=${2:?give the database backup file}
-media=${3:-}
 [[ -f $db ]] || die "no such file: $db"
-[[ -z $media || -f $media ]] || die "no such file: $media"
+media='' documents=''
+for f in "${@:3}"; do
+  [[ -f $f ]] || die "no such file: $f"
+  case $(basename "$f") in
+  media-*.tar.gz) media=$f ;;
+  documents-*.tar) documents=$f ;;
+  *) die "not a backup of uploads or documents: $f" ;;
+  esac
+done
 take_lock 900
 
 # Reads both files to the end before anything is changed.
 compose exec -T db pg_restore -f /dev/null <"$db" || die "$db is not a complete database backup"
 [[ -z $media ]] || gzip -t "$media" || die "$media is damaged"
+[[ -z $documents ]] || tar -tf "$documents" >/dev/null || die "$documents is damaged"
 
 "$APP_DIR/backup.sh"
 
@@ -35,6 +44,10 @@ log "database restored from $db"
 if [[ -n $media ]]; then
   compose run --rm --no-deps -T --entrypoint tar app -C /app -xzf - media <"$media"
   log "uploads restored from $media"
+fi
+if [[ -n $documents ]]; then
+  compose run --rm --no-deps -T --entrypoint tar app -C /app -xf - private-documents <"$documents"
+  log "documents restored from $documents"
 fi
 
 trap - EXIT

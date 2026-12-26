@@ -63,9 +63,16 @@ test('unknown slugs and cities without a page are 404', async ({ request }) => {
     expect((await request.get(path)).status(), path).toBe(404)
 })
 
-test('the offer above ₹15 lakh stays off loans that never reach it', async ({ request }) => {
-  const offer = 'Zero processing fee on loans above'
+test('the personal loan offer shows on its loan only', async ({ request }) => {
+  const offer = 'Zero processing fee on personal loans above'
   const text = async (slug: string) => (await request.get(`/loans/${slug}`)).text()
-  for (const slug of ['home-loan', 'loan-against-property']) expect(await text(slug), slug).toContain(offer)
-  for (const slug of ['two-wheeler-loan', 'car-loan', 'credit-card']) expect(await text(slug), slug).not.toContain(offer)
+  expect(await text('personal-loan')).toContain(offer)
+  for (const slug of ['home-loan', 'business-loan', 'car-loan']) expect(await text(slug), slug).not.toContain(offer)
+})
+
+test('a retired loan type sends its old address to the list of loans', async ({ request }) => {
+  const res = await request.get('/loans/two-wheeler-loan', { maxRedirects: 0 })
+  expect(res.status()).toBe(308)
+  expect(res.headers().location).toBe('/loans')
+  expect(await (await request.get('/sitemap.xml')).text()).not.toContain('two-wheeler')
 })

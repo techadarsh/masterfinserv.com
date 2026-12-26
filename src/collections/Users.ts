@@ -1,5 +1,7 @@
 import { APIError, type CollectionConfig, type PayloadRequest } from 'payload'
 import { has, hiddenUnless, isAdmin, isAdminField } from '@/access/roles'
+import { forgetUser } from '@/lib/documents/hooks'
+import { authenticatorEndpoints } from '@/lib/documents/stepup'
 
 export const MIN_PASSWORD = 10
 
@@ -44,7 +46,9 @@ export const Users: CollectionConfig = {
     update: ({ req }) =>
       has(req.user, 'admin') ? true : req.user ? { id: { equals: req.user.id } } : false,
   },
+  endpoints: authenticatorEndpoints,
   hooks: {
+    afterDelete: [forgetUser],
     beforeValidate: [
       ({ data }) => {
         const password = (data as { password?: unknown } | undefined)?.password
@@ -104,5 +108,6 @@ export const Users: CollectionConfig = {
       admin: { description: 'Untick when someone leaves. Their name stays on old leads, and new leads cannot be given to them.' },
       access: { create: isAdminField, update: isAdminField },
     },
+    { name: 'authenticator', type: 'ui', admin: { disableListColumn: true, components: { Field: '/components/admin/documents/TeamAuthenticator#TeamAuthenticator' } } },
   ],
 }

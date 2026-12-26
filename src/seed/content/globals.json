@@ -1,7 +1,7 @@
 {
   "site-settings": {
     "business": {
-      "name": "Master FinServe",
+      "name": "Master FinServ",
       "legalType": "Proprietorship",
       "owner": "Kamal Rathore",
       "foundedYear": 2016,
@@ -10,7 +10,7 @@
     "contact": {
       "phone": "9406868025",
       "whatsapp": "9406868025",
-      "defaultMessage": "Hello Master FinServe, I want to ask about a loan.",
+      "defaultMessage": "Hello Master FinServ, I want to ask about a loan.",
       "email": "kamal.rathor1506@gmail.com",
       "address": null,
       "mapsUrl": null,
@@ -50,7 +50,7 @@
       "resolveDays": 15
     },
     "compliance": {
-      "disclaimer": "Master FinServe is a loan facilitator (DSA), not a bank, NBFC or lender. The lender decides approval, amount, interest rate, fees and tenure. Rates and figures shown are indicative and may change.",
+      "disclaimer": "Master FinServ is a loan facilitator (DSA), not a bank, NBFC or lender. The lender decides approval, amount, interest rate, fees and tenure. Rates and figures shown are indicative and may change.",
       "fraudWarning": "We never ask for OTP, PIN, password, card details or advance payment.",
       "showCommissionDisclosure": false,
       "commissionDisclosure": "We charge customers no fee. We may receive commission from lenders."
@@ -71,7 +71,7 @@
         "sentence": "I need a [loan] of [amount] for [years]",
         "ctaLabel": "Check eligibility",
         "secondaryCtaLabel": "Ask on WhatsApp",
-        "note": "The EMI is an estimate at an assumed rate."
+        "note": "The EMI is an estimate at the starting rate."
       },
       {
         "blockType": "trustStats",
@@ -110,12 +110,6 @@
             "linkLabel": "Doctor loan details"
           }
         ]
-      },
-      {
-        "blockType": "offers",
-        "enabled": true,
-        "heading": "Current offers",
-        "body": "Each offer has conditions. Read them and confirm before you apply."
       },
       {
         "blockType": "process",
@@ -176,7 +170,7 @@
         "enabled": true,
         "heading": "Lenders we work with",
         "body": "The lender for your file depends on your profile, city and loan type.",
-        "linkLabel": "See lenders"
+        "linkLabel": "See all lenders"
       },
       {
         "blockType": "testimonials",
@@ -214,10 +208,10 @@
   "about-page": {
     "intro": "We help people across India apply to banks and NBFCs. The lender decides, and we charge you no fee.",
     "meta": {
-      "title": "About Master FinServe",
-      "description": "Who runs Master FinServe, what a loan facilitator (DSA) does, how we work and what we never ask you for."
+      "title": "About Master FinServ",
+      "description": "Who runs Master FinServ, what a loan facilitator (DSA) does, how we work and what we never ask you for."
     },
-    "story": "## Who we are\n\nMaster FinServe is a loan facilitation business run as a proprietorship by Kamal Rathore. We have been arranging loans since 2016. We are a Direct Selling Agent (DSA), which means we help you apply. The bank or NBFC gives the loan and takes the decision.\n\n## What we do\n\nPeople usually come to us with a plain problem: stock to buy, a clinic to open, a house to finish, a costly loan to replace, or an application that was turned down. We ask how you earn and what you already repay, tell you which documents are needed, and follow the file with the lender.\n\n## So far\n\nWe have arranged more than 5,000 loans, worth over ₹200 crore, for more than 2,000 happy customers. We work with over 50 lenders.\n\n## How we work\n\n- We charge customers no fee.\n- We do not promise approval or a rate, because neither is ours to give.\n- We never ask for OTP, PIN, password, card details or advance payment.\n- We call between 9 am and 7 pm.\n- If something goes wrong, there is a named [grievance officer](/grievance-redressal).",
+    "story": "## Who we are\n\nMaster FinServ is a loan facilitation business run as a proprietorship by Kamal Rathore. We have been arranging loans since 2016. We are a Direct Selling Agent (DSA), which means we help you apply. The bank or NBFC gives the loan and takes the decision.\n\n## What we do\n\nPeople usually come to us with a plain problem: stock to buy, a clinic to open, a house to finish, a costly loan to replace, or an application that was turned down. We ask how you earn and what you already repay, tell you which documents are needed, and follow the file with the lender.\n\n## So far\n\nWe have arranged more than 5,000 loans, worth over ₹200 crore, for more than 2,000 happy customers. We work with over 50 lenders.\n\n## How we work\n\n- We charge customers no fee.\n- We do not promise approval or a rate, because neither is ours to give.\n- We never ask for OTP, PIN, password, card details or advance payment.\n- We call between 9 am and 7 pm.\n- If something goes wrong, there is a named [grievance officer](/grievance-redressal).",
     "photos": [],
     "awards": [],
     "videos": []
@@ -386,10 +380,6 @@
                 "label": "Car loan"
               },
               {
-                "value": "two-wheeler-loan",
-                "label": "Two-wheeler loan"
-              },
-              {
                 "value": "education-loan",
                 "label": "Education loan"
               },
@@ -423,7 +413,7 @@
             "width": "half",
             "mapsTo": "amount",
             "placeholder": "For example 10,00,000",
-            "help": "For a credit card, enter the limit you hope for."
+            "help": "Loans start at ₹1 lakh. For a credit card, enter the limit you hope for."
           },
           {
             "key": "city",
@@ -498,12 +488,12 @@
         ]
       }
     ],
-    "consentText": "I am 18 or older. I agree that Master FinServe may collect the details in this form and contact me by phone, SMS, WhatsApp and email about this loan enquiry, and may share them with lenders to check eligibility. I have read the Privacy Policy and Terms of Use. I can withdraw consent at any time by writing to kamal.rathor99@gmail.com or replying STOP.",
+    "consentText": "I am 18 or older. I agree that Master FinServ may collect the details in this form and contact me by phone, SMS, WhatsApp and email about this loan enquiry, and may share them with lenders to check eligibility. I have read the Privacy Policy and Terms of Use. I can withdraw consent at any time by writing to kamal.rathor99@gmail.com or replying STOP.",
     "marketingConsentText": "I also agree to receive offers about other loan products. I can opt out at any time.",
     "submitLabel": "Send enquiry",
     "successTitle": "Your enquiry has reached us",
     "successMessage": "Thank you. We will call you between 9 am and 7 pm. You can also send us a WhatsApp message now. Do not pay anyone for this enquiry and never share an OTP or PIN.",
-    "autoReply": "Thank you for your enquiry to Master FinServe. We will call you within our calling hours, 9 am to 7 pm. We charge you no fee and never ask for OTP, PIN, password, card details or advance payment.",
+    "autoReply": "Thank you for your enquiry to Master FinServ. We will call you within our calling hours, 9 am to 7 pm. We charge you no fee and never ask for OTP, PIN, password, card details or advance payment.",
     "notifyEmails": [
       "kamal.rathor1506@gmail.com"
     ]
@@ -512,8 +502,8 @@
     "emi": {
       "enabled": true,
       "amount": {
-        "min": 50000,
-        "max": 50000000,
+        "min": 100000,
+        "max": 150000000,
         "step": 10000,
         "default": 500000
       },
@@ -521,7 +511,7 @@
         "min": 7,
         "max": 36,
         "step": 0.05,
-        "default": 13
+        "default": 9.99
       },
       "months": {
         "min": 6,
@@ -549,7 +539,7 @@
         "min": 7,
         "max": 30,
         "step": 0.05,
-        "default": 13
+        "default": 9.99
       },
       "months": {
         "min": 12,
@@ -589,7 +579,7 @@
       "enabled": true,
       "amount": {
         "min": 100000,
-        "max": 50000000,
+        "max": 150000000,
         "step": 10000,
         "default": 800000
       },
@@ -646,8 +636,8 @@
     }
   },
   "seo-settings": {
-    "titleTemplate": "%s | Master FinServe",
-    "defaultTitle": "Master FinServe: loan help across India",
+    "titleTemplate": "%s | Master FinServ",
+    "defaultTitle": "Master FinServ: loan help across India",
     "defaultDescription": "Loan facilitator since 2016. Personal, business and property loans with banks and NBFCs. No fee to customers. The lender decides.",
     "ogImage": null,
     "targetKeywords": [
@@ -812,11 +802,6 @@
         "note": "Product page"
       },
       {
-        "keyword": "two wheeler loan documents",
-        "page": "/loans/two-wheeler-loan",
-        "note": "Product page"
-      },
-      {
         "keyword": "education loan consultant",
         "page": "/loans/education-loan",
         "note": "Product page"
@@ -944,7 +929,7 @@
     "whatsappTemplates": [
       {
         "name": "First reply",
-        "message": "Hello {name}, this is Master FinServe. We got your enquiry about a {loan}. When is a good time to call you between 9 am and 7 pm?"
+        "message": "Hello {name}, this is Master FinServ. We got your enquiry about a {loan}. When is a good time to call you between 9 am and 7 pm?"
       },
       {
         "name": "Missed call",

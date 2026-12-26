@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { emiExample, EMI_EXAMPLE as ex, emiValues, type EmiRanges, type Query } from '@/lib/calculators/inputs'
-import { formatINR, formatPercent } from '@/lib/format'
+import { formatINR, formatPercent, startingRateNote } from '@/lib/format'
 import { buildMetadata } from '@/lib/seo'
 import { CalculatorPage, Formula, loadCalculator } from '../_components/page'
 import { EmiCalculator } from './EmiCalculator'
@@ -40,8 +40,9 @@ export default async function EmiPage({ searchParams }: { searchParams: Promise<
           </p>
           <h3>A worked example</h3>
           <p>
-            Borrow {rupees(ex.amount)} at {formatPercent(ex.rate)} a year for {ex.months} months. The monthly rate is{' '}
-            {ex.rate} ÷ 1200 = 0.010833. The formula gives an EMI of <strong>{rupees(sum.emi)}</strong>. Over{' '}
+            Borrow {rupees(ex.amount)} at {formatPercent(ex.rate)} a year for {ex.months} months.{' '}
+            {startingRateNote(ex.rate, loans.find((l) => l.slug === 'personal-loan'))} The monthly rate is{' '}
+            {ex.rate} ÷ 1200 = {(ex.rate / 1200).toFixed(6)}. The formula gives an EMI of <strong>{rupees(sum.emi)}</strong>. Over{' '}
             {ex.months} months you pay {rupees(sum.totalPayment)}, of which {rupees(sum.totalInterest)} is interest.
           </p>
           <p>

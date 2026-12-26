@@ -3,13 +3,13 @@ import { RateNote } from '@/components/ui/RateNote'
 import { RuledTable } from '@/components/ui/RuledTable'
 import { Section } from '@/components/ui/Section'
 import { SiteLink } from '@/components/ui/SiteLink'
-import { getCalculators, type HomeSectionOf } from '@/lib/data'
+import { getCalculators, getProducts, type HomeSectionOf } from '@/lib/data'
 import { loanSummary } from '@/lib/calculators'
-import { formatINR, formatLakhCrore, formatMonths, formatPercent } from '@/lib/format'
+import { formatINR, formatLakhCrore, formatMonths, formatPercent, startingRateNote } from '@/lib/format'
 
 /** Shows one real sum, what a longer loan costs, and leads on to the calculators. */
 export async function Calculators({ section }: { section: HomeSectionOf<'calculators'> }) {
-  const calc = await getCalculators()
+  const [calc, products] = await Promise.all([getCalculators(), getProducts()])
   const tools = [
     calc.emi?.enabled && { href: '/calculators/emi', title: 'EMI calculator', text: 'Monthly payment and total interest for any amount.' },
     calc.eligibility?.enabled && { href: '/calculators/eligibility', title: 'Eligibility calculator', text: 'A rough idea of how much your income can support.' },
@@ -23,6 +23,7 @@ export async function Calculators({ section }: { section: HomeSectionOf<'calcula
   const periods = start
     ? [start - 24, start - 12, start, start + 12].filter((m) => m >= 12 && m >= calc.emi.months.min && m <= calc.emi.months.max)
     : []
+  const starting = rate ? startingRateNote(rate, products.find((p) => p.slug === 'personal-loan')) : ''
   return (
     <Section heading={section.heading} body={section.body} tone="wash">
       <div className="grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16">
@@ -40,7 +41,7 @@ export async function Calculators({ section }: { section: HomeSectionOf<'calcula
               className="[&_tr]:border-line/50"
             />
             <RateNote asOf={calc.updatedAt} className="mt-4">
-              Assumes {formatPercent(rate)} a year. {calc.emi.disclaimer}
+              {starting || `Assumes ${formatPercent(rate)} a year.`} {calc.emi.disclaimer}
             </RateNote>
           </div>
         ) : null}

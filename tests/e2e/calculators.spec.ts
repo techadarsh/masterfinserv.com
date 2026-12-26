@@ -31,13 +31,13 @@ test.describe('without JavaScript', () => {
 
   test('the server shows a real result, and the form works', async ({ page }) => {
     await page.goto('/calculators/emi')
-    await expect(panel(page)).toContainText('₹13,414')
+    await expect(panel(page)).toContainText('₹12,679')
     await expect(page.getByRole('slider')).toHaveCount(0)
     await box(page, 'Loan amount').fill('10 lakh')
     // "force" because Playwright cannot measure movement when scripts are off.
     await page.getByRole('button', { name: 'Calculate' }).click({ force: true })
     await expect(page).toHaveURL(/amount=10\+lakh/)
-    await expect(panel(page)).toContainText('₹26,827')
+    await expect(panel(page)).toContainText('₹25,358')
   })
 })
 
@@ -46,7 +46,7 @@ test('EMI: typing, the address, the schedule and the way to the form', async ({ 
   await type(page, 'Loan amount', '12 lakh')
   await expect(box(page, 'Loan amount')).toHaveValue('12,00,000')
   await expect(panel(page)).toContainText('₹12 lakh over 4 years')
-  await expect(page).toHaveURL(/amount=1200000&rate=13&months=48/)
+  await expect(page).toHaveURL(/amount=1200000&rate=9\.99&months=48/)
   await expect(page.getByRole('status')).toContainText('EMI ₹')
 
   const year = page.getByRole('button', { name: 'Year 1' })
@@ -76,7 +76,7 @@ test('EMI: loan type figures, limits and empty input', async ({ page }) => {
   await expect(box(page, 'Interest rate a year')).toHaveValue('7')
   await type(page, 'Loan amount', '999 crore')
   await type(page, 'Time to repay', '9999')
-  await expect(box(page, 'Loan amount')).toHaveValue('5,00,00,000')
+  await expect(box(page, 'Loan amount')).toHaveValue('15,00,00,000')
   await expect(box(page, 'Time to repay')).toHaveValue('360')
   await expect(page.getByRole('button', { name: 'Year 30' })).toBeVisible()
   await page.setViewportSize({ width: 360, height: 740 })
@@ -91,15 +91,15 @@ test('sliders work with the keyboard and a tap', async ({ page, hasTouch }) => {
   await page.keyboard.press('ArrowRight')
   await expect(box(page, 'Loan amount')).toHaveValue('5,10,000')
   await page.keyboard.press('End')
-  await expect(box(page, 'Loan amount')).toHaveValue('5,00,00,000')
+  await expect(box(page, 'Loan amount')).toHaveValue('15,00,00,000')
   await page.keyboard.press('Home')
-  await expect(box(page, 'Loan amount')).toHaveValue('50,000')
-  await expect(amount).toHaveAttribute('aria-valuetext', '₹50,000')
+  await expect(box(page, 'Loan amount')).toHaveValue('1,00,000')
+  await expect(amount).toHaveAttribute('aria-valuetext', '₹1 lakh')
 
   const rate = slider(page, 'Interest rate a year')
   await rate.focus()
   await page.keyboard.press('ArrowRight')
-  await expect(box(page, 'Interest rate a year')).toHaveValue('13.05')
+  await expect(box(page, 'Interest rate a year')).toHaveValue('10.05')
 
   const months = slider(page, 'Time to repay')
   const at = (await months.boundingBox())!

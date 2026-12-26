@@ -14,7 +14,6 @@ export const LOAN_ICONS = [
   { label: 'Doctor loan', value: 'doctor-loan' },
   { label: 'Home loan', value: 'home-loan' },
   { label: 'Car loan', value: 'car-loan' },
-  { label: 'Two-wheeler loan', value: 'two-wheeler-loan' },
   { label: 'Education loan', value: 'education-loan' },
   { label: 'Gold loan', value: 'gold-loan' },
   { label: 'Balance transfer', value: 'balance-transfer' },

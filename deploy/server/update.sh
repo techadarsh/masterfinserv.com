@@ -159,6 +159,15 @@ if [[ -n $files ]]; then
   done
 fi
 cp "$APP_DIR/compose.yml" "$state/compose-$target.yml"
+# A new version can need a new setting. The site already runs without it; only that feature waits.
+if [[ ${1:-} != --rollback ]]; then
+  before=$(sha256sum <"$ENV_FILE")
+  if ! "$APP_DIR/init-env.sh"; then
+    log "a setting is still missing, see above. The site runs without it"
+  elif [[ $before != "$(sha256sum <"$ENV_FILE")" ]]; then
+    if ! { compose up -d --no-deps app && wait_healthy; }; then log "the restart with the new setting failed: docker compose logs app"; fi
+  fi
+fi
 if [[ ${1:-} == --rollback ]]; then
   rm -f "$state/archive.sha256" # so that the next ./update.sh installs the newest again
 else

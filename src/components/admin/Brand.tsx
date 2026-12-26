@@ -17,7 +17,7 @@ export function BrandIcon() {
 export function NavBrand() {
   return (
     <div className="mf-nav-brand">
-      <Link href="/admin" prefetch={false} aria-label="Master FinServe, home">
+      <Link href="/admin" prefetch={false} aria-label="Master FinServ, home">
         <Logo />
       </Link>
       <Link href="/admin" prefetch={false} className="mf-nav-home">

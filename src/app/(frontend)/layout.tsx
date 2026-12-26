@@ -41,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(siteUrl()),
     robots: siteIndexable() ? undefined : { index: false, follow: false },
-    title: { default: seo.defaultTitle || 'Master FinServe', template: seo.titleTemplate || '%s | Master FinServe' },
+    title: { default: seo.defaultTitle || 'Master FinServ', template: seo.titleTemplate || '%s | Master FinServ' },
     description: seo.defaultDescription || undefined,
     verification: {
       google: seo.googleVerification || undefined,

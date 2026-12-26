@@ -13,6 +13,8 @@ export type LoanPreset = {
   name: string
   amount: number
   rate: number
+  rateMin: number | null
+  rateMax: number | null
   months: number
   amountMin: number | null
   amountMax: number | null
@@ -23,6 +25,8 @@ export type LoanPreset = {
 type Product = {
   slug: string
   name: string
+  rateMin?: number | null
+  rateMax?: number | null
   amountMin?: number | null
   amountMax?: number | null
   tenureMaxMonths?: number | null
@@ -37,6 +41,7 @@ export const loanPresets = (products: Product[]): LoanPreset[] =>
     if (!d?.amount || !d.rate || !d.months) return []
     return [{
       slug: p.slug, name: p.name, amount: d.amount, rate: d.rate, months: d.months,
+      rateMin: p.rateMin ?? null, rateMax: p.rateMax ?? null,
       amountMin: p.amountMin ?? null, amountMax: p.amountMax ?? null,
       maxMonths: p.tenureMaxMonths ?? null, asOf: p.ratesAsOf ?? null,
     }]
@@ -186,9 +191,9 @@ export function applyHref(loan: string, amount: number, months: number): string 
 }
 
 /* The worked examples printed under each calculator. Tests pin the figures. */
-export const EMI_EXAMPLE = { amount: 500_000, rate: 13, months: 48 }
+export const EMI_EXAMPLE = { amount: 500_000, rate: 9.99, months: 48 }
 export const emiExample = () => loanSummary(EMI_EXAMPLE.amount, EMI_EXAMPLE.rate, EMI_EXAMPLE.months)
-export const ELIGIBILITY_EXAMPLE = { income: 75_000, existingEmi: 10_000, annualRate: 12, months: 60, foir: 50 }
+export const ELIGIBILITY_EXAMPLE = { income: 75_000, existingEmi: 10_000, annualRate: 9.99, months: 60, foir: 50 }
 export const TRANSFER_EXAMPLE = {
   amount: 500_000, currentRate: 14, months: 60, emisPaid: 12, newRate: 11,
   foreclosurePercent: 3, processingFeePercent: 1, gstPercent: 18,

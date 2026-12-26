@@ -8,6 +8,7 @@ import sharp from 'sharp'
 
 import { has, isAdmin } from '@/access/roles'
 import { Cities } from '@/collections/Cities'
+import { documentCollections } from '@/collections/Documents'
 import { EnquiryAttempts, Leads } from '@/collections/Leads'
 import { Lenders } from '@/collections/Lenders'
 import { LoanProducts } from '@/collections/LoanProducts'
@@ -20,6 +21,7 @@ import { Categories, Posts } from '@/collections/Posts'
 import { Users } from '@/collections/Users'
 import { editor } from '@/fields/editor'
 import { friendly } from '@/fields/friendly'
+import { DocumentSettings } from '@/globals/documents'
 import { AboutPage, HomePage, Navigation } from '@/globals/pages'
 import { Calculators, CrmSettings, EnquiryForm, SeoSettings, SiteSettings } from '@/globals/settings'
 import { isCronRequest } from '@/lib/cron'
@@ -59,15 +61,16 @@ export default buildConfig({
     Offers,
     Users,
     EnquiryAttempts,
+    ...documentCollections,
   ].map(friendly),
-  globals: [HomePage, AboutPage, Navigation, SiteSettings, EnquiryForm, Calculators, SeoSettings, CrmSettings].map(friendly),
+  globals: [HomePage, AboutPage, Navigation, SiteSettings, EnquiryForm, Calculators, SeoSettings, CrmSettings, DocumentSettings].map(friendly),
   admin: {
     user: Users.slug,
     avatar: 'default',
     importMap: { baseDir: dirname },
     theme: 'light',
     dateFormat: 'd MMM yyyy, h:mm a',
-    meta: { titleSuffix: ' | Master FinServe admin', robots: 'noindex, nofollow', defaultOGImageType: 'off' },
+    meta: { titleSuffix: ' | Master FinServ admin', robots: 'noindex, nofollow', defaultOGImageType: 'off' },
     components: {
       graphics: { Logo: '/components/admin/Brand#LoginLogo', Icon: '/components/admin/Brand#BrandIcon' },
       beforeNavLinks: ['/components/admin/Brand#NavBrand'],
@@ -88,7 +91,7 @@ export default buildConfig({
   email: env.SMTP_HOST
     ? nodemailerAdapter({
         defaultFromAddress: env.EMAIL_FROM || env.SMTP_USER || '',
-        defaultFromName: env.EMAIL_FROM_NAME || 'Master FinServe',
+        defaultFromName: env.EMAIL_FROM_NAME || 'Master FinServ',
         // A mail server that is down must not stop the website from starting.
         skipVerify: true,
         transportOptions: {

@@ -3,16 +3,27 @@
 import { useState } from 'react'
 import { RangeField } from '@/components/ui/RangeField'
 import { loanSummary } from '@/lib/calculators'
-import { formatINR, formatLakhCrore, formatMonths, formatPercent } from '@/lib/format'
+import { formatINR, formatLakhCrore, formatMonths, formatPercent, startingRateNote } from '@/lib/format'
 
 export type Range = { min: number; max: number; step: number; start: number }
 
 /** The monthly payment for one loan type, starting from the figures set for it in the panel. */
-export function EmiEstimate({ amount, rate, months }: { amount: Range; rate: Range; months: Range }) {
+export function EmiEstimate({
+  amount,
+  rate,
+  months,
+  loan,
+}: {
+  amount: Range
+  rate: Range
+  months: Range
+  loan: { name: string; rateMin?: number | null; rateMax?: number | null }
+}) {
   const [p, setAmount] = useState(amount.start)
   const [r, setRate] = useState(rate.start)
   const [n, setMonths] = useState(months.start)
   const sum = loanSummary(p, r, n)
+  const starting = startingRateNote(r, loan)
   return (
     <div className="grid gap-8 md:grid-cols-[7fr_5fr] md:items-start">
       <div className="grid gap-5">
@@ -30,6 +41,7 @@ export function EmiEstimate({ amount, rate, months }: { amount: Range; rate: Ran
           {formatLakhCrore(p)} over {formatMonths(n)}, assuming {formatPercent(r)} a year. Total interest{' '}
           {formatINR(Math.round(sum.totalInterest))}.
         </span>
+        {starting && <span className="mt-2 block text-small">{starting}</span>}
       </output>
     </div>
   )

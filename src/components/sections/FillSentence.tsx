@@ -5,24 +5,28 @@ import { Button, LinkButton } from '@/components/ui/Button'
 import { ChatIcon } from '@/components/ui/icons'
 import { RateNote } from '@/components/ui/RateNote'
 import { emi } from '@/lib/calculators'
-import { formatINR, formatLakhCrore, formatPercent, inSentence, parseAmount } from '@/lib/format'
+import { formatINR, formatLakhCrore, formatPercent, inSentence, parseAmount, startingRateNote } from '@/lib/format'
 
 export type SentenceLoan = {
   slug: string
   name: string
   amount: number
   rate: number
+  rateMin?: number | null
+  rateMax?: number | null
   years: number
   minYears: number
   maxYears: number
   asOf: string | null
 }
 
-const UNITS = { thousand: 1e3, lakh: 1e5, crore: 1e7 } as const
+const UNITS = { lakh: 1e5, crore: 1e7 } as const
+/** No loan here starts below this. */
+const SMALLEST = 1e5
 type Unit = keyof typeof UNITS
 
 const split = (amount: number): { figure: string; unit: Unit } => {
-  const unit: Unit = amount >= 1e7 ? 'crore' : amount >= 1e5 ? 'lakh' : 'thousand'
+  const unit: Unit = amount >= 1e7 ? 'crore' : 'lakh'
   return { figure: String(Math.round((amount / UNITS[unit]) * 100) / 100), unit }
 }
 const len = (text: string) => ({ '--len': text.length }) as CSSProperties
@@ -45,7 +49,8 @@ export function FillSentence({
   const [touched, setTouched] = useState(false)
 
   const amount = Math.round((parseAmount(money.figure) ?? 0) * UNITS[money.unit])
-  const instalment = amount <= 1e10 ? emi(amount, loan.rate, years * 12) : 0
+  const instalment = amount >= SMALLEST && amount <= 1e10 ? emi(amount, loan.rate, years * 12) : 0
+  const starting = startingRateNote(loan.rate, loan)
   const yearsText = `${years} ${years === 1 ? 'year' : 'years'}`
   const loanText = inSentence(loan.name)
   const choices = Array.from({ length: loan.maxYears - loan.minYears + 1 }, (_, i) => loan.minYears + i)
@@ -90,7 +95,7 @@ export function FillSentence({
         />
         <select
           name="unit"
-          aria-label="Thousand, lakh or crore"
+          aria-label="Lakh or crore"
           value={money.unit}
           style={len(money.unit)}
           onChange={(e) => {
@@ -151,11 +156,12 @@ export function FillSentence({
                 <span className="ml-2 text-lead font-semibold tracking-normal text-deep [font-stretch:100%]">a month</span>
               </span>
               <span className="figures mt-2.5 block text-small">
-                {formatLakhCrore(amount)} over {yearsText}, assuming {formatPercent(loan.rate)} a year
+                {formatLakhCrore(amount)} over {yearsText}, {starting ? 'at' : 'assuming'} {formatPercent(loan.rate)} a year
               </span>
+              {starting && <span className="mt-1 block max-w-[21rem] text-small text-muted">{starting}</span>}
             </>
           ) : (
-            <span className="block py-5">Enter an amount to see the EMI.</span>
+            <span className="block py-5">{amount && amount < SMALLEST ? 'Loans start at ₹1 lakh.' : 'Enter an amount to see the EMI.'}</span>
           )}
         </output>
         <div>

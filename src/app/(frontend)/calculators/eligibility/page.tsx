@@ -42,8 +42,9 @@ export default async function EligibilityPage({ searchParams }: { searchParams: 
           <p>
             You take home {rupees(ex.income)} a month, already pay {rupees(ex.existingEmi)} in EMIs, and the lender
             allows {formatPercent(ex.foir)}. All EMIs together may be {rupees((ex.income * ex.foir) / 100)}, which
-            leaves <strong>{rupees(sum.maxEmi)}</strong> for a new one. At {formatPercent(ex.annualRate)} a year over{' '}
-            {ex.months} months, that repays a loan of about <strong>{rupees(sum.amount)}</strong>.
+            leaves <strong>{rupees(sum.maxEmi)}</strong> for a new one. At {formatPercent(ex.annualRate)} a year, the starting rate of a personal loan, over{' '}
+            {ex.months} months, that repays a loan of about <strong>{rupees(sum.amount)}</strong>. The lender may set a higher rate, which
+            would make that smaller.
           </p>
           <h3>What else counts</h3>
           <ul>

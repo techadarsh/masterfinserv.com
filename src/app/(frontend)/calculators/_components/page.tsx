@@ -72,7 +72,7 @@ export async function CalculatorPage({
       <Section heading={explainHeading} tone="wash" layout="aside">
         <div className="prose max-w-[68ch]">{explain}</div>
         <RateNote asOf={asOf} className="mt-6 max-w-[68ch]">
-          Rates in the worked example are assumed.
+          Rates in the worked example are examples; yours may be higher.
         </RateNote>
       </Section>
       <Section heading="Questions people ask" layout="aside">

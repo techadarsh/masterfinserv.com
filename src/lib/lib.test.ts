@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { isSafeLink } from '@/fields/validate'
 import { isCronRequest } from './cron'
-import { formatDate, formatINR, formatLakhCrore, formatMonths, formatPercent, formatRateRange, parseAmount } from './format'
+import { formatDate, formatINR, formatLakhCrore, formatMonths, formatPercent, formatRateRange, parseAmount, startingRateNote } from './format'
 import { offerFits, offerFloor, offerState } from './offers'
 import { normaliseMobile, telUrl, whatsappUrl } from './phone'
 import { slugify } from './slug'
@@ -61,11 +61,20 @@ it('general offers show only on loans large enough for them', () => {
   const offer = { title: 'Zero processing fee on loans above ₹15 lakh' }
   const loan = (amountMax: number | null, usual?: number) => ({ slug: 'x', amountMax, calculatorDefaults: usual ? { amount: usual } : null })
   expect(offerFits(offer, loan(10000000))).toBe(true)
-  expect(offerFits(offer, loan(1000000))).toBe(false) // two-wheeler
+  expect(offerFits(offer, loan(1000000))).toBe(false) // a small loan
   expect(offerFits(offer, loan(null, 700000))).toBe(false) // car: no limit on record
   expect(offerFits(offer, loan(null, 2500000))).toBe(true) // balance transfer
   expect(offerFits({ title: 'Any' }, loan(null))).toBe(false) // credit card
   expect(offerFits({ title: 'Any', loanProduct: { slug: 'x' } }, loan(null))).toBe(true)
+})
+
+it('the starting rate is said only for the lowest rate of a range', () => {
+  const loan = { name: 'Personal loan', rateMin: 9.99, rateMax: 23.99 }
+  expect(startingRateNote(9.99, loan)).toBe(
+    '9.99% is the starting rate. The lender may set a higher one (personal loan: 9.99% to 23.99%).',
+  )
+  expect(startingRateNote(12, loan)).toBe('')
+  expect(startingRateNote(9.99, undefined)).toBe('')
 })
 
 it('slugify', () => {
