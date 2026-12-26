@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Zero processing fee on loans above ₹15 lakh",
+    "slug": "zero-processing-fee-above-15-lakh",
+    "summary": "Select lenders waive the processing fee on loans above ₹15 lakh. Conditions apply and the lender decides.",
+    "terms": "Conditions apply. The waiver is decided by the lender, not by Master FinServe, and is available only with select lenders, for loan amounts above ₹15 lakh. It may depend on the loan type, your profile and the lender’s policy on the date of sanction, and it can change or be withdrawn by the lender. Taxes, stamp duty, legal, valuation, insurance and other charges may still apply. Confirm the fee in writing, and check the Key Facts Statement, before you apply or accept.",
+    "loanProduct": null,
+    "lender": null,
+    "badge": "Processing fee",
+    "image": null,
+    "ctaLabel": "Ask if your loan qualifies",
+    "startsAt": "2026-12-26T00:00:00+05:30",
+    "endsAt": null,
+    "pinned": true,
+    "order": 1
+  }
+]

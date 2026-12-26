@@ -1,0 +1,86 @@
+[
+  {
+    "question": "What does Master FinServe do?",
+    "answer": "We are a loan facilitator, also called a Direct Selling Agent (DSA). We take your requirement, help you choose where to apply, collect documents and follow up with the lender. We are not a bank or NBFC and we do not give loans ourselves.",
+    "group": "general",
+    "showOnHome": true,
+    "order": 1
+  },
+  {
+    "question": "Do you charge any fee?",
+    "answer": "No. We do not charge customers any fee. The lender may charge its own processing fee, taxes and other costs, which should appear in its Key Facts Statement. Never pay an advance to anyone for a loan.",
+    "group": "fees",
+    "showOnHome": true,
+    "order": 2
+  },
+  {
+    "question": "Who decides whether my loan is approved?",
+    "answer": "The lender alone. It checks your income, existing EMIs, credit history, documents and, for secured loans, the property or other security. We can help you prepare, but we cannot promise approval, an amount or a rate.",
+    "group": "process",
+    "showOnHome": true,
+    "order": 3
+  },
+  {
+    "question": "My loan was rejected earlier. Can you still help?",
+    "answer": "We can look at why it may have happened and whether anything can be fixed, such as missing papers, a high existing EMI load or an error in your credit report. Another lender may view your profile differently. We cannot promise a different result.",
+    "group": "eligibility",
+    "showOnHome": true,
+    "order": 4
+  },
+  {
+    "question": "I have a low credit score. Should I apply?",
+    "answer": "Tell us first. A low score narrows the choice and can raise the rate. Sometimes it is better to clear overdue amounts, correct report errors and wait a few months. A secured loan may be possible in some cases, at the lender’s discretion.",
+    "group": "eligibility",
+    "showOnHome": false,
+    "order": 5
+  },
+  {
+    "question": "Which documents do I need?",
+    "answer": "Usually identity and address proof, PAN, proof of income and bank statements. Salaried people add salary slips and Form 16. Business owners add income tax returns, financials and business proof. Secured loans need property or gold related papers. Each loan page lists the details.",
+    "group": "process",
+    "showOnHome": false,
+    "order": 6
+  },
+  {
+    "question": "How long does a loan take?",
+    "answer": "It depends on the loan and the lender. Unsecured loans can move in a few working days when documents are complete. Loans against property and home loans often take weeks because of legal and valuation checks.",
+    "group": "process",
+    "showOnHome": false,
+    "order": 7
+  },
+  {
+    "question": "Do you work outside your city?",
+    "answer": "We take enquiries from across India and handle much of the process by phone, WhatsApp and online. Some lenders and some property loans need a branch visit or a site check in your city, and availability differs by location.",
+    "group": "general",
+    "showOnHome": false,
+    "order": 8
+  },
+  {
+    "question": "When will you call me after I send an enquiry?",
+    "answer": "We call during calling hours, 9 am to 7 pm. If you send the form late in the day, expect the call during calling hours on a following day. You can also message us on WhatsApp.",
+    "group": "process",
+    "showOnHome": true,
+    "order": 9
+  },
+  {
+    "question": "Is it safe to share my details with you?",
+    "answer": "We use your details to handle your enquiry and share them with lenders for that purpose. Our website form never asks for PAN, Aadhaar, OTP, card or bank details. Read the Privacy Policy to see what we keep and how to withdraw consent.",
+    "group": "general",
+    "showOnHome": false,
+    "order": 10
+  },
+  {
+    "question": "Are the interest rates on this website final?",
+    "answer": "No. They are indicative ranges taken from published lender information on the date shown. The lender decides your final rate and charges after its checks.",
+    "group": "fees",
+    "showOnHome": false,
+    "order": 11
+  },
+  {
+    "question": "Will an enquiry with you affect my credit score?",
+    "answer": "Sending an enquiry on this website does not by itself check your credit report. A lender will usually check it when you apply, with your consent, and several applications in a short time can affect your score.",
+    "group": "eligibility",
+    "showOnHome": false,
+    "order": 12
+  }
+]

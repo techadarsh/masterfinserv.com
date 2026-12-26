@@ -1,0 +1,17 @@
+.git
+.github
+.next
+.ccr
+node_modules
+media
+backups
+deploy
+dist
+.env
+.env.*
+!.env.example
+*.pem
+*.log
+test-results
+playwright-report
+docs

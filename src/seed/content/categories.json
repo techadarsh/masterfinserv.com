@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Loan eligibility",
+    "slug": "loan-eligibility",
+    "description": "How lenders decide the amount you can borrow: income, current EMIs, credit history and papers.",
+    "order": 1,
+    "meta": {
+      "title": "Loan eligibility guides",
+      "description": "How lenders decide the amount you can borrow: income, current EMIs, credit history and papers."
+    }
+  },
+  {
+    "name": "Managing loans",
+    "slug": "managing-loans",
+    "description": "Prepayment, balance transfers and other ways to keep the cost of a running loan down.",
+    "order": 2,
+    "meta": {
+      "title": "Guides to managing a loan",
+      "description": "Prepayment, balance transfers and other ways to keep the cost of a running loan down."
+    }
+  },
+  {
+    "name": "Business finance",
+    "slug": "business-finance",
+    "description": "Borrowing for shops, firms and small enterprises: which loan suits what, and the papers lenders ask for.",
+    "order": 3,
+    "meta": {
+      "title": "Business finance guides",
+      "description": "Borrowing for shops, firms and small enterprises: which loan suits what, and the papers lenders ask for."
+    }
+  },
+  {
+    "name": "Safety",
+    "slug": "safety",
+    "description": "How to spot loan fraud, check who you are dealing with and use your rights as a borrower.",
+    "order": 4,
+    "meta": {
+      "title": "Loan safety guides",
+      "description": "How to spot loan fraud, check who you are dealing with and use your rights as a borrower."
+    }
+  }
+]

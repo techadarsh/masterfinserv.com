@@ -1,0 +1,218 @@
+[
+  {
+    "name": "State Bank of India",
+    "slug": "state-bank-of-india",
+    "type": "bank",
+    "website": "https://sbi.bank.in",
+    "logo": "state-bank-of-india.webp",
+    "showOnSite": true,
+    "order": 1
+  },
+  {
+    "name": "HDFC Bank",
+    "slug": "hdfc-bank",
+    "type": "bank",
+    "website": "https://hdfc.bank.in",
+    "logo": "hdfc-bank.webp",
+    "showOnSite": true,
+    "order": 2
+  },
+  {
+    "name": "ICICI Bank",
+    "slug": "icici-bank",
+    "type": "bank",
+    "website": "https://icici.bank.in",
+    "logo": "icici-bank.webp",
+    "showOnSite": true,
+    "order": 3
+  },
+  {
+    "name": "Axis Bank",
+    "slug": "axis-bank",
+    "type": "bank",
+    "website": "https://axis.bank.in",
+    "logo": "axis-bank.webp",
+    "showOnSite": true,
+    "order": 4
+  },
+  {
+    "name": "Kotak Mahindra Bank",
+    "slug": "kotak-mahindra-bank",
+    "type": "bank",
+    "website": "https://kotak.bank.in",
+    "logo": "kotak-mahindra-bank.webp",
+    "showOnSite": true,
+    "order": 5
+  },
+  {
+    "name": "Bank of Baroda",
+    "slug": "bank-of-baroda",
+    "type": "bank",
+    "website": "https://bankofbaroda.bank.in",
+    "logo": "bank-of-baroda.webp",
+    "showOnSite": true,
+    "order": 6
+  },
+  {
+    "name": "Punjab National Bank",
+    "slug": "punjab-national-bank",
+    "type": "bank",
+    "website": "https://pnb.bank.in",
+    "logo": "punjab-national-bank.webp",
+    "showOnSite": true,
+    "order": 7
+  },
+  {
+    "name": "Union Bank of India",
+    "slug": "union-bank-of-india",
+    "type": "bank",
+    "website": "https://unionbankonline.bank.in",
+    "logo": "union-bank-of-india.webp",
+    "showOnSite": true,
+    "order": 8
+  },
+  {
+    "name": "IndusInd Bank",
+    "slug": "indusind-bank",
+    "type": "bank",
+    "website": "https://indusind.bank.in",
+    "logo": "indusind-bank.webp",
+    "showOnSite": true,
+    "order": 9
+  },
+  {
+    "name": "IDFC FIRST Bank",
+    "slug": "idfc-first-bank",
+    "type": "bank",
+    "website": "https://idfcfirst.bank.in",
+    "logo": "idfc-first-bank.webp",
+    "showOnSite": true,
+    "order": 10
+  },
+  {
+    "name": "Yes Bank",
+    "slug": "yes-bank",
+    "type": "bank",
+    "website": "https://yes.bank.in",
+    "logo": "yes-bank.webp",
+    "showOnSite": true,
+    "order": 11
+  },
+  {
+    "name": "AU Small Finance Bank",
+    "slug": "au-small-finance-bank",
+    "type": "sfb",
+    "website": "https://au.bank.in",
+    "logo": "au-small-finance-bank.webp",
+    "showOnSite": true,
+    "order": 12
+  },
+  {
+    "name": "Bajaj Finance",
+    "slug": "bajaj-finance",
+    "type": "nbfc",
+    "website": "https://www.bajajfinserv.in",
+    "logo": "bajaj-finance.webp",
+    "showOnSite": true,
+    "order": 13
+  },
+  {
+    "name": "Tata Capital",
+    "slug": "tata-capital",
+    "type": "nbfc",
+    "website": "https://www.tatacapital.com",
+    "logo": "tata-capital.webp",
+    "showOnSite": true,
+    "order": 14
+  },
+  {
+    "name": "Aditya Birla Capital",
+    "slug": "aditya-birla-capital",
+    "type": "nbfc",
+    "website": "https://www.adityabirlacapital.com",
+    "logo": null,
+    "showOnSite": true,
+    "order": 15
+  },
+  {
+    "name": "Piramal Finance",
+    "slug": "piramal-finance",
+    "type": "nbfc",
+    "website": "https://www.piramalfinance.com",
+    "logo": "piramal-finance.webp",
+    "showOnSite": true,
+    "order": 16
+  },
+  {
+    "name": "Poonawalla Fincorp",
+    "slug": "poonawalla-fincorp",
+    "type": "nbfc",
+    "website": "https://poonawallafincorp.com",
+    "logo": null,
+    "showOnSite": true,
+    "order": 17
+  },
+  {
+    "name": "L&T Finance",
+    "slug": "l-t-finance",
+    "type": "nbfc",
+    "website": "https://www.ltfinance.com",
+    "logo": null,
+    "showOnSite": true,
+    "order": 18
+  },
+  {
+    "name": "Cholamandalam Investment and Finance",
+    "slug": "cholamandalam-investment-and-finance",
+    "type": "nbfc",
+    "website": "https://www.cholamandalam.com",
+    "logo": "cholamandalam-investment-and-finance.webp",
+    "showOnSite": true,
+    "order": 19
+  },
+  {
+    "name": "Hero FinCorp",
+    "slug": "hero-fincorp",
+    "type": "nbfc",
+    "website": "https://www.herofincorp.com",
+    "logo": "hero-fincorp.webp",
+    "showOnSite": true,
+    "order": 20
+  },
+  {
+    "name": "SMFG India Credit",
+    "slug": "smfg-india-credit",
+    "type": "nbfc",
+    "website": "https://www.smfgindiacredit.com",
+    "logo": null,
+    "showOnSite": true,
+    "order": 21
+  },
+  {
+    "name": "LIC Housing Finance",
+    "slug": "lic-housing-finance",
+    "type": "hfc",
+    "website": "https://www.lichousing.com",
+    "logo": "lic-housing-finance.webp",
+    "showOnSite": true,
+    "order": 22
+  },
+  {
+    "name": "PNB Housing Finance",
+    "slug": "pnb-housing-finance",
+    "type": "hfc",
+    "website": "https://www.pnbhousing.com",
+    "logo": "pnb-housing-finance.webp",
+    "showOnSite": true,
+    "order": 23
+  },
+  {
+    "name": "Bajaj Housing Finance",
+    "slug": "bajaj-housing-finance",
+    "type": "hfc",
+    "website": "https://www.bajajhousingfinance.in",
+    "logo": null,
+    "showOnSite": true,
+    "order": 24
+  }
+]
