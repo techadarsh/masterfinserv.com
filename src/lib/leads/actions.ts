@@ -79,6 +79,9 @@ export async function submitEnquiry(_previous: EnquiryState, formData: FormData)
         ).docs[0]
       : undefined
     const data = toLeadData(form.steps, values, loan ? { [String(loanSlug)]: loan.id } : {})
+    const years = Number(read(FORM_FIELDS.years))
+    if (Number.isInteger(years) && years >= 1 && years <= 40)
+      data.answers = { ...data.answers, 'Wants to repay in': `${years} ${years === 1 ? 'year' : 'years'}` }
 
     const utm: Utm = {}
     for (const key of UTM_KEYS) {

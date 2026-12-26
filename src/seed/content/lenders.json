@@ -4,7 +4,7 @@
     "slug": "state-bank-of-india",
     "type": "bank",
     "website": "https://sbi.bank.in",
-    "logo": null,
+    "logo": "state-bank-of-india.webp",
     "showOnSite": true,
     "order": 1
   },
@@ -13,7 +13,7 @@
     "slug": "hdfc-bank",
     "type": "bank",
     "website": "https://hdfc.bank.in",
-    "logo": null,
+    "logo": "hdfc-bank.webp",
     "showOnSite": true,
     "order": 2
   },
@@ -22,7 +22,7 @@
     "slug": "icici-bank",
     "type": "bank",
     "website": "https://icici.bank.in",
-    "logo": null,
+    "logo": "icici-bank.webp",
     "showOnSite": true,
     "order": 3
   },
@@ -31,7 +31,7 @@
     "slug": "axis-bank",
     "type": "bank",
     "website": "https://axis.bank.in",
-    "logo": null,
+    "logo": "axis-bank.webp",
     "showOnSite": true,
     "order": 4
   },
@@ -40,7 +40,7 @@
     "slug": "kotak-mahindra-bank",
     "type": "bank",
     "website": "https://kotak.bank.in",
-    "logo": null,
+    "logo": "kotak-mahindra-bank.webp",
     "showOnSite": true,
     "order": 5
   },
@@ -49,7 +49,7 @@
     "slug": "bank-of-baroda",
     "type": "bank",
     "website": "https://bankofbaroda.bank.in",
-    "logo": null,
+    "logo": "bank-of-baroda.webp",
     "showOnSite": true,
     "order": 6
   },
@@ -58,7 +58,7 @@
     "slug": "punjab-national-bank",
     "type": "bank",
     "website": "https://pnb.bank.in",
-    "logo": null,
+    "logo": "punjab-national-bank.webp",
     "showOnSite": true,
     "order": 7
   },
@@ -67,7 +67,7 @@
     "slug": "union-bank-of-india",
     "type": "bank",
     "website": "https://unionbankonline.bank.in",
-    "logo": null,
+    "logo": "union-bank-of-india.webp",
     "showOnSite": true,
     "order": 8
   },
@@ -76,7 +76,7 @@
     "slug": "indusind-bank",
     "type": "bank",
     "website": "https://indusind.bank.in",
-    "logo": null,
+    "logo": "indusind-bank.webp",
     "showOnSite": true,
     "order": 9
   },
@@ -85,7 +85,7 @@
     "slug": "idfc-first-bank",
     "type": "bank",
     "website": "https://idfcfirst.bank.in",
-    "logo": null,
+    "logo": "idfc-first-bank.webp",
     "showOnSite": true,
     "order": 10
   },
@@ -94,7 +94,7 @@
     "slug": "yes-bank",
     "type": "bank",
     "website": "https://yes.bank.in",
-    "logo": null,
+    "logo": "yes-bank.webp",
     "showOnSite": true,
     "order": 11
   },
@@ -103,7 +103,7 @@
     "slug": "au-small-finance-bank",
     "type": "sfb",
     "website": "https://au.bank.in",
-    "logo": null,
+    "logo": "au-small-finance-bank.webp",
     "showOnSite": true,
     "order": 12
   },
@@ -112,7 +112,7 @@
     "slug": "bajaj-finance",
     "type": "nbfc",
     "website": "https://www.bajajfinserv.in",
-    "logo": null,
+    "logo": "bajaj-finance.webp",
     "showOnSite": true,
     "order": 13
   },
@@ -121,7 +121,7 @@
     "slug": "tata-capital",
     "type": "nbfc",
     "website": "https://www.tatacapital.com",
-    "logo": null,
+    "logo": "tata-capital.webp",
     "showOnSite": true,
     "order": 14
   },
@@ -139,7 +139,7 @@
     "slug": "piramal-finance",
     "type": "nbfc",
     "website": "https://www.piramalfinance.com",
-    "logo": null,
+    "logo": "piramal-finance.webp",
     "showOnSite": true,
     "order": 16
   },
@@ -166,7 +166,7 @@
     "slug": "cholamandalam-investment-and-finance",
     "type": "nbfc",
     "website": "https://www.cholamandalam.com",
-    "logo": null,
+    "logo": "cholamandalam-investment-and-finance.webp",
     "showOnSite": true,
     "order": 19
   },
@@ -175,7 +175,7 @@
     "slug": "hero-fincorp",
     "type": "nbfc",
     "website": "https://www.herofincorp.com",
-    "logo": null,
+    "logo": "hero-fincorp.webp",
     "showOnSite": true,
     "order": 20
   },
@@ -193,7 +193,7 @@
     "slug": "lic-housing-finance",
     "type": "hfc",
     "website": "https://www.lichousing.com",
-    "logo": null,
+    "logo": "lic-housing-finance.webp",
     "showOnSite": true,
     "order": 22
   },
@@ -202,7 +202,7 @@
     "slug": "pnb-housing-finance",
     "type": "hfc",
     "website": "https://www.pnbhousing.com",
-    "logo": null,
+    "logo": "pnb-housing-finance.webp",
     "showOnSite": true,
     "order": 23
   },

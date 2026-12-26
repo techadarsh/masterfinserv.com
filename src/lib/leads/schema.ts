@@ -31,6 +31,8 @@ export const FORM_FIELDS = {
   honeypot: 'hp_reference',
   startedAt: 'startedAt',
   pageUrl: 'pageUrl',
+  /** Years chosen in the home page sentence; the owner's form has no question for it. */
+  years: 'wantedYears',
 } as const
 export const UTM_KEYS = ['source', 'medium', 'campaign', 'term', 'content'] as const
 export type Utm = Partial<Record<(typeof UTM_KEYS)[number], string>>

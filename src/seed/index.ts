@@ -5,7 +5,7 @@
  *   pnpm seed --dir <x>  reads JSON from another folder
  */
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import config from '@payload-config'
@@ -94,6 +94,49 @@ async function seedAdmin(payload: Payload): Promise<void> {
   console.log(`Admin ${email}: created`)
 }
 
+/** Uploads lender-logos/*.png|webp to media. lenders.json refers to them by file name. */
+async function seedLogos(payload: Payload): Promise<void> {
+  const dir = path.join(DIR, 'lender-logos')
+  const lenders = load('lenders')
+  if (!existsSync(dir) || !Array.isArray(lenders)) return
+  for (const file of readdirSync(dir).filter((f) => /\.(png|webp)$/.test(f))) {
+    const lender = (lenders as Json[]).find((l) => l.logo === file)
+    if (!lender) {
+      warn(`lender-logos/${file} is not used in lenders.json, skipped`)
+      continue
+    }
+    const key = `seed:media:${file}`
+    const filePath = path.join(dir, file)
+    const fingerprint = createHash('sha256').update(readFileSync(filePath)).digest('hex')
+    const receipt = await payload.kv.get<Receipt>(key)
+    const { docs } = await payload.find({ collection: 'media', where: { filename: { equals: file } }, depth: 0, limit: 1 })
+    const existing = docs[0]
+    if (!FORCE && !existing && receipt) {
+      count.deleted++
+      continue
+    }
+    if (existing && (receipt?.hash === fingerprint || (!receipt && !FORCE))) {
+      count.unchanged++
+      continue
+    }
+    if (existing && receipt && receipt.updatedAt !== existing.updatedAt && !FORCE) {
+      count.edited++
+      continue
+    }
+    try {
+      const data = { alt: `${String(lender.name)} logo` }
+      const doc = existing
+        ? await payload.update({ collection: 'media', id: existing.id, data, filePath, overwriteExistingFiles: true, context })
+        : await payload.create({ collection: 'media', data, filePath, context })
+      await payload.kv.set(key, { id: doc.id, hash: fingerprint, updatedAt: doc.updatedAt, incomplete: false } satisfies Receipt)
+      count[existing ? 'updated' : 'created']++
+    } catch (error) {
+      count.failed++
+      problems.push(`lender-logos/${file}: ${reason(error)}`)
+    }
+  }
+}
+
 async function run(payload: Payload): Promise<void> {
   const editorConfig = await editorConfigFactory.fromEditor({ config: payload.config, editor })
   const ids = new Map<string, number | string | null>()
@@ -133,6 +176,8 @@ async function run(payload: Payload): Promise<void> {
     const doc = await payload.findByID({ collection, id, depth: 0, draft: true, disableErrors: true })
     return doc ? { updatedAt: String((doc as { updatedAt?: string }).updatedAt) } : null
   }
+
+  await seedLogos(payload)
 
   const again: (() => Promise<void>)[] = []
 
