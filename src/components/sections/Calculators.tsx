@@ -1,4 +1,5 @@
 import { LinkButton } from '@/components/ui/Button'
+import { RateNote } from '@/components/ui/RateNote'
 import { RuledTable } from '@/components/ui/RuledTable'
 import { Section } from '@/components/ui/Section'
 import { SiteLink } from '@/components/ui/SiteLink'
@@ -38,9 +39,9 @@ export async function Calculators({ section }: { section: HomeSectionOf<'calcula
               })}
               className="[&_tr]:border-line/50"
             />
-            <p className="mt-4 text-small text-muted">
+            <RateNote asOf={calc.updatedAt} className="mt-4">
               Assumes {formatPercent(rate)} a year. {calc.emi.disclaimer}
-            </p>
+            </RateNote>
           </div>
         ) : null}
         <ul className="border-t-2 border-deep lg:self-start">

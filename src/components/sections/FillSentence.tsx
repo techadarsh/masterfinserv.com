@@ -5,7 +5,7 @@ import { Button, LinkButton } from '@/components/ui/Button'
 import { ChatIcon } from '@/components/ui/icons'
 import { RateNote } from '@/components/ui/RateNote'
 import { emi } from '@/lib/calculators'
-import { formatINR, formatLakhCrore, formatPercent, parseAmount } from '@/lib/format'
+import { formatINR, formatLakhCrore, formatPercent, inSentence, parseAmount } from '@/lib/format'
 
 export type SentenceLoan = {
   slug: string
@@ -25,8 +25,6 @@ const split = (amount: number): { figure: string; unit: Unit } => {
   const unit: Unit = amount >= 1e7 ? 'crore' : amount >= 1e5 ? 'lakh' : 'thousand'
   return { figure: String(Math.round((amount / UNITS[unit]) * 100) / 100), unit }
 }
-/** "Loan Against Property" reads better in small letters inside a sentence. */
-const inSentence = (name: string) => name.replace(/\S+/g, (w) => (w.length > 1 && w === w.toUpperCase() ? w : w.toLowerCase()))
 const len = (text: string) => ({ '--len': text.length }) as CSSProperties
 
 /** "I need a [loan] of [amount] for [years]", with the EMI worked out as it is filled in. Sends its answers to /apply. */

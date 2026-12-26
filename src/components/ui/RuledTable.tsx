@@ -69,7 +69,8 @@ export function RuledTable({
                         {head[i]}
                       </span>
                     )}
-                    {stack && i > 0 ? <span className="max-sm:text-right">{cell}</span> : cell}
+                    {/* With no column names there is nothing on the left to set the value against, so it stays left. */}
+                    {stack && i > 0 && head?.[i] ? <span className="max-sm:text-right">{cell}</span> : cell}
                   </Cell>
                 )
               })}

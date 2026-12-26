@@ -38,6 +38,10 @@ export const formatRateRange = (min?: number | null, max?: number | null): strin
   return min === max ? formatPercent(min) : `${formatPercent(min)} to ${formatPercent(max)}`
 }
 
+/** "Loan Against Property" reads better in small letters inside a sentence. Short forms like "GST" stay. */
+export const inSentence = (name: string): string =>
+  name.replace(/\S+/g, (w) => (w.length > 1 && w === w.toUpperCase() ? w : w.toLowerCase()))
+
 /** 4 years, 1 year 6 months, 9 months */
 export const formatMonths = (months: number): string => {
   if (!Number.isFinite(months) || months <= 0) return ''

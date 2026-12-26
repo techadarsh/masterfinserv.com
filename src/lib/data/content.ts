@@ -234,6 +234,25 @@ export const getPost = cached(
   },
 )
 
+/** The newest articles tied to one loan type, for its page. */
+export const getProductPosts = cached(
+  'product-posts',
+  [...POST_TAGS, 'loan-products'],
+  async (productSlug: string): Promise<PostSummary[]> => {
+    const { docs } = await (
+      await payloadClient()
+    ).find({
+      collection: 'posts',
+      ...asSite(),
+      where: { 'relatedProduct.slug': { equals: productSlug } },
+      limit: 3,
+      sort: ['-publishedAt', '-id'],
+      select: WITHOUT_BODY,
+    })
+    return docs.map((p) => toPostSummary(p as Omit<Post, 'content'>))
+  },
+)
+
 /** All article links, for the sitemap. */
 export const getPostSlugs = cached(
   'post-slugs',
