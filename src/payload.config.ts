@@ -8,6 +8,7 @@ import sharp from 'sharp'
 
 import { has, isAdmin } from '@/access/roles'
 import { Cities } from '@/collections/Cities'
+import { documentCollections } from '@/collections/Documents'
 import { EnquiryAttempts, Leads } from '@/collections/Leads'
 import { Lenders } from '@/collections/Lenders'
 import { LoanProducts } from '@/collections/LoanProducts'
@@ -20,6 +21,7 @@ import { Categories, Posts } from '@/collections/Posts'
 import { Users } from '@/collections/Users'
 import { editor } from '@/fields/editor'
 import { friendly } from '@/fields/friendly'
+import { DocumentSettings } from '@/globals/documents'
 import { AboutPage, HomePage, Navigation } from '@/globals/pages'
 import { Calculators, CrmSettings, EnquiryForm, SeoSettings, SiteSettings } from '@/globals/settings'
 import { isCronRequest } from '@/lib/cron'
@@ -59,8 +61,9 @@ export default buildConfig({
     Offers,
     Users,
     EnquiryAttempts,
+    ...documentCollections,
   ].map(friendly),
-  globals: [HomePage, AboutPage, Navigation, SiteSettings, EnquiryForm, Calculators, SeoSettings, CrmSettings].map(friendly),
+  globals: [HomePage, AboutPage, Navigation, SiteSettings, EnquiryForm, Calculators, SeoSettings, CrmSettings, DocumentSettings].map(friendly),
   admin: {
     user: Users.slug,
     avatar: 'default',

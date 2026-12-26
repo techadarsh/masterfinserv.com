@@ -9,6 +9,7 @@ x-logging: &logging
 x-app-env: &app-env
   DATABASE_URL: postgres://masterfinserv:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/masterfinserv
   MEDIA_DIR: /app/media
+  DOCUMENTS_DIR: /app/private-documents
 
 services:
   db:
@@ -41,7 +42,7 @@ services:
       # The admin login is for the seed only.
       ADMIN_EMAIL: ''
       ADMIN_PASSWORD: ''
-    volumes: [media:/app/media]
+    volumes: [media:/app/media, documents:/app/private-documents]
     depends_on:
       db: { condition: service_healthy }
     # Reachable from this server only. The internet comes in through nginx.
@@ -79,7 +80,7 @@ services:
     cpus: 0.25
     logging: *logging
 
-  # Starter content and the first admin, once: docker compose run --rm seed
+  # Starter content and the first admin, once: docker compose run --rm seed. Also used by reset-authenticator.sh.
   seed:
     image: masterfinserv-seed:${IMAGE_TAG:-none}
     pull_policy: never
@@ -101,3 +102,5 @@ services:
 volumes:
   db:
   media:
+  # Customers' papers, encrypted. Useless without DOCUMENTS_KEY from .env.
+  documents:

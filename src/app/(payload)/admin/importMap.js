@@ -30,6 +30,7 @@ import { MetaImageComponent as MetaImageComponent_a8a977ebc872c5d5ea7ee689724c08
 import { OfferStatusCell as OfferStatusCell_7233ad0a38024255939a4222f1ac26c8 } from '../../../components/admin/offers/OfferActions'
 import { OfferActionsCell as OfferActionsCell_7233ad0a38024255939a4222f1ac26c8 } from '../../../components/admin/offers/OfferActions'
 import { OfferDocumentActions as OfferDocumentActions_7233ad0a38024255939a4222f1ac26c8 } from '../../../components/admin/offers/OfferActions'
+import { TeamAuthenticator as TeamAuthenticator_9b77d55704f974c633655ecccc788e0d } from '../../../components/admin/documents/TeamAuthenticator'
 import { BrandIcon as BrandIcon_81fda60f3e3709e861f40982a767707d } from '../../../components/admin/Brand'
 import { LoginLogo as LoginLogo_81fda60f3e3709e861f40982a767707d } from '../../../components/admin/Brand'
 import { NavBrand as NavBrand_81fda60f3e3709e861f40982a767707d } from '../../../components/admin/Brand'
@@ -73,6 +74,7 @@ export const importMap = {
   "/components/admin/offers/OfferActions#OfferStatusCell": OfferStatusCell_7233ad0a38024255939a4222f1ac26c8,
   "/components/admin/offers/OfferActions#OfferActionsCell": OfferActionsCell_7233ad0a38024255939a4222f1ac26c8,
   "/components/admin/offers/OfferActions#OfferDocumentActions": OfferDocumentActions_7233ad0a38024255939a4222f1ac26c8,
+  "/components/admin/documents/TeamAuthenticator#TeamAuthenticator": TeamAuthenticator_9b77d55704f974c633655ecccc788e0d,
   "/components/admin/Brand#BrandIcon": BrandIcon_81fda60f3e3709e861f40982a767707d,
   "/components/admin/Brand#LoginLogo": LoginLogo_81fda60f3e3709e861f40982a767707d,
   "/components/admin/Brand#NavBrand": NavBrand_81fda60f3e3709e861f40982a767707d,

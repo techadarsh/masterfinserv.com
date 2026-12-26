@@ -51,3 +51,16 @@ Files and details are deleted 90 days after a lead is disbursed or closed, and 1
 
 ## Out of scope, and said openly
 No virus scan (files are only ever sent as attachments; the lender page says to scan). No SMS OTP (needs a paid, registered sender). A bank officer who downloads a file can still forward it: we can trace and cut the link, not the copy.
+
+## Decided while building
+- **Setting up the authenticator is guarded too.** The first admin sets it up freely; everyone else needs a one-time code (48 hours) from an admin. Otherwise a leaked password could register its own phone.
+- **Handing a lead on.** Once documents were asked for, only an admin or the person who has the lead can give it to someone else. Otherwise any staff member could take the lead and read the papers.
+- The WhatsApp buttons open the app directly (`whatsapp://`), not `wa.me`: that address would carry the secret through a web server and the browser history. Copy buttons stand beside them.
+- A customer link that was switched off stays dead; asking again makes a new one. A locked customer link is unlocked with the same link, a locked lender link gets a new code. Switching a lender link off needs no authenticator code, because speed matters more there.
+- Papers of a second round stay invisible to lenders until the customer sends them.
+- The keeping times in the settings can be shortened, never made longer than the privacy policy promises.
+- A wrong try counts only when the link itself is right, so nobody can lock a link by knowing its reference.
+- `/api/health` stays 200 and says `"documents":"attention"`: a 503 would make `update.sh` roll back, which cannot help.
+- Text answers take English and Hindi letters, because those are the ones the PDF can print, and refuse a real Aadhaar number.
+- Backups hold the encrypted files, never the key. Deleted papers can stay in backups for up to 14 days.
+- Not offered on Vercel: the files need a disk that stays.

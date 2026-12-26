@@ -83,6 +83,7 @@ Empty content hides its section. The site never shows "coming soon", placeholder
 - Submit flow: server action > honeypot, minimum fill time, validation from the live form schema, whitelist, rate limit through Postgres (10 per ipHash per 10 minutes, since mobile networks share IPs) > create lead with `overrideAccess: true` > email notification when SMTP is set (never blocks or fails the submit) > success screen with a prefilled WhatsApp button.
 - Repeat phone within 7 days updates the open lead's activity rather than duplicating it.
 - Leads untouched for 24 months are deleted by the cron (`src/lib/leads/retention.ts`), unless a follow-up date is still to come.
+- Customers' documents (`src/lib/documents`, `/documents`, `/lender`) follow their own contract: [SECURE-DOCUMENTS.md](SECURE-DOCUMENTS.md).
 - CSV export: admin only, enforced on the endpoint, cells that start with `= + - @` are escaped.
 - The public enquiry form never asks for PAN, Aadhaar, OTP, card or bank details. Identity papers go only through a staff-made link (SECURE-DOCUMENTS.md).
 
