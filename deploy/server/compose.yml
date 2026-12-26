@@ -1,0 +1,103 @@
+# Master FinServe on the live server. Lives in ~/masterfinserv next to .env; update.sh keeps it current.
+# Images come from the release archive (`docker load`). Nothing is ever built here.
+name: masterfinserv
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: 10m, max-file: '3' }
+
+x-app-env: &app-env
+  DATABASE_URL: postgres://masterfinserv:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/masterfinserv
+  MEDIA_DIR: /app/media
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: masterfinserv
+      POSTGRES_DB: masterfinserv
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      # Over TCP: during the first start a temporary server answers on the socket only.
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U masterfinserv']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    mem_limit: 768m
+    cpus: 1.5
+    logging: *logging
+
+  app:
+    image: masterfinserv-app:${IMAGE_TAG:-none}
+    pull_policy: never
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      <<: *app-env
+      NODE_OPTIONS: --no-deprecation --max-old-space-size=768
+      # The admin login is for the seed only.
+      ADMIN_EMAIL: ''
+      ADMIN_PASSWORD: ''
+    volumes: [media:/app/media]
+    depends_on:
+      db: { condition: service_healthy }
+    # Reachable from this server only. The internet comes in through nginx.
+    ports: ['127.0.0.1:${APP_PORT:-3120}:3000']
+    mem_limit: 1g
+    cpus: 2
+    logging: *logging
+
+  # Publishes scheduled offers and articles once a minute. "healthy" means the last call worked.
+  cron:
+    image: masterfinserv-app:${IMAGE_TAG:-none}
+    pull_policy: never
+    restart: unless-stopped
+    init: true
+    environment:
+      CRON_SECRET: ${CRON_SECRET:?set CRON_SECRET in .env}
+    depends_on:
+      app: { condition: service_healthy }
+    command:
+      - node
+      - -e
+      - |
+        const ping = () => fetch('http://app:3000/api/cron', { headers: { authorization: 'Bearer ' + process.env.CRON_SECRET } })
+          .then((r) => { if (r.ok) require('fs').writeFileSync('/tmp/last-ok', ''); else console.error('cron', r.status) },
+            (e) => console.error('cron', e.message))
+        ping()
+        setInterval(ping, 60000)
+    healthcheck:
+      test: ['CMD', 'node', '-e', "process.exit(Date.now() - require('fs').statSync('/tmp/last-ok').mtimeMs < 180000 ? 0 : 1)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    mem_limit: 192m
+    cpus: 0.25
+    logging: *logging
+
+  # Starter content and the first admin, once: docker compose run --rm seed
+  seed:
+    image: masterfinserv-seed:${IMAGE_TAG:-none}
+    pull_policy: never
+    profiles: [tools]
+    # Same user as the app, so that the app can later replace the pictures written here.
+    user: '1001:1001'
+    env_file: .env
+    environment:
+      <<: *app-env
+      # Talk to the running website directly, so that this works before DNS and HTTPS are ready.
+      SITE_URL: http://app:3000
+    volumes: [media:/app/media]
+    depends_on:
+      db: { condition: service_healthy }
+    mem_limit: 1g
+    cpus: 2
+    logging: *logging
+
+volumes:
+  db:
+  media:

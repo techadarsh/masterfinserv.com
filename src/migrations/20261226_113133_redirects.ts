@@ -20,11 +20,10 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
 }
 
 export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {
+  // The table goes last: dropping it first would also drop the constraint that the next lines remove.
   await db.execute(sql`
-   ALTER TABLE "redirects" DISABLE ROW LEVEL SECURITY;
-  DROP TABLE "redirects" CASCADE;
-  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_redirects_fk";
-  
+   ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_redirects_fk";
   DROP INDEX "payload_locked_documents_rels_redirects_id_idx";
-  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN "redirects_id";`)
+  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN "redirects_id";
+  DROP TABLE "redirects" CASCADE;`)
 }

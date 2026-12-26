@@ -11,7 +11,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # A run on main is never cut off: it may be uploading the release.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   check:
@@ -44,20 +45,44 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Check deploy scripts
-        run: shellcheck -x -P SCRIPTDIR deploy/*.sh deploy/nginx/*.sh
+        run: shellcheck -x -P SCRIPTDIR deploy/*.sh deploy/server/*.sh deploy/server/nginx/*.sh
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm migrate
       - run: pnpm test:int
       - run: pnpm build
-      - name: Pack the build for the server
-        if: github.event_name != 'pull_request'
-        run: tar -czf masterfinserv-build.tgz .next/standalone deploy
-      - uses: actions/upload-artifact@v7.0.2
-        if: github.event_name != 'pull_request'
+
+  # Builds the server's images, installs them as the server would, and on main publishes them as the
+  # "server-build" prerelease. "Run workflow" on another branch builds and tests without publishing.
+  server-build:
+    needs: check
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
         with:
-          name: masterfinserv-build
-          path: masterfinserv-build.tgz
-          retention-days: 14
-          if-no-files-found: error
+          persist-credentials: false
+      - name: Build both images
+        run: deploy/build-images.sh "$GITHUB_SHA" "$RUNNER_TEMP/dist"
+      - name: Install and check them as on the server
+        run: deploy/smoke.sh "$RUNNER_TEMP/dist"
+      - name: Publish the release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DIST: ${{ runner.temp }}/dist
+        run: |
+          notes="Images and server files built from $GITHUB_SHA. See README, Deploy."
+          if gh release view server-build >/dev/null 2>&1; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/server-build" -f sha="$GITHUB_SHA" -F force=true >/dev/null
+            gh release edit server-build --prerelease --notes "$notes"
+          else
+            gh release create server-build --prerelease --target "$GITHUB_SHA" --title "Server build" --notes "$notes"
+          fi
+          gh release upload server-build --clobber "$DIST/masterfinserv-images.tar.zst" "$DIST/server-files.tar.gz"
+          # Last, so that a download during the upload fails its checksum instead of installing a mix.
+          gh release upload server-build --clobber "$DIST/SHA256SUMS"

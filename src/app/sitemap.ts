@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import {
-  getAbout, getActiveOffers, getCalculators, getCategories, getCities, getLenders, getPages, getPosts, getPostSlugs, getProducts,
+  getAbout, getActiveOffers, getCalculators, getCategories, getCities, getLenders, getPages, getPosts, getPostSlugs, getHome, getProducts,
 } from '@/lib/data'
 import { absoluteUrl } from '@/lib/seo'
 
@@ -11,16 +11,16 @@ const latest = (dates: (string | null | undefined)[]): string | undefined =>
 
 /** Only published pages that search engines may index. A date is given only when it is a real one. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [products, posts, categories, pages, cities, offers, lenders, calculators, about] = await Promise.all([
+  const [products, posts, categories, pages, cities, offers, lenders, calculators, about, home] = await Promise.all([
     getProducts(), getPostSlugs(), getCategories(), getPages(), getCities(), getActiveOffers(), getLenders(),
-    getCalculators(), getAbout(),
+    getCalculators(), getAbout(), getHome(),
   ])
   const urls: MetadataRoute.Sitemap = []
   const add = (path: string, lastModified?: string | null) =>
     urls.push({ url: absoluteUrl(path), ...(lastModified && { lastModified }) })
 
-  add('/')
-  add('/about', about.updatedAt)
+  if (!home.meta?.noIndex) add('/')
+  if (!about.meta?.noIndex) add('/about', about.updatedAt)
   add('/contact')
   add('/apply')
 

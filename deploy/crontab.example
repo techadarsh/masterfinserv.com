@@ -1,5 +1,0 @@
-# Add these two lines with `crontab -e` as the user that runs the app. Do not remove lines already there.
-# Publish scheduled offers and articles, every minute
-* * * * * /var/www/masterfinserv/current/deploy/cron-ping.sh >> /var/www/masterfinserv/logs/cron.log 2>&1
-# Back up database and uploads every night (02:30 server time), keeps 14 days
-30 2 * * * /var/www/masterfinserv/current/deploy/backup.sh >> /var/www/masterfinserv/logs/backup.log 2>&1
