@@ -26,9 +26,9 @@ export async function GET(request: Request) {
     return Response.json({ refreshed: tags.length })
   }
 
+  // First, so that a broken publishing job cannot stop it. Its own failures are kept for /api/health and stop nothing.
+  await sweepDocuments(payload).catch((error) => payload.logger.error({ err: error, msg: 'Documents: the clean-up did not run' }))
   const result = await payload.jobs.run({ allQueues: true, limit: 50, overrideAccess: true })
   await deleteOldLeads(payload)
-  // Its failures are kept for /api/health: they must not stop the publishing of offers.
-  await sweepDocuments(payload).catch((error) => payload.logger.error({ err: error, msg: 'Documents: the clean-up did not run' }))
   return Response.json({ ran: Object.keys(result.jobStatus ?? {}).length })
 }

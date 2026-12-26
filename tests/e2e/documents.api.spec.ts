@@ -675,6 +675,14 @@ test('the clean-up keeps the promises of the privacy policy', async () => {
   expect((await as.anon.get('/api/cron?task=documents')).status()).toBe(401)
 })
 
+test('a broken publishing job does not stop the clean-up', async () => {
+  await q("delete from payload_kv where key = 'documents-sweep'")
+  const [job] = await q("insert into payload_jobs (input) values ('{}') returning id")
+  await as.anon.get('/api/cron', { headers: { Authorization: `Bearer ${process.env.CRON_SECRET}` } })
+  await q('delete from payload_jobs where id = $1', job!.id)
+  expect(await q("select 1 from payload_kv where key = 'documents-sweep'")).toHaveLength(1)
+})
+
 test('the two pages talk to nobody else and are not found by search engines', async () => {
   for (const url of ['/documents/MFS-222222', '/lender/MFS-222222']) {
     const res = await as.anon.get(url)
