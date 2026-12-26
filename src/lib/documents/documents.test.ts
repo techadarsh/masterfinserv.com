@@ -149,7 +149,8 @@ describe('stored files', () => {
     const [disk] = onDisk()
     const raw = readFileSync(disk!)
     expect(raw.length).toBe(pdf.length + 28)
-    for (const text of ['Asha', 'PDF', 'statement']) expect(raw.includes(text)).toBe(false)
+    // Long pieces: three letters also turn up by chance in this much random data.
+    for (const text of ['%PDF-1.7', 'Asha Verma', 'statement']) expect(raw.includes(text)).toBe(false)
     raw[raw.length - 40]! ^= 1
     writeFileSync(disk!, raw)
     await expect(openStored(file)).rejects.toThrow()
