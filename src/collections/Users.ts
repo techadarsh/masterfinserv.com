@@ -1,9 +1,18 @@
-import { APIError, type CollectionConfig } from 'payload'
+import { APIError, type CollectionConfig, type PayloadRequest } from 'payload'
 import { has, hiddenUnless, isAdmin, isAdminField } from '@/access/roles'
 
 export const MIN_PASSWORD = 10
 
 const LAST_ADMIN = 'This is the only admin account. Make someone else an admin first.'
+
+const noOtherAdmin = async (req: PayloadRequest, id: number | string): Promise<boolean> => {
+  const { totalDocs } = await req.payload.count({
+    collection: 'users',
+    where: { and: [{ role: { equals: 'admin' } }, { active: { not_equals: false } }, { id: { not_equals: id } }] },
+    req,
+  })
+  return totalDocs === 0
+}
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -20,7 +29,7 @@ export const Users: CollectionConfig = {
   admin: {
     group: 'Settings',
     useAsTitle: 'name',
-    defaultColumns: ['name', 'email', 'role'],
+    defaultColumns: ['name', 'email', 'role', 'active'],
     hidden: hiddenUnless('admin'),
     description:
       'People who can sign in here. Admin: everything. Editor: website content and offers, no leads. Staff: leads only.',
@@ -49,25 +58,20 @@ export const Users: CollectionConfig = {
         if (operation === 'create') {
           const { totalDocs } = await req.payload.count({ collection: 'users', req })
           if (totalDocs === 0) data.role = 'admin'
-        } else if (originalDoc?.role === 'admin' && data.role && data.role !== 'admin') {
-          const admins = await req.payload.count({
-            collection: 'users',
-            where: { role: { equals: 'admin' } },
-            req,
-          })
-          if (admins.totalDocs <= 1) throw new APIError(LAST_ADMIN, 400, null, true)
+        } else if (has(originalDoc, 'admin') && !has({ ...originalDoc, ...data }, 'admin')) {
+          if (await noOtherAdmin(req, originalDoc.id)) throw new APIError(LAST_ADMIN, 400, null, true)
         }
         return data
       },
     ],
+    beforeLogin: [
+      ({ user }) => {
+        if (user.active === false) throw new APIError('This login has been switched off. Ask an admin.', 403, null, true)
+      },
+    ],
     beforeDelete: [
       async ({ id, req }) => {
-        const others = await req.payload.count({
-          collection: 'users',
-          where: { and: [{ role: { equals: 'admin' } }, { id: { not_equals: id } }] },
-          req,
-        })
-        if (others.totalDocs === 0) throw new APIError(LAST_ADMIN, 400, null, true)
+        if (await noOtherAdmin(req, id)) throw new APIError(LAST_ADMIN, 400, null, true)
       },
     ],
   },
@@ -87,5 +91,13 @@ export const Users: CollectionConfig = {
       access: { create: isAdminField, update: isAdminField },
     },
     { name: 'phone', type: 'text', maxLength: 20 },
+    {
+      name: 'active',
+      label: 'Can sign in',
+      type: 'checkbox',
+      defaultValue: true,
+      admin: { description: 'Untick when someone leaves. Their name stays on old leads, and new leads cannot be given to them.' },
+      access: { create: isAdminField, update: isAdminField },
+    },
   ],
 }

@@ -1,10 +1,9 @@
 import type { CollectionConfig } from 'payload'
 import { orderField, slugField } from '@/fields/slug'
 import { after } from '@/fields/validate'
-import { offerState } from '@/lib/offers'
+import { offerEndpoints } from '@/lib/crm/endpoints'
+import { OFFER_STATE_LABELS, offerState } from '@/lib/offers'
 import { contentAdmin, publishable } from './content'
-
-const STATE_LABELS = { draft: 'Draft', scheduled: 'Scheduled', live: 'Live', expired: 'Expired' }
 
 const dateTime = { date: { pickerAppearance: 'dayAndTime' as const, displayFormat: 'd MMM yyyy, h:mm a' } }
 
@@ -16,15 +15,23 @@ export const Offers: CollectionConfig = {
     ...contentAdmin,
     group: 'Loan products',
     useAsTitle: 'title',
-    defaultColumns: ['title', 'liveStatus', 'loanProduct', 'startsAt', 'endsAt', 'pinned'],
+    defaultColumns: ['title', 'liveStatus', 'quickActions', 'endsAt', 'loanProduct'],
+    components: { edit: { beforeDocumentControls: ['/components/admin/offers/OfferActions#OfferDocumentActions'] } },
     description:
       'Offers appear on the website at the start time and disappear by themselves at the end time. "Live" means visitors can see it now.',
   },
+  endpoints: offerEndpoints,
   defaultSort: 'order',
   // The Status column is worked out from these, so always load them.
   forceSelect: { startsAt: true, endsAt: true, _status: true },
   fields: [
-    { name: 'title', type: 'text', required: true, maxLength: 100 },
+    {
+      name: 'title',
+      type: 'text',
+      required: true,
+      maxLength: 100,
+      hooks: { beforeDuplicate: [({ value }) => `Copy of ${value}`.slice(0, 100)] },
+    },
     { name: 'summary', type: 'textarea', required: true, maxLength: 300 },
     {
       name: 'terms',
@@ -69,8 +76,14 @@ export const Offers: CollectionConfig = {
       label: 'On the website',
       type: 'text',
       virtual: true,
-      admin: { readOnly: true, position: 'sidebar', disableListFilter: true, description: 'Worked out from the dates.' },
-      hooks: { afterRead: [({ data }) => STATE_LABELS[offerState(data ?? {})]] },
+      admin: { readOnly: true, position: 'sidebar', disableListFilter: true, description: 'Worked out from the dates.', components: { Cell: '/components/admin/offers/OfferActions#OfferStatusCell' } },
+      hooks: { afterRead: [({ data }) => OFFER_STATE_LABELS[offerState(data ?? {})]] },
+    },
+    {
+      name: 'quickActions',
+      label: 'Quick changes',
+      type: 'ui',
+      admin: { components: { Cell: '/components/admin/offers/OfferActions#OfferActionsCell' } },
     },
   ],
 }

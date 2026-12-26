@@ -1,4 +1,2 @@
-/* Brand touches for the admin panel. Payload's own theme variables live under --theme-*. */
-:root {
-  --brand-ink: #0b2a9b;
-}
+/* Loaded only in the admin panel. The rules live beside the components they style. */
+@import '../../components/admin/crm.scss';
